@@ -1,0 +1,85 @@
+/*
+ * Context menus and the lists that drop out of dropdowns.
+ *
+ * Both open in a popup window of their own, titled "Menu", which Millennium
+ * serves the main entrypoint. They can also render inside the friends window,
+ * so this file belongs in both.
+ *
+ * Names are tripled because Steam scopes the desktop version of each rule
+ * under .DesktopUI.
+ */
+
+/* The popup's own background and the 2px frame around the menu — were #000 */
+html.ContextMenuPopup.ContextMenuPopup body {
+	background-color: var(--ctp-elevated);
+}
+
+html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
+	background-color: var(--ctp-border);
+}
+
+/* Was #3d4450, and a gradient of #3c4047 into #33363d outside .DesktopUI */
+.contextMenu.contextMenu.contextMenu,
+.GreenEnvelopeMenu.GreenEnvelopeMenu,
+.PopoutSubMenu.PopoutSubMenu .PopoutSubMenuItems {
+	background: var(--ctp-elevated);
+}
+
+/* Was #dcdedf */
+.contextMenuItem.contextMenuItem.contextMenuItem {
+	--color-text-secondary: var(--ctp-fg-dim);
+	color: var(--ctp-fg);
+}
+
+/* Was #3d4450 on #dcdedf */
+.contextMenuItem.contextMenuItem.contextMenuItem:hover,
+.contextMenuItem.contextMenuItem.contextMenuItem.active {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Was #67707b */
+.contextMenuItem.contextMenuItem.contextMenuItem.disabled,
+.contextMenuItem.contextMenuItem.contextMenuItem.disabled:hover {
+	background-color: transparent;
+	color: var(--ctp-fg-disabled);
+}
+
+/* Checked items — were #6dcff6 */
+.contextMenuItem.contextMenuItem.contextMenuItem.menuChecked {
+	color: var(--ctp-brand);
+}
+
+.contextMenuItem.contextMenuItem .contextMenuCheckMark {
+	background-color: var(--ctp-brand);
+}
+
+/* Submenu arrow — was #9ca4a7 */
+.contextMenuItem.contextMenuItem.SubMenu .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-fg-dim);
+}
+
+/* Separators — were #67707b and #696969 */
+.ContextMenuHRSeparator.ContextMenuHRSeparator {
+	border-bottom-color: var(--ctp-border-strong);
+}
+
+.ContextMenuSeparator.ContextMenuSeparator.ContextMenuSeparator + .contextMenuItem {
+	border-top-color: var(--ctp-border-strong);
+}
+
+/* Dropdown list — was #373c44, focused row #3e444d, separator #67707b4d */
+.DialogDropDownMenu.DialogDropDownMenu.DialogDropDownMenu {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.DialogDropDownMenu_Item.DialogDropDownMenu_Item:hover,
+.DialogDropDownMenu_Item.DialogDropDownMenu_Item:focus {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.DialogDropDownMenu_Separator.DialogDropDownMenu_Separator {
+	background-color: var(--ctp-border-strong);
+}

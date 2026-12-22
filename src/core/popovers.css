@@ -1,0 +1,109 @@
+/*
+ * Tooltips, the hover card on library capsules, and the profile hover card.
+ */
+
+/* Was #17181c on a gradient of #cfd1d3 into #b3b8bc: Steam inverts tooltips to
+ * lift them off the page. The deepest surface with a border does that job on
+ * every flavor. */
+.TextToolTip.TextToolTip,
+.ToolTipCustom.ToolTipCustom {
+	background: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+	border: 1px solid var(--ctp-border);
+	text-shadow: none;
+}
+
+/* Were #e0e1e6 and #aaacb6 */
+.ToolTipCustom.ToolTipCustom .ToolTipTitle {
+	color: var(--ctp-fg);
+}
+
+.ToolTipCustom.ToolTipCustom .ToolTipInsetContent {
+	color: var(--ctp-fg-muted);
+}
+
+/* Capsule hover card — was #fff on a gradient of #4c505b into #282c32 */
+.AppDetailsHover.AppDetailsHover {
+	color: var(--ctp-fg);
+}
+
+.AppDetailsHover.AppDetailsHover .Background,
+.miniProfileBackground.miniProfileBackground {
+	background: radial-gradient(at 20% 30%, var(--ctp-elevated) 0%, var(--ctp-bg) 100%);
+}
+
+/*
+ * Profile card. People can put their own picture or video behind it, so text
+ * cannot count on the card color. Steam gives it a black shadow, #000; here the
+ * shadow is the page color, which keeps an edge around dark text on Latte too.
+ */
+.miniProfileContent.miniProfileContent .playerContent .personaName,
+.miniProfileContent.miniProfileContent .playerContent .awayStatusLabel {
+	text-shadow: 0 0 4px var(--ctp-bg);
+}
+
+/* Lower half of the card — was #181a1e at 65-85% opacity */
+.miniProfileContent.miniProfileContent.notInOrWatchingGame .miniProfileBottom,
+.miniProfileContent.miniProfileContent .miniProfileGameContainer {
+	background: color-mix(in srgb, var(--ctp-bg-alt) 88%, transparent);
+}
+
+/* Status line when no presence color applies — was #999 */
+.miniProfileContent.miniProfileContent .playerContent .awayStatusLabel {
+	color: var(--ctp-fg-dim);
+}
+
+/* Presence, using the same hues as the friends list — were #6dcff6, #e3ffc2,
+ * #c9bdf7 and #bbb */
+.miniProfileContent.miniProfileContent .miniProfilePlayer.online .persona,
+.miniProfileContent.miniProfileContent .miniProfilePlayer.online .nickname,
+.miniProfileContent.miniProfileContent .miniProfilePlayer.online .playerContent .awayStatusLabel {
+	color: var(--ctp-info);
+}
+
+.miniProfileContent.miniProfileContent .miniProfilePlayer.in-game .personaName:not(.hasNickname) .personaNameLabel,
+.miniProfileContent.miniProfileContent .miniProfilePlayer.in-game .personaName.nickName .personaNameLabel,
+.miniProfileContent.miniProfileContent .miniProfilePlayer.in-game .playerContent .awayStatusLabel,
+.miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame,
+.miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame .richPresence,
+.miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame .gameState {
+	color: var(--ctp-success);
+}
+
+.miniProfileContent.miniProfileContent .miniProfilePlayer.watchingbroadcast .personaName:not(.hasNickname) .personaNameLabel,
+.miniProfileContent.miniProfileContent .miniProfilePlayer.watchingbroadcast .personaName.nickName .personaNameLabel,
+.miniProfileContent.miniProfileContent .miniProfilePlayer.watchingbroadcast .playerContent .awayStatusLabel,
+.miniProfileContent.miniProfileContent .miniProfileGameContainer .watchingbroadcast .richPresence,
+.miniProfileContent.miniProfileContent .miniProfileGameContainer .watchingbroadcast .gameState {
+	color: var(--ctp-presence-broadcast);
+}
+
+.miniProfileContent.miniProfileContent .miniProfilePlayer.offline .persona,
+.miniProfileContent.miniProfileContent .miniProfilePlayer.offline .nickname {
+	color: var(--ctp-fg-dim);
+}
+
+/* The real name under a nickname — was #888 and #bbb */
+.miniProfileContent.miniProfileContent .playerContent .persona .personaName.hasNickname,
+.miniProfileContent.miniProfileContent .playerContent .persona .personaName.hasNickname .personaNameLabel {
+	color: var(--ctp-fg-dim);
+}
+
+/* Level and featured badge — were #e5e5e5, #b1b1b1 and #6b6a6a */
+.miniProfileContent.miniProfileContent .miniProfileBottom .friendPlayerLevel .friendPlayerLevelNum,
+.miniProfileContent.miniProfileContent .miniProfileBottom .featuredLabels .featuredTitle {
+	color: var(--ctp-fg);
+}
+
+.miniProfileContent.miniProfileContent .miniProfileBottom .featuredLabels .featuredSubTitle {
+	color: var(--ctp-fg-dim);
+}
+
+/* Were #c34a48bf and #b89c50bf */
+.miniProfileContent.miniProfileContent .miniProfileBlocked {
+	color: var(--ctp-danger);
+}
+
+.miniProfileContent.miniProfileContent .miniProfileNotFriends {
+	color: var(--ctp-warning);
+}

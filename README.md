@@ -107,8 +107,8 @@ libraryroot.custom.css   entrypoint: main window, menus, modals, toasts
 friends.custom.css       entrypoint: friends list and chat
 webkit.css               entrypoint: store and community web views
 bigpicture.custom.css    entrypoint: Big Picture (tokens only for now)
-src/core/                tokens, base, surfaces, controls, text, Steam color remap
-src/client/              shell, library
+src/core/                tokens, base, surfaces, controls, fields, menus, popovers, text, Steam variables
+src/client/              shell, library, friends
 src/webkit/              store and community
 ```
 

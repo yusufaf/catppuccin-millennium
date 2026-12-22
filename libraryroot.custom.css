@@ -1,8 +1,12 @@
 /* Main Steam window, menus, modals, toasts, overlay browser. */
 @import "src/core/tokens.css";
+@import "src/core/steam-variables.css";
 @import "src/core/base.css";
 @import "src/core/surfaces.css";
 @import "src/core/controls.css";
+@import "src/core/fields.css";
+@import "src/core/menus.css";
+@import "src/core/popovers.css";
 @import "src/core/steam-colors.css";
 @import "src/core/text.css";
 @import "src/client/shell.css";
