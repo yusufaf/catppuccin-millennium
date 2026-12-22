@@ -1,0 +1,93 @@
+/*
+ * Setting rows: the card a setting sits on, its label and its description.
+ * Settings, game properties and most dialogs are built from these.
+ */
+
+/* Were #23262e. FakeContainer is the same card built without a Field, as on
+ * the game update timing setting. */
+.Field.Field.Background,
+.FakeContainer.FakeContainer {
+	background-color: var(--ctp-card);
+}
+
+/* Was #3b3f48 at 50% */
+.ToggleRow.ToggleRow {
+	background-color: var(--ctp-card);
+}
+
+/* Were #dcdedf and #dfe3e6 */
+.FieldLabel.FieldLabel,
+.ToggleRow.ToggleRow .Label {
+	color: var(--ctp-fg);
+}
+
+/* Were #8b929a and #b8bcbf. Muted rather than dim: dim only reaches 3.7:1 on a
+ * card in Latte, and this is 12px text. */
+.FieldDescription.FieldDescription.FieldDescription,
+.LabelFieldValue.LabelFieldValue {
+	color: var(--ctp-fg-muted);
+}
+
+/* Focused row — was #fff on #3d4450, with the switch rail at #23262e. The
+ * Classic layout keeps its background on desktop and only changes its text.
+ * Steam also animates the row to a fixed #fff on #383a41, and an animation
+ * outranks any selector, so it is switched off. */
+.Field.Field:not(.Classic).HighlightOnFocus:is(.gpfocus, .gpfocuswithin) {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+	animation-name: none;
+}
+
+.Field.Field.Field.Classic.HighlightOnFocus:is(.gpfocus, .gpfocuswithin),
+.Field.Field.Field.Classic.Clickable:not(.Disabled):hover {
+	color: var(--ctp-fg);
+	animation-name: none;
+}
+
+.Field.Field.gpfocuswithin .ToggleRail:not(.On) {
+	background-color: var(--ctp-elevated-active);
+}
+
+/* Steam lightens a row's text while it has focus — was #fff and #dcdedf */
+.Field.Field.HighlightOnFocus:is(.gpfocus, .gpfocuswithin) .FieldLabel,
+.Field.Field.HighlightOnFocus:is(.gpfocus, .gpfocuswithin) .FieldDescription,
+.Field.Field.gpfocuswithin .LabelFieldValue {
+	color: var(--ctp-fg);
+}
+
+/* Was #67707b */
+.Field.Field.Field.Disabled .FieldLabel,
+.Field.Field.Field.Disabled .FieldDescription {
+	color: var(--ctp-fg-disabled);
+}
+
+/* Lines between rows — were rgba(255, 255, 255, 0.1) */
+.StandaloneFieldSeparator.StandaloneFieldSeparator,
+.Field.Field.Field.Classic.WithBottomSeparatorStandard.WithBottomSeparatorStandard::after,
+.Field.Field.Field.Classic.WithBottomSeparatorThick.WithBottomSeparatorThick::after {
+	background-color: var(--ctp-border);
+}
+
+/* Text the settings pages put on or between the cards — was #dcdedf, #8b929a
+ * and #b8bcbf */
+.SettingsDialogSubHeader.SettingsDialogSubHeader.SettingsDialogSubHeader {
+	color: var(--ctp-fg-muted);
+}
+
+.SettingsDialogBodyText.SettingsDialogBodyText.SettingsDialogBodyText {
+	color: var(--ctp-fg);
+}
+
+.SettingsDialogDescriptionText.SettingsDialogDescriptionText.SettingsDialogDescriptionText {
+	color: var(--ctp-fg-muted);
+}
+
+/* Links — were #dcdedf and #1a9fff, #fff when hovered */
+.SettingsLink.SettingsLink.SettingsLink,
+.SettingsDialogLink.SettingsDialogLink.SettingsDialogLink {
+	color: var(--ctp-link);
+}
+
+.SettingsLink.SettingsLink.SettingsLink:hover {
+	color: var(--ctp-brand);
+}

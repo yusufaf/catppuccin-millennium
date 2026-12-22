@@ -28,7 +28,7 @@ const SURFACES = {
 	'Settings and properties shell': ['PagedSettingsDialog_PageListItem', 'SettingsDialogSubHeader', 'NotificationSectionHeader'],
 	'Game properties': ['AppProperties', 'LaunchOptionDialog', 'HotKeyField'],
 	'Switches and sliders': ['ToggleRail', 'SliderControlPanelGroup'],
-	'Context and dropdown menus': ['contextMenu', 'BasicContextMenuContainer', 'DialogDropDownMenu_Item', 'MenuWrapper'],
+	'Context and dropdown menus': ['ContextMenuPopup', 'DialogDropDownMenu_Item', 'MenuWrapper'],
 	'Main and account menus, titlebar': ['SuperNavMenu', 'RootMenuBar', 'AccountMenuPopup', 'TitleBarControls'],
 	'Toasts and notification tray': ['StandardTemplateContainer', 'DesktopToastPopup', 'PatchNotesLink'],
 	'Downloads': ['DownloadsPage', 'BottomBarContainer', 'BandwidthInputWrapper'],
@@ -50,7 +50,8 @@ const SURFACES = {
 	'Sign-in': ['QRCodeContainer', 'ConfirmCredntialsNag', 'LoginBackground', 'CachedUsers', 'LoginQR', 'LoginStaticBackground'],
 };
 
-/* Rules for Big Picture and VR, which the theme leaves alone. */
+/* Rules for Big Picture and VR, which the theme leaves alone. The parser also
+ * drops Steam's high contrast rules. */
 const OTHER_UI = /GamepadMode|SteamDeck|QuickAccess|BasicUI|gamepadui|VRDashboard/i;
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(|(?<![\w-])(?:white|black)(?![\w-])/i;
 const CLASS = /\.(-?[A-Za-z_][\w-]*)/g;
@@ -84,14 +85,28 @@ function splitTop(text, separator) {
 	return parts.map((p) => p.trim()).filter(Boolean);
 }
 
-/* Flat list of style rules. Comments are blanked rather than removed, so the
- * offsets still give correct line numbers. */
+/* Full selector of a nested rule: every parent paired with every child. */
+function nest(parent, child) {
+	const pairs = splitTop(parent, /,/).flatMap((p) => splitTop(child, /,/).map((c) => (c.includes('&') ? c.replaceAll('&', p) : `${p} ${c}`)));
+	return pairs.join(',');
+}
+
+/* Flat list of style rules. Steam nests @media and selectors inside rules, so a
+ * block's declarations are credited to the full selector around them. Comments
+ * are blanked rather than removed, so the offsets still give correct lines. */
 function parseRules(css) {
 	const text = css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
 	const rules = [];
 	const open = [];
 	let start = 0;
 	let quote = null;
+
+	const flush = (body) => {
+		const at = open.findLast((o) => !o.prelude.startsWith('@'));
+		const skip = open.some((o) => /^@(-webkit-)?keyframes|^@font-face|prefers-contrast/.test(o.prelude));
+		if (at && body.trim() && !skip) rules.push({ selector: at.selector, at: at.at, body: body.trim() });
+	};
+
 	for (let i = 0; i < text.length; i++) {
 		const c = text[i];
 		if (quote) {
@@ -100,16 +115,18 @@ function parseRules(css) {
 		} else if (c === '"' || c === "'") {
 			quote = c;
 		} else if (c === '{') {
-			const raw = text.slice(start, i);
-			open.push({ selector: raw.trim(), at: start + raw.search(/\S/) });
+			const before = text.slice(start, i);
+			const cut = before.lastIndexOf(';') + 1;
+			flush(before.slice(0, cut));
+			const raw = before.slice(cut);
+			const prelude = raw.trim();
+			const parent = open.findLast((o) => !o.prelude.startsWith('@'))?.selector;
+			const selector = parent && !prelude.startsWith('@') ? nest(parent, prelude) : prelude;
+			open.push({ prelude, selector, at: start + cut + raw.search(/\S/) });
 			start = i + 1;
 		} else if (c === '}') {
-			const rule = open.pop();
-			const body = text.slice(start, i).trim();
-			const inKeyframes = open.some((o) => /^@(-webkit-)?keyframes/.test(o.selector));
-			if (rule && body && !rule.selector.startsWith('@') && !inKeyframes) rules.push({ ...rule, body });
-			start = i + 1;
-		} else if (c === ';' && (!open.length || open.at(-1).selector.startsWith('@'))) {
+			flush(text.slice(start, i));
+			open.pop();
 			start = i + 1;
 		}
 	}

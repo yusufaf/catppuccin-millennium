@@ -1,0 +1,90 @@
+/*
+ * Context menus and the lists that drop out of dropdowns.
+ *
+ * Both open in a popup window of their own, titled "Menu", which Millennium
+ * serves the main entrypoint. They can also render inside the friends window,
+ * so this file belongs in both.
+ *
+ * Names are tripled because Steam scopes the desktop version of each rule
+ * under .DesktopUI.
+ *
+ * contextMenu, contextMenuItem and active are written as hashes: Big Picture
+ * has a menu with the same readable names, whose focused, selected and
+ * play/stop rows set text and background separately. Theming half of that
+ * would make it unreadable, so it is left alone.
+ */
+
+/* The popup's own background and the 2px frame around the menu — were #000 */
+html.ContextMenuPopup.ContextMenuPopup body {
+	background-color: var(--ctp-elevated);
+}
+
+html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
+	background-color: var(--ctp-border);
+}
+
+/* Was #3d4450, and a gradient of #3c4047 into #33363d outside .DesktopUI */
+.PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt,
+.GreenEnvelopeMenu.GreenEnvelopeMenu,
+.PopoutSubMenu.PopoutSubMenu .PopoutSubMenuItems {
+	background: var(--ctp-elevated);
+}
+
+/* Was #dcdedf */
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI {
+	--color-text-secondary: var(--ctp-fg-dim);
+	color: var(--ctp-fg);
+}
+
+/* Was #3d4450 on #dcdedf */
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI:hover,
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Was #67707b */
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.disabled,
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.disabled:hover {
+	background-color: transparent;
+	color: var(--ctp-fg-disabled);
+}
+
+/* Checked items — were #6dcff6 */
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
+	color: var(--ctp-brand);
+}
+
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI .contextMenuCheckMark {
+	background-color: var(--ctp-brand);
+}
+
+/* Submenu arrow — was #9ca4a7 */
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.SubMenu .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-fg-dim);
+}
+
+/* Separators — were #67707b and #696969 */
+.ContextMenuHRSeparator.ContextMenuHRSeparator {
+	border-bottom-color: var(--ctp-border-strong);
+}
+
+.ContextMenuSeparator.ContextMenuSeparator.ContextMenuSeparator + ._1n7Wloe5jZ6fSuvV18NNWI {
+	border-top-color: var(--ctp-border-strong);
+}
+
+/* Dropdown list — was #373c44, focused row #3e444d, separator #67707b4d */
+.DialogDropDownMenu.DialogDropDownMenu.DialogDropDownMenu {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.DialogDropDownMenu_Item.DialogDropDownMenu_Item:hover,
+.DialogDropDownMenu_Item.DialogDropDownMenu_Item:focus {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.DialogDropDownMenu_Separator.DialogDropDownMenu_Separator {
+	background-color: var(--ctp-border-strong);
+}

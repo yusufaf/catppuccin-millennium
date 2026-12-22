@@ -66,8 +66,95 @@ textarea:focus {
 	outline: none;
 }
 
+/* Steam repaints fields on hover and focus — was #434953 at 60% and #23262e */
+.DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:is(:hover, :focus, :focus-within) {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* A ring, because these fields have no border to color — was a #000 shadow */
+.DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:is(:focus, :focus-within) {
+	box-shadow: inset 0 0 0 1px var(--ctp-brand);
+}
+
+/* Number boxes beside sliders, and the plain text box — were #8b929a on
+ * #23262e, inverted to #000 on #fff while focused */
+.EditableValue.EditableValue,
+.FakeEditableValue.FakeEditableValue,
+.BasicTextInput.BasicTextInput.BasicTextInput {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+.EditableValue.EditableValue.gpfocus,
+.FakeEditableValue.FakeEditableValue.gpfocus,
+.BasicTextInput.BasicTextInput.BasicTextInput.gpfocus {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
 ::placeholder {
 	color: var(--ctp-fg-placeholder);
+}
+
+/* Dropdown button, and the box Steam draws round list builders — was #dfe3e6
+ * on #3b3f48 at 50%. Kept below two classes on purpose: Steam clears the
+ * background through a parent class where a dropdown doubles as a heading, as
+ * on the library shelves, and that has to keep winning. */
+html ._DialogInputContainer {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Hover, at the same low weight for the same reason */
+html .DialogDropDown:where(:hover:not(.Disabled)) {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Windows where Steam sets its own hover color — was #fff on #464d58. Repeated
+ * because game properties scopes it through four classes. */
+:is(.DialogBody, .SettingsModal, .EulaModalDialog, .AppProperties) .DialogDropDown.DialogDropDown.DialogDropDown.DialogDropDown:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+:is(.DialogBody, .SettingsModal, .EulaModalDialog, .AppProperties) .DialogDropDown.DialogDropDown.DialogDropDown.DialogDropDown.Disabled:hover {
+	background-color: var(--ctp-elevated);
+}
+
+/* Places that set a background but take the text color from the rule above —
+ * were #2f333b, #3d4450 when hovered, and #52535b */
+.inviteLinkContainer .DialogDropDown.DialogDropDown.DialogDropDown,
+.DropDownContainer.DropDownContainer ._DialogInputContainer {
+	background-color: var(--ctp-elevated);
+}
+
+.inviteLinkContainer .DialogDropDown.DialogDropDown.DialogDropDown:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Was #189cff */
+.DialogDropDown_Arrow.DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-brand);
+}
+
+/* Checkbox box — was #000 at 27%, and #090909 when hovered */
+.DialogCheckbox.DialogCheckbox {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: inset 0 0 0 1px var(--ctp-border-strong);
+}
+
+.DialogCheckbox_Container.DialogCheckbox_Container:hover .DialogCheckbox:not(.Disabled),
+.DialogCheckbox_Container.DialogCheckbox_Container:focus .DialogCheckbox:not(.Disabled),
+.DialogCheckbox.DialogCheckbox:is(:hover, :focus):not(.Disabled) {
+	background-color: var(--ctp-elevated);
+}
+
+/* The block-user checkbox stays red — was #4e1f1f */
+.friendInviteBlockContainer.friendInviteBlockContainer.friendInviteBlockContainer .DialogCheckbox.DialogCheckbox {
+	background-color: color-mix(in srgb, var(--ctp-danger) 25%, var(--ctp-bg-deep));
+	box-shadow: none;
 }
 
 /* Checkbox tick. Drawn as an SVG stroke filled from a gradient in the markup,
@@ -86,6 +173,54 @@ textarea:focus {
 
 .ToggleRail.ToggleRail::before {
 	background-color: var(--ctp-brand);
+}
+
+/* The older switch colors its rail and knob by state — were #2d5a81 behind a
+ * gradient of #01c7f9 into #3066f5, and #4b525d when off */
+.ToggleRail.ToggleRail.On {
+	background-color: color-mix(in srgb, var(--ctp-brand) 50%, var(--ctp-elevated-hover));
+}
+
+.Toggle.Toggle .ToggleSwitch.On {
+	background: var(--ctp-brand);
+}
+
+.Toggle.Toggle .ToggleSwitch.Off {
+	background-color: var(--ctp-divider);
+}
+
+/* Sliders. Steam reads the filled part from this variable — was #1a9fff on a
+ * track of rgba(255, 255, 255, 0.15). The white handle works on every flavor. */
+.SliderTrack.SliderTrack {
+	--left-track-color: var(--ctp-brand);
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Were #67707b and #8b929a */
+.SliderControlAndNotches.SliderControlAndNotches.Disabled .SliderTrack::before,
+.SliderControlAndNotches.SliderControlAndNotches.Disabled .SliderHandle {
+	background-color: var(--ctp-divider);
+}
+
+/* Were rgba(255, 255, 255, 0.15) and #1a9fff */
+.SliderNotchTick.SliderNotchTick {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.SliderNotchTick.SliderNotchTick.TickActive {
+	background-color: var(--ctp-brand);
+}
+
+/* The older slider — was #202226 with a #2a2d33 border, filled with a gradient
+ * of #00ccff into #2d73ff, handle #89e7ff into #80aaff */
+.DialogSlider_Slider.DialogSlider_Slider {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-elevated);
+}
+
+.DialogSlider_Value.DialogSlider_Value,
+.DialogSlider_Grabber.DialogSlider_Grabber {
+	background: var(--ctp-brand);
 }
 
 /* Steam marks the focused element in its own gamepad-style navigation */

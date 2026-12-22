@@ -107,8 +107,8 @@ libraryroot.custom.css   entrypoint: main window, menus, modals, toasts
 friends.custom.css       entrypoint: friends list and chat
 webkit.css               entrypoint: store and community web views
 bigpicture.custom.css    entrypoint: Big Picture (tokens only for now)
-src/core/                tokens, base, surfaces, controls, text, Steam color remap
-src/client/              shell, library
+src/core/                tokens, base, surfaces, controls, fields, menus, popovers, text, Steam variables
+src/client/              shell, library, friends
 src/webkit/              store and community
 ```
 
@@ -122,8 +122,9 @@ Two rules keep flavor switching working:
    lose on specificity. Repeat the class name instead of reaching for
    `!important`.
 
-To iterate: restart Steam after each CSS edit. A plain `location.reload()` brings
-the window back **unthemed**, because Millennium only injects on window creation.
+To iterate: reopen the window after each CSS edit, or restart Steam if it is the
+main window. A plain `location.reload()` brings the window back **unthemed**,
+because Millennium only injects on window creation.
 Current clients no longer serve DevTools on a local port;
 [`docs/HANDOFF.md`](docs/HANDOFF.md) covers how to work without it.
 

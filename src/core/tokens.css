@@ -20,6 +20,8 @@
 	--ctp-elevated: var(--ctp-surface0, #313244);
 	--ctp-elevated-hover: var(--ctp-surface1, #45475a);
 	--ctp-elevated-active: var(--ctp-surface2, #585b70);
+	/* Halfway up, so a control on a card still stands out from it */
+	--ctp-card: color-mix(in srgb, var(--ctp-elevated) 50%, var(--ctp-bg));
 
 	/* Lines */
 	--ctp-border: var(--ctp-surface1, #45475a);
