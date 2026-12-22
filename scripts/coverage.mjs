@@ -52,9 +52,8 @@ const SURFACES = {
 
 /* Rules for Big Picture and VR, which the theme leaves alone. */
 const OTHER_UI = /GamepadMode|SteamDeck|QuickAccess|BasicUI|gamepadui|VRDashboard/i;
-const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(|\b(?:white|black)\b/i;
+const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(|(?<![\w-])(?:white|black)(?![\w-])/i;
 const CLASS = /\.(-?[A-Za-z_][\w-]*)/g;
-const LONG_HASH = /^(?=.*[\d_-])[\w-]{19,25}$/;
 
 function option(name) {
 	const i = process.argv.indexOf(`--${name}`);
@@ -131,9 +130,11 @@ function findSteam() {
 /* Millennium embeds its class table as plain JSON, and the readable names of
  * each class module as a JS array, so both can be read from the binary. */
 function loadMillennium(steam) {
-	const binary = ['millennium/lib/millennium.dll', 'millennium/lib/libmillennium_x64.so']
-		.map((p) => join(steam, p))
-		.find(existsSync);
+	const binary = [
+		process.env.MILLENNIUM_RUNTIME_PATH_X64,
+		join(steam, 'millennium/lib/millennium.dll'),
+		'/usr/lib/millennium/libmillennium_x64.so',
+	].find((p) => p && existsSync(p));
 	const text = binary ? readFileSync(binary).toString('latin1') : '';
 
 	let table;
@@ -141,7 +142,7 @@ function loadMillennium(steam) {
 		table = JSON.parse(readFileSync(option('table'), 'utf8'));
 	} else {
 		const start = text.search(/\{\s*"build":\s*\d+,\s*"map":/);
-		if (start === -1) fail('no class table in this Millennium (3.7 or newer is needed), pass --table <file>');
+		if (start === -1) fail(`${binary ? `no class table in ${binary}` : 'Millennium not found'} (3.7 or newer is needed), pass --table <file>`);
 		table = JSON.parse(text.slice(start, text.indexOf('\0', start)));
 	}
 
@@ -185,7 +186,7 @@ function resolve(name) {
 const deadCache = new Map();
 function isDead(name) {
 	if (!deadCache.has(name)) {
-		deadCache.set(name, resolve(name).length === 0 && (LONG_HASH.test(name) || !inScripts(name)));
+		deadCache.set(name, resolve(name).length === 0 && !inScripts(name));
 	}
 	return deadCache.get(name);
 }
