@@ -27,7 +27,9 @@ New-Item -ItemType Junction -Path "$steam\millennium\themes\Catppuccin" -Target 
    the `SharedJSContext` target — *if you have CDP*, which you probably do not;
    see below. **Never `location.reload()`** — Millennium injects only on window
    *creation*, so a reload returns the window completely unthemed and looks like
-   your CSS broke. Without CDP, restart Steam.
+   your CSS broke. Without CDP, close and reopen the window: Settings, game
+   properties and other secondary windows read the CSS again each time they
+   open. The main window needs a Steam restart, and so does changing flavor.
 2. `skin.json` changes need a full Steam restart.
 
 ### CDP is gone as of the August 2026 client — read this first
@@ -59,7 +61,7 @@ Steam's real stylesheets live in `<Steam>/steamui/css/`. They contain every clas
 name the client uses **and the colour each one sets**, which is a better source
 for building a durable class→colour map than scraping the DOM ever was. What
 they cannot give you: which classes are actually present in a given window, and
-any live contrast measurement. Those now depend on the user's screenshots.
+any live contrast measurement. Those need screenshots of the real client.
 
 The files are minified and their names change between builds, so don't hardcode
 one. `scripts/coverage.mjs` parses all of them:
@@ -110,9 +112,12 @@ learned the hard way:
   (~4s) timeout and move on to the next.
 - Always close the socket in a `finally`, or the process hangs after a failed
   candidate.
-- `Page.captureScreenshot` **does not work** on Steam's CEF targets. You cannot
-  see the UI. Ask the user for screenshots, and don't claim a visual result you
-  haven't had confirmed.
+- `Page.captureScreenshot` **does not work** on Steam's CEF targets. On Windows,
+  capture the window from outside instead: `PrintWindow` with flag 2 works even
+  when other windows cover it. `steam://` links open most pages, for example
+  `steam://open/settings/interface` and `steam://nav/games/details/<appid>`.
+  Menus and hover cards only open while Steam has focus, so those still need
+  someone at the machine. Don't claim a visual result nobody has seen.
 
 ### Recon scripts
 
@@ -173,5 +178,5 @@ file for what's next and its current status.
 
 Verify with measurements rather than assumptions — every claim made so far was
 backed by a computed-style read over CDP. State plainly what is unverified. The
-user reviews by screenshot, so ask for one after visible changes; "that's
-expected" is not an acceptable answer when nothing visibly changed.
+user reviews by screenshot, so capture Latte and Mocha after visible changes;
+"that's expected" is not an acceptable answer when nothing visibly changed.

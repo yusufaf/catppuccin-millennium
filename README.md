@@ -122,8 +122,9 @@ Two rules keep flavor switching working:
    lose on specificity. Repeat the class name instead of reaching for
    `!important`.
 
-To iterate: restart Steam after each CSS edit. A plain `location.reload()` brings
-the window back **unthemed**, because Millennium only injects on window creation.
+To iterate: reopen the window after each CSS edit, or restart Steam if it is the
+main window. A plain `location.reload()` brings the window back **unthemed**,
+because Millennium only injects on window creation.
 Current clients no longer serve DevTools on a local port;
 [`docs/HANDOFF.md`](docs/HANDOFF.md) covers how to work without it.
 
