@@ -44,7 +44,7 @@
 	animation-name: none;
 }
 
-.Field.Field.gpfocuswithin .ToggleRail {
+.Field.Field.gpfocuswithin .ToggleRail:not(.On) {
 	background-color: var(--ctp-elevated-active);
 }
 

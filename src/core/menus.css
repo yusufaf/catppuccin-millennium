@@ -7,6 +7,11 @@
  *
  * Names are tripled because Steam scopes the desktop version of each rule
  * under .DesktopUI.
+ *
+ * contextMenu, contextMenuItem and active are written as hashes: Big Picture
+ * has a menu with the same readable names, whose focused, selected and
+ * play/stop rows set text and background separately. Theming half of that
+ * would make it unreadable, so it is left alone.
  */
 
 /* The popup's own background and the 2px frame around the menu — were #000 */
@@ -19,43 +24,43 @@ html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
 }
 
 /* Was #3d4450, and a gradient of #3c4047 into #33363d outside .DesktopUI */
-.contextMenu.contextMenu.contextMenu,
+.PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt,
 .GreenEnvelopeMenu.GreenEnvelopeMenu,
 .PopoutSubMenu.PopoutSubMenu .PopoutSubMenuItems {
 	background: var(--ctp-elevated);
 }
 
 /* Was #dcdedf */
-.contextMenuItem.contextMenuItem.contextMenuItem {
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI {
 	--color-text-secondary: var(--ctp-fg-dim);
 	color: var(--ctp-fg);
 }
 
 /* Was #3d4450 on #dcdedf */
-.contextMenuItem.contextMenuItem.contextMenuItem:hover,
-.contextMenuItem.contextMenuItem.contextMenuItem.active {
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI:hover,
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
 	background-color: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
 }
 
 /* Was #67707b */
-.contextMenuItem.contextMenuItem.contextMenuItem.disabled,
-.contextMenuItem.contextMenuItem.contextMenuItem.disabled:hover {
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.disabled,
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.disabled:hover {
 	background-color: transparent;
 	color: var(--ctp-fg-disabled);
 }
 
 /* Checked items — were #6dcff6 */
-.contextMenuItem.contextMenuItem.contextMenuItem.menuChecked {
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
 	color: var(--ctp-brand);
 }
 
-.contextMenuItem.contextMenuItem .contextMenuCheckMark {
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI .contextMenuCheckMark {
 	background-color: var(--ctp-brand);
 }
 
 /* Submenu arrow — was #9ca4a7 */
-.contextMenuItem.contextMenuItem.SubMenu .SVGIcon_DownArrowContextMenu {
+._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.SubMenu .SVGIcon_DownArrowContextMenu {
 	fill: var(--ctp-fg-dim);
 }
 
@@ -64,7 +69,7 @@ html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
 	border-bottom-color: var(--ctp-border-strong);
 }
 
-.ContextMenuSeparator.ContextMenuSeparator.ContextMenuSeparator + .contextMenuItem {
+.ContextMenuSeparator.ContextMenuSeparator.ContextMenuSeparator + ._1n7Wloe5jZ6fSuvV18NNWI {
 	border-top-color: var(--ctp-border-strong);
 }
 

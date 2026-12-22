@@ -105,8 +105,31 @@ html ._DialogInputContainer {
 	color: var(--ctp-fg);
 }
 
-/* Was #fff on #464d58. Game properties scopes this through four classes. */
-.DialogDropDown.DialogDropDown.DialogDropDown.DialogDropDown.DialogDropDown:hover {
+/* Hover, at the same low weight for the same reason */
+html .DialogDropDown:where(:hover:not(.Disabled)) {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Windows where Steam sets its own hover color — was #fff on #464d58. Repeated
+ * because game properties scopes it through four classes. */
+:is(.DialogBody, .SettingsModal, .EulaModalDialog, .AppProperties) .DialogDropDown.DialogDropDown.DialogDropDown.DialogDropDown:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+:is(.DialogBody, .SettingsModal, .EulaModalDialog, .AppProperties) .DialogDropDown.DialogDropDown.DialogDropDown.DialogDropDown.Disabled:hover {
+	background-color: var(--ctp-elevated);
+}
+
+/* Places that set a background but take the text color from the rule above —
+ * were #2f333b, #3d4450 when hovered, and #52535b */
+.inviteLinkContainer .DialogDropDown.DialogDropDown.DialogDropDown,
+.DropDownContainer.DropDownContainer ._DialogInputContainer {
+	background-color: var(--ctp-elevated);
+}
+
+.inviteLinkContainer .DialogDropDown.DialogDropDown.DialogDropDown:hover {
 	background-color: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
 }
@@ -126,6 +149,12 @@ html ._DialogInputContainer {
 .DialogCheckbox_Container.DialogCheckbox_Container:focus .DialogCheckbox:not(.Disabled),
 .DialogCheckbox.DialogCheckbox:is(:hover, :focus):not(.Disabled) {
 	background-color: var(--ctp-elevated);
+}
+
+/* The block-user checkbox stays red — was #4e1f1f */
+.friendInviteBlockContainer.friendInviteBlockContainer.friendInviteBlockContainer .DialogCheckbox.DialogCheckbox {
+	background-color: color-mix(in srgb, var(--ctp-danger) 25%, var(--ctp-bg-deep));
+	box-shadow: none;
 }
 
 /* Checkbox tick. Drawn as an SVG stroke filled from a gradient in the markup,
