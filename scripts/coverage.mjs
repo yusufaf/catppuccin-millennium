@@ -1,0 +1,273 @@
+#!/usr/bin/env node
+/*
+ * Compares the theme's selectors with the CSS the installed Steam client ships.
+ *
+ *   node scripts/coverage.mjs                      dead selectors + coverage per surface
+ *   node scripts/coverage.mjs --surface downloads  list the untouched rules of one surface
+ *
+ * --steam <dir>   Steam install, if it is not in the default place (or STEAM_DIR)
+ * --table <file>  a table from Millennium's src/class_maps/, instead of the one
+ *                 built into the installed Millennium. Checks dead selectors
+ *                 only, unless Millennium is installed as well.
+ *
+ * Exits 1 if any selector matches nothing. src/webkit/ is not checked: its
+ * classes come from live web pages, not from the client.
+ *
+ * Coverage is the share of Steam's color rules whose target the theme also
+ * targets. It ranks work; it does not say that a surface looks right.
+ */
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/* Names that identify a surface's class modules. "A+B" needs both in one module. */
+const SURFACES = {
+	'Settings and properties shell': ['PagedSettingsDialog_PageListItem', 'SettingsDialogSubHeader', 'NotificationSectionHeader'],
+	'Game properties': ['AppProperties', 'LaunchOptionDialog', 'HotKeyField'],
+	'Switches and sliders': ['ToggleRail', 'SliderControlPanelGroup'],
+	'Context and dropdown menus': ['contextMenu', 'BasicContextMenuContainer', 'DialogDropDownMenu_Item', 'MenuWrapper'],
+	'Main and account menus, titlebar': ['SuperNavMenu', 'RootMenuBar', 'AccountMenuPopup', 'TitleBarControls'],
+	'Toasts and notification tray': ['StandardTemplateContainer', 'DesktopToastPopup', 'PatchNotesLink'],
+	'Downloads': ['DownloadsPage', 'BottomBarContainer', 'BandwidthInputWrapper'],
+	'Storage manager': ['ContentManagement', 'CreateShortcuts'],
+	'Small dialogs': ['ActivateProductDialog', 'AddNonSteamGameDialog', 'BackupAppsDialog', 'ServerBrowserDialog', 'MoveAppsDialog', 'CloudConflictModalContent', 'SystemReportDialog', 'LicensesDialog'],
+	'Library sidebar and search': ['ViewFiltersBar', 'AdvancedSearchPane', 'GameListHomeAndSearch', 'ShowingSearch', 'CloudOutOfDate', 'SectionHeaderContent'],
+	'Library home': ['LibraryHome', 'EventRowCarousel', 'LibraryHomeFriends', 'BasicHomeUpdates', 'LibraryHomeMajorUpdates', 'RecentlyCompletedCarousel', 'InCollection+FeaturedCapsule', 'AppPortraitHover', 'ShowcaseGrid', 'LibraryImageBackgroundGlow'],
+	'Collections': ['DynamicCollectionLabel', 'CollectionBar', 'CollectionSummary', 'NewCollection+CollectionLabel'],
+	'Game page: play bar': ['PlayBar+StatusAndStats', 'PlayButtonContainer', 'GraphAndStats', 'HeaderFeatures'],
+	'Game page: activity and panels': ['AppActivityDay', 'ActivityFeedContainer', 'ActivityCommentThreadMinimized', 'CommunityContentContainer', 'RightAchievementSection', 'BadgeSection', 'FriendsSection', 'ScreenshotsSection', 'DLCSection', 'LinksSection', 'WorkshopContainer', 'WriteReviewContainer'],
+	'Achievements': ['AchievementList', 'AchievementsTable', 'AchievementTooltip', 'RareAchievementIconGlowContainer', 'CompletionBackgroundContainer'],
+	'News viewer': ['EventDetailsPageContainer', 'AppPartnerEventsPage', 'PartnerEventFont', 'TemplateMediaTitle'],
+	'Friends and chat': ['statusAndName', 'PendingVoiceChats', 'ChatTabTransitionGroup', 'chatEntryControls', 'ChatMessageSteamStore', 'RecentChatsList', 'IncomingInvites', 'ChatNoticeCtn', 'mentionDialog', 'MessageReactions', 'EmoticonSelector', 'ItemList+Picker'],
+	'Hover cards and tooltips': ['AppDetailsHover', 'TextToolTip', 'miniProfile', 'GameHoverCapsuleCtn', 'AvatarStatus+AvatarHolder'],
+	'Recordings and screenshots': ['MediaBox', 'StickyHeader+TopListTitle', 'BackgroundRecordingListItem', 'PlaybackControls', 'GameRecordingPlayer', 'TimelineGrid', 'PhaseListContainer', 'ThumbnailContents', 'ShareSheet'],
+	'Soundtrack player': ['SoundtrackPanel', 'MusicPlayerDialog'],
+	'In-game overlay': ['PreviewPinnedView', 'BrowserTabs', 'OverlayClock', 'OverlayGuides', 'NotesPagedSettings', 'BackgroundScreenshot'],
+	'Controller configurator': ['ControllerConfiguratorBackgroundContainer', 'ControllerInputDisplay', 'ConfigurationButton', 'GroupedActivators', 'BindingCells', 'NintendoSwitchLayoutToggle'],
+	'Sign-in': ['QRCodeContainer', 'ConfirmCredntialsNag', 'LoginBackground', 'CachedUsers', 'LoginQR', 'LoginStaticBackground'],
+};
+
+/* Rules for Big Picture and VR, which the theme leaves alone. */
+const OTHER_UI = /GamepadMode|SteamDeck|QuickAccess|BasicUI|gamepadui|VRDashboard/i;
+const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(|(?<![\w-])(?:white|black)(?![\w-])/i;
+const CLASS = /\.(-?[A-Za-z_][\w-]*)/g;
+
+function option(name) {
+	const i = process.argv.indexOf(`--${name}`);
+	return i === -1 ? undefined : process.argv[i + 1];
+}
+
+function fail(message) {
+	console.error(`error: ${message}`);
+	process.exit(2);
+}
+
+const classesIn = (selector) => [...selector.matchAll(CLASS)].map((m) => m[1]);
+
+/* Splits on a separator, ignoring any inside brackets. */
+function splitTop(text, separator) {
+	const parts = [];
+	let depth = 0;
+	let start = 0;
+	for (let i = 0; i < text.length; i++) {
+		if (text[i] === '(' || text[i] === '[') depth++;
+		else if (text[i] === ')' || text[i] === ']') depth--;
+		else if (depth === 0 && separator.test(text[i])) {
+			parts.push(text.slice(start, i));
+			start = i + 1;
+		}
+	}
+	parts.push(text.slice(start));
+	return parts.map((p) => p.trim()).filter(Boolean);
+}
+
+/* Flat list of style rules. Comments are blanked rather than removed, so the
+ * offsets still give correct line numbers. */
+function parseRules(css) {
+	const text = css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+	const rules = [];
+	const open = [];
+	let start = 0;
+	let quote = null;
+	for (let i = 0; i < text.length; i++) {
+		const c = text[i];
+		if (quote) {
+			if (c === '\\') i++;
+			else if (c === quote) quote = null;
+		} else if (c === '"' || c === "'") {
+			quote = c;
+		} else if (c === '{') {
+			const raw = text.slice(start, i);
+			open.push({ selector: raw.trim(), at: start + raw.search(/\S/) });
+			start = i + 1;
+		} else if (c === '}') {
+			const rule = open.pop();
+			const body = text.slice(start, i).trim();
+			const inKeyframes = open.some((o) => /^@(-webkit-)?keyframes/.test(o.selector));
+			if (rule && body && !rule.selector.startsWith('@') && !inKeyframes) rules.push({ ...rule, body });
+			start = i + 1;
+		} else if (c === ';' && (!open.length || open.at(-1).selector.startsWith('@'))) {
+			start = i + 1;
+		}
+	}
+	return { rules, lineAt: (offset) => text.slice(0, offset).split('\n').length };
+}
+
+function findSteam() {
+	const chosen = option('steam') ?? process.env.STEAM_DIR;
+	const candidates = chosen ? [chosen] : [
+		'C:/Program Files (x86)/Steam',
+		join(homedir(), '.steam/steam'),
+		join(homedir(), '.local/share/Steam'),
+	];
+	return candidates.find((dir) => existsSync(join(dir, 'steamui/css')))
+		?? fail(`no Steam client in ${candidates.join(' or ')}, pass --steam <dir>`);
+}
+
+/* Millennium embeds its class table as plain JSON, and the readable names of
+ * each class module as a JS array, so both can be read from the binary. */
+function loadMillennium(steam) {
+	const binary = [
+		process.env.MILLENNIUM_RUNTIME_PATH_X64,
+		join(steam, 'millennium/lib/millennium.dll'),
+		'/usr/lib/millennium/libmillennium_x64.so',
+	].find((p) => p && existsSync(p));
+	const text = binary ? readFileSync(binary).toString('latin1') : '';
+
+	let table;
+	if (option('table')) {
+		table = JSON.parse(readFileSync(option('table'), 'utf8'));
+	} else {
+		const start = text.search(/\{\s*"build":\s*\d+,\s*"map":/);
+		if (start === -1) fail(`${binary ? `no class table in ${binary}` : 'Millennium not found'} (3.7 or newer is needed), pass --table <file>`);
+		table = JSON.parse(text.slice(start, text.indexOf('\0', start)));
+	}
+
+	const modules = [...text.matchAll(/\{n:"([^"]+)",v:\{([^{}]*)\}\}/g)].map((m) => ({
+		names: new Set(m[1].split(',')),
+		classes: [...m[2].matchAll(/:"([^"]*)"/g)].flatMap((v) => v[1].split(' ')),
+	}));
+	return { map: table.map, multi: table.multi ?? {}, names: table.names ?? {}, build: table.build, modules };
+}
+
+const steam = findSteam();
+const { map, multi, names, build, modules } = loadMillennium(steam);
+
+const cssDir = join(steam, 'steamui/css');
+const steamRules = [];
+const live = new Set();
+for (const file of readdirSync(cssDir).filter((f) => f.endsWith('.css'))) {
+	for (const rule of parseRules(readFileSync(join(cssDir, file), 'utf8')).rules) {
+		steamRules.push(rule);
+		for (const c of classesIn(rule.selector)) live.add(c);
+	}
+}
+
+/* Some classes only exist in the markup, so a miss in the CSS is checked
+ * against the scripts before it is called dead. */
+let scripts;
+function inScripts(name) {
+	scripts ??= readdirSync(join(steam, 'steamui'))
+		.filter((f) => f.endsWith('.js'))
+		.map((f) => readFileSync(join(steam, 'steamui', f), 'latin1'));
+	const quoted = new RegExp(`[\`"' ]${name}[\`"' ]`);
+	return scripts.some((s) => s.includes(name) && quoted.test(s));
+}
+
+/* The classes a theme class stands for once Millennium has rewritten it. */
+function resolve(name) {
+	const targets = map[name] ? [map[name]] : (multi[name] ?? names[name] ?? []);
+	return [name, ...targets].filter((c) => live.has(c));
+}
+
+const deadCache = new Map();
+function isDead(name) {
+	if (!deadCache.has(name)) {
+		deadCache.set(name, resolve(name).length === 0 && !inScripts(name));
+	}
+	return deadCache.get(name);
+}
+
+/* First class that stops a selector from matching. Inside :is() or :where()
+ * one live alternative is enough, and :not() can never cause a miss. */
+function deadClass(selector) {
+	let dead;
+	const rest = selector.replace(/:(is|where|not)\(([^()]*)\)/g, (_, kind, inner) => {
+		if (kind !== 'not') {
+			const misses = splitTop(inner, /,/).map(deadClass);
+			if (misses.every(Boolean)) dead ??= misses[0];
+		}
+		return '';
+	});
+	return dead ?? classesIn(rest).find(isDead);
+}
+
+const themed = new Set();
+const dead = [];
+for (const dir of ['core', 'client']) {
+	for (const file of readdirSync(join(ROOT, 'src', dir)).filter((f) => f.endsWith('.css'))) {
+		const path = join(ROOT, 'src', dir, file);
+		const { rules, lineAt } = parseRules(readFileSync(path, 'utf8'));
+		for (const rule of rules) {
+			for (const selector of splitTop(rule.selector, /,/)) {
+				const miss = deadClass(selector);
+				if (miss) {
+					dead.push(`${relative(ROOT, path).replaceAll('\\', '/')}:${lineAt(rule.at)}  .${miss}`);
+					continue;
+				}
+				const target = splitTop(selector, /[\s>+~]/).at(-1).replace(/:not\([^()]*\)/g, '');
+				/* The first class names the element, the rest are usually states. */
+				const own = target.startsWith(':is(') ? classesIn(target) : classesIn(target).slice(0, 1);
+				for (const c of own) for (const t of resolve(c)) themed.add(t);
+			}
+		}
+	}
+}
+
+const nameOf = new Map();
+for (const [name, classes] of Object.entries(names)) for (const c of classes) if (!nameOf.has(c)) nameOf.set(c, name);
+const readable = (selector) => selector.replace(CLASS, (all, c) => (nameOf.has(c) ? `${all}<${nameOf.get(c)}>` : all));
+
+const surfaceOf = new Map();
+for (const [surface, anchors] of Object.entries(SURFACES)) {
+	for (const anchor of anchors) {
+		const wanted = anchor.split('+');
+		const found = modules.filter((m) => wanted.every((n) => m.names.has(n)));
+		if (modules.length && !found.length) console.error(`warning: "${anchor}" (${surface}) is in no class module`);
+		for (const m of found) for (const c of m.classes) if (!surfaceOf.has(c)) surfaceOf.set(c, surface);
+	}
+}
+
+const totals = new Map(Object.keys(SURFACES).map((s) => [s, { all: 0, hit: 0, open: [] }]));
+const seen = new Set();
+for (const { selector, body } of steamRules) {
+	if (OTHER_UI.test(selector) || !COLOR.test(body) || seen.has(selector + body)) continue;
+	seen.add(selector + body);
+	const surface = classesIn(selector).map((c) => surfaceOf.get(c)).find(Boolean);
+	if (!surface) continue;
+	const total = totals.get(surface);
+	total.all++;
+	const hit = splitTop(selector, /,/).some((s) => classesIn(splitTop(s, /[\s>+~]/).at(-1) ?? '').some((c) => themed.has(c)));
+	if (hit) total.hit++;
+	else total.open.push(`${readable(selector)} { ${body} }`);
+}
+
+const filter = option('surface')?.toLowerCase();
+if (!modules.length) {
+	console.log('Coverage per surface needs an installed Millennium, so only dead selectors were checked.');
+} else if (filter) {
+	const matches = [...totals].filter(([s]) => s.toLowerCase().includes(filter));
+	if (!matches.length) fail(`no surface matches "${filter}". Known: ${Object.keys(SURFACES).join(', ')}`);
+	for (const [surface, { open }] of matches) console.log(`${surface}: ${open.length} untouched\n${open.map((r) => `  ${r}`).join('\n')}\n`);
+} else {
+	console.log(`Millennium class table: build ${build}\n`);
+	for (const [surface, { all, hit }] of [...totals].sort((a, b) => a[1].hit / a[1].all - b[1].hit / b[1].all)) {
+		console.log(`${`${Math.round((100 * hit) / all)}%`.padStart(4)}  ${`${hit}/${all}`.padEnd(8)} ${surface}`);
+	}
+}
+
+console.log(dead.length ? `\nDead selectors (${dead.length}):\n${dead.map((d) => `  ${d}`).join('\n')}` : '\nNo dead selectors.');
+process.exitCode = dead.length ? 1 : 0;

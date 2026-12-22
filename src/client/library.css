@@ -12,8 +12,10 @@
 	background-color: var(--ctp-bg);
 }
 
-/* Library home backdrop — was a radial gradient over rgb(36, 40, 47) */
-._3lDczhulqraStjCitLYJ1K._3lDczhulqraStjCitLYJ1K {
+/* Game page backdrop — was a radial gradient over rgb(36, 40, 47).
+ * This is the scroll body's ScrollContainer class, which is the one that sets
+ * the color. The bare scroll body has no rules of its own in newer clients. */
+._2l416KfEtI4CL0mCUEmOBw._2l416KfEtI4CL0mCUEmOBw {
 	background-color: var(--ctp-bg);
 	background-image: radial-gradient(100% 100% at 45% 35%, var(--ctp-elevated) 0%, var(--ctp-bg) 60%);
 }
@@ -62,9 +64,12 @@
 }
 
 /* Scroll backdrops layered behind the home feed — were gradients from
- * rgb(45,51,60) into rgb(36,40,47) / rgb(23,29,37) */
+ * rgb(45,51,60) into rgb(36,40,47) / rgb(23,29,37).
+ *
+ * Millennium's table does not translate the second one, so it is written as
+ * :is(old, new). Only do this for classes scripts/coverage.mjs reports. */
 ._3Sb2o_mQ30IDRh0C72QUUu._3Sb2o_mQ30IDRh0C72QUUu,
-._3VQUewWB8g6Z5qB4C7dGFr._3VQUewWB8g6Z5qB4C7dGFr,
+:is(._3VQUewWB8g6Z5qB4C7dGFr, ._4jbG0oe2QO4-):is(._3VQUewWB8g6Z5qB4C7dGFr, ._4jbG0oe2QO4-),
 ._17uEBe5Ri8TMsnfELvs8-N._17uEBe5Ri8TMsnfELvs8-N {
 	background-image: linear-gradient(var(--ctp-bg-alt) 0%, var(--ctp-bg) 20%);
 }

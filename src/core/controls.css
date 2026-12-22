@@ -27,15 +27,13 @@
 }
 
 /* Primary / confirmatory actions carry the accent */
-.DialogButton.DialogButton.Primary,
-.DialogButton.DialogButton.DialogButtonPrimary {
+.DialogButton.DialogButton.Primary {
 	background-color: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
 	font-weight: 600;
 }
 
-.DialogButton.DialogButton.Primary:hover,
-.DialogButton.DialogButton.DialogButtonPrimary:hover {
+.DialogButton.DialogButton.Primary:hover {
 	background-color: var(--ctp-brand);
 	filter: brightness(1.1);
 }
@@ -72,11 +70,22 @@ textarea:focus {
 	color: var(--ctp-fg-placeholder);
 }
 
-/* Checkboxes and toggles */
-.DialogCheckbox.DialogCheckbox .Checked,
-.DialogToggle.DialogToggle .On {
+/* Checkbox tick. Drawn as an SVG stroke filled from a gradient in the markup,
+ * so the box itself never changes color when checked. Left at low specificity
+ * on purpose: Steam's red tick on the block-user checkbox has to keep winning. */
+.DialogCheckbox .SVGIcon_DialogCheck path {
+	stroke: var(--ctp-brand);
+}
+
+/* Switches. The "on" color is a ::before that slides across the rail, so it is
+ * present in both states and only its position changes — was #1a9fff on a rail
+ * of rgba(255, 255, 255, 0.15). */
+.ToggleRail.ToggleRail {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.ToggleRail.ToggleRail::before {
 	background-color: var(--ctp-brand);
-	color: var(--ctp-brand-fg);
 }
 
 /* Steam marks the focused element in its own gamepad-style navigation */

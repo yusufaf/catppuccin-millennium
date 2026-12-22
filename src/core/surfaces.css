@@ -26,7 +26,6 @@
 	color: var(--ctp-fg-muted);
 }
 
-.DialogDescription.DialogDescription,
 .DialogBodyText.DialogBodyText {
 	color: var(--ctp-fg-dim);
 }
@@ -36,7 +35,6 @@
 	border-color: var(--ctp-border);
 }
 
-.ModalPosition.ModalPosition .ModalPositionEasing,
 .ModalDialogPopup.ModalDialogPopup {
 	color: var(--ctp-fg);
 }

@@ -30,16 +30,60 @@
 	color: var(--ctp-brand-fg);
 }
 
-/* Settings window: left page list and content area */
+/* Page list on the left of settings and properties — was #2a2d34. The plain
+ * PageListColumn class is the controller configurator's version of it. */
+.PagedSettingsDialog_PageListColumn.PagedSettingsDialog_PageListColumn,
 .PageListColumn.PageListColumn {
 	background-color: var(--ctp-bg-alt);
 	border-right: 1px solid var(--ctp-border);
 }
 
-.PageListColumn.PageListColumn .PageListItem_Selected,
-.PageListColumn.PageListColumn [class*='PageListItem'][class*='Selected'] {
-	background-color: var(--ctp-elevated);
+/* Heading above the list, and the hairlines in it — were #1a9fff and #3d4450 */
+.PagedSettingsDialog_Title.PagedSettingsDialog_Title {
+	color: var(--ctp-brand);
+}
+
+.PageListSeparator.PageListSeparator {
+	background-color: var(--ctp-border);
+}
+
+/* Page rows. The text has to move with the column above or it disappears on
+ * Latte — was #b8bcbf, and #3d4450 on #dcdedf when hovered. */
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem,
+.PageListItem.PageListItem {
+	color: var(--ctp-fg-muted);
+}
+
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem:hover:not(.Active),
+.PageListItem.PageListItem:hover:not(.Active) {
+	background-color: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
+}
+
+/* Selected page — was #fff on #3d4450 */
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.Active,
+.PageListItem.PageListItem.Active {
+	background-color: var(--ctp-elevated);
+	background-image: none;
+	color: var(--ctp-fg);
+}
+
+/* Keyboard and gamepad focus — was #fff on #3d4450 */
+.PageListItem.PageListItem.PageListItem:focus {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Pages that cannot be opened — were #23262e behind the settings rows, and
+ * #414141 text in the controller list. Tripled so they outrank the hover rule above. */
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.DisabledItem,
+.PageListItem.PageListItem.PageListItem.DisabledItem {
+	background-color: transparent;
+	color: var(--ctp-fg-disabled);
+}
+
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem .PageListItem_Icon {
+	color: inherit;
 }
 
 /* Tooltips */

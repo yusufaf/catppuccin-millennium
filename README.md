@@ -16,14 +16,15 @@ Soothing pastel theme for the **Steam desktop client**, built for the
 all fourteen accents, switchable from Steam's own settings.
 
 > [!WARNING]
-> **Early work in progress.** The library, window shell, dialogs and controls
-> are themed. Context menus, the friends list and chat, notification toasts,
-> the downloads page and Big Picture Mode are **not** themed yet. Screenshots
-> are pending. See [Status](#status).
+> **Early work in progress.** The window shell, library frame, friends list and
+> basic controls are themed. Most other windows and pages are only partly
+> themed or still stock Steam. Screenshots are pending. See [Status](#status).
 
 ## Requirements
 
-- [Millennium](https://steambrew.app/) installed
+- [Millennium](https://steambrew.app/) 3.7 or newer. Steam renamed its generated
+  class names in late 2026, and 3.7 is the first version that translates the
+  names this theme uses.
 - Steam on Windows or Linux
 
 ## Installation
@@ -56,13 +57,19 @@ links, focus and primary actions.
 | Area | State |
 | --- | --- |
 | Window shell, titlebar, window controls | themed |
-| Library: sidebar, shelves, game pages, selection | themed |
-| Dialogs, buttons, inputs, dropdowns | themed |
-| Store & Community web views | first pass, needs verification |
-| Context menus, modals | partial |
-| Friends list, chat, notification toasts | not started |
-| Downloads page, game properties | not started |
+| Library frame: navigation, sidebar, home backdrop | themed |
+| Dialogs, buttons, inputs, checkboxes, switches | basics themed |
+| Friends list and chat | first pass, needs verification |
+| Library home, collections, game page | partial |
+| Settings, main menus, downloads, game properties | partial |
+| Store & Community, older pages | first pass, needs verification |
+| Store & Community, newer pages (cart, charts, market, workshop) | not started |
+| Context menus, notification toasts, storage manager | not started |
+| Recordings, soundtrack player, overlay, controller layouts, sign-in | not started, planned after 1.0 |
 | Big Picture Mode | not started (tokens only) |
+
+The [issue tracker](https://github.com/yusufaf/catppuccin-millennium/issues) has
+the details for each area.
 
 ## Known issues
 
@@ -75,8 +82,8 @@ links, focus and primary actions.
   near-white text in many places, which only breaks visibly on a light flavor.
 - Rules that target Steam's generated class names will break when Steam
   regenerates them. Each such rule records the color it replaces, so re-mapping
-  after a Steam update is mechanical. Verified against the July 2026 client
-  (Chrome 126).
+  after a Steam update is mechanical. Selectors were last checked against
+  client build 1797451042 (December 2026).
 
 ## Development
 
@@ -86,7 +93,12 @@ Palette CSS is generated from the official palette with
 
 ```bash
 just build      # regenerate flavor + accent CSS
+just check      # no stray palette variables or hardcoded colors
+just coverage   # selectors Steam no longer has, and what is left to theme
 ```
+
+`just coverage` needs Node, Steam and Millennium installed. It compares selectors
+with the CSS Steam ships, so it cannot tell you whether something looks right.
 
 Everything else is hand-written vanilla CSS. Layout:
 
@@ -110,10 +122,10 @@ Two rules keep flavor switching working:
    lose on specificity. Repeat the class name instead of reaching for
    `!important`.
 
-To iterate: launch Steam with `-dev`, then after each CSS edit run
-`SteamClient.Browser.RestartJSContext()` from the `SharedJSContext` target at
-`http://127.0.0.1:8080`. A plain `location.reload()` brings the window back
-**unthemed** — Millennium only injects on window creation.
+To iterate: restart Steam after each CSS edit. A plain `location.reload()` brings
+the window back **unthemed**, because Millennium only injects on window creation.
+Current clients no longer serve DevTools on a local port;
+[`docs/HANDOFF.md`](docs/HANDOFF.md) covers how to work without it.
 
 ## 💝 Thanks to
 
