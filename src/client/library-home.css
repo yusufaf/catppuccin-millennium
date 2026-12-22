@@ -238,7 +238,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 	color: var(--ctp-fg);
 }
 
-:is(.PageClickContainer.PageClickContainer, .PageableCloseButton) svg :is(polyline, line) {
+:is(.PageClickContainer.PageClickContainer, .PageButtons, .PageableCloseButton) svg :is(polyline, line) {
 	stroke: var(--ctp-fg);
 }
 

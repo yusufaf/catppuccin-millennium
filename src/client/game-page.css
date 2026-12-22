@@ -706,8 +706,7 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 	color: var(--ctp-fg);
 }
 
-/* Panels on the right. Text without a color of its own was #fff, such as
- * "Manual" under Additional Content. */
+/* Panels on the right. Text without a color of its own was #fff. */
 .AppDetailsSection.AppDetailsSection {
 	color: var(--ctp-fg);
 }
@@ -787,6 +786,20 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 /* Was a blue-grey glow */
 .DLCSection.DLCSection ._1dnSK2Mfg0BLZEr7qHSm_m {
 	background: none;
+}
+
+/* Soundtracks and the manual — were #fff at 88%, and 50% for the details */
+.AdditionalItem.AdditionalItem:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.AdditionalItem.AdditionalItem .QDrH3LZtEjz3M1fiLS_f_,
+.AdditionalItem.AdditionalItem:hover .QDrH3LZtEjz3M1fiLS_f_ {
+	color: var(--ctp-fg);
+}
+
+.Soundtracks.Soundtracks .SoundtrackDetails :is(.Artist, .TracksDetails) {
+	color: var(--ctp-fg-dim);
 }
 
 .StoreGameCapsule.StoreGameCapsule {
