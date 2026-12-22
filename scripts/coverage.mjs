@@ -28,7 +28,7 @@ const SURFACES = {
 	'Settings and properties shell': ['PagedSettingsDialog_PageListItem', 'SettingsDialogSubHeader', 'NotificationSectionHeader'],
 	'Game properties': ['AppProperties', 'LaunchOptionDialog', 'HotKeyField'],
 	'Switches and sliders': ['ToggleRail', 'SliderControlPanelGroup'],
-	'Context and dropdown menus': ['contextMenu', 'BasicContextMenuContainer', 'DialogDropDownMenu_Item', 'MenuWrapper'],
+	'Context and dropdown menus': ['ContextMenuPopup', 'DialogDropDownMenu_Item', 'MenuWrapper'],
 	'Main and account menus, titlebar': ['SuperNavMenu', 'RootMenuBar', 'AccountMenuPopup', 'TitleBarControls'],
 	'Toasts and notification tray': ['StandardTemplateContainer', 'DesktopToastPopup', 'PatchNotesLink'],
 	'Downloads': ['DownloadsPage', 'BottomBarContainer', 'BandwidthInputWrapper'],
@@ -85,6 +85,12 @@ function splitTop(text, separator) {
 	return parts.map((p) => p.trim()).filter(Boolean);
 }
 
+/* Full selector of a nested rule: every parent paired with every child. */
+function nest(parent, child) {
+	const pairs = splitTop(parent, /,/).flatMap((p) => splitTop(child, /,/).map((c) => (c.includes('&') ? c.replaceAll('&', p) : `${p} ${c}`)));
+	return pairs.join(',');
+}
+
 /* Flat list of style rules. Steam nests @media and selectors inside rules, so a
  * block's declarations are credited to the full selector around them. Comments
  * are blanked rather than removed, so the offsets still give correct lines. */
@@ -115,7 +121,7 @@ function parseRules(css) {
 			const raw = before.slice(cut);
 			const prelude = raw.trim();
 			const parent = open.findLast((o) => !o.prelude.startsWith('@'))?.selector;
-			const selector = !parent ? prelude : prelude.includes('&') ? prelude.replaceAll('&', parent) : `${parent} ${prelude}`;
+			const selector = parent && !prelude.startsWith('@') ? nest(parent, prelude) : prelude;
 			open.push({ prelude, selector, at: start + cut + raw.search(/\S/) });
 			start = i + 1;
 		} else if (c === '}') {
