@@ -1,0 +1,71 @@
+/*
+ * The achievements page of a game. The gold glow marks rare achievements, so it
+ * keeps its stock color.
+ */
+
+/* A row — was #23262e */
+:is(._2Kmn7fJOkLT4KyWl467a9M._2Kmn7fJOkLT4KyWl467a9M, ._2cIsMgTamV-qptkDKO0XNC),
+:is(._316Uo4SBrQ_beBdSYn2HNO._316Uo4SBrQ_beBdSYn2HNO, ._3SGC6De_ZUjSViw20mnvYv),
+.SortableUserAchievementInner.SortableUserAchievementInner {
+	background: var(--ctp-card);
+}
+
+/* The hashes here have no readable name: the description, the percentage and
+ * the bar behind it, once for each of two builds of the same list */
+._316Uo4SBrQ_beBdSYn2HNO._316Uo4SBrQ_beBdSYn2HNO .UWkKthLfz_5MM3NdASE2W .GsLtJPzSf1w-,
+._3SGC6De_ZUjSViw20mnvYv._3SGC6De_ZUjSViw20mnvYv ._1HHLcoc2RojOP6yDCiMitt .ghher0jY-OA-,
+._316Uo4SBrQ_beBdSYn2HNO._316Uo4SBrQ_beBdSYn2HNO .UWkKthLfz_5MM3NdASE2W .Zoy4Cl4jObtENnsc8sYfx ._3LS_NZyqY77COuRN-Z3TVB,
+._3SGC6De_ZUjSViw20mnvYv._3SGC6De_ZUjSViw20mnvYv ._1HHLcoc2RojOP6yDCiMitt .kWiUEI_ck_xmZO8xLeBOi ._2t0Fm9FFhcdDLlbSptB_vt,
+._3FQHgRosfNJYE44Fsd_U6z._3FQHgRosfNJYE44Fsd_U6z ._15Sq7cUNoqw6cLYwZSfdWb ._2t0Fm9FFhcdDLlbSptB_vt,
+.UserContext.UserContext ._1q1w8VViEHqNuYLDGtBCV8,
+.MyAchievementsHeader.MyAchievementsHeader ._2LSKtMWWMT5Pne2vGJOtiF {
+	color: var(--ctp-fg);
+}
+
+._316Uo4SBrQ_beBdSYn2HNO._316Uo4SBrQ_beBdSYn2HNO .UWkKthLfz_5MM3NdASE2W .Zoy4Cl4jObtENnsc8sYfx ._2Ln1U7XsWGs-,
+._3SGC6De_ZUjSViw20mnvYv._3SGC6De_ZUjSViw20mnvYv ._1HHLcoc2RojOP6yDCiMitt .kWiUEI_ck_xmZO8xLeBOi .WPXwnrn16CQ-,
+.FriendAchievementsListHeader.FriendAchievementsListHeader .NotOwnedMessage {
+	color: var(--ctp-fg-dim);
+}
+
+._316Uo4SBrQ_beBdSYn2HNO._316Uo4SBrQ_beBdSYn2HNO .UWkKthLfz_5MM3NdASE2W .qB3n0TXyDbU-,
+._3SGC6De_ZUjSViw20mnvYv._3SGC6De_ZUjSViw20mnvYv ._1HHLcoc2RojOP6yDCiMitt .Q9ExVcFnTZs-,
+._2Kmn7fJOkLT4KyWl467a9M._2Kmn7fJOkLT4KyWl467a9M .diRnviSt0ss-,
+._2cIsMgTamV-qptkDKO0XNC._2cIsMgTamV-qptkDKO0XNC .rG8yzT5u2TI- {
+	background-color: var(--ctp-elevated);
+}
+
+/* Hidden achievements — were #cacbcd on #3b414a */
+:is(.M5YgSyrfvCXXY_XYhYzcl.M5YgSyrfvCXXY_XYhYzcl, ._2V2sHETNfa62yMoDwSF3_t):after,
+:is(._1smYxH70zcX0D3CUQDwF3o._1smYxH70zcX0D3CUQDwF3o, ._1ABm6sfuqiZZDSL9z8mW1a) {
+	background: var(--ctp-elevated);
+	box-shadow: none;
+	color: var(--ctp-fg-muted);
+}
+
+.SummaryHeading.SummaryHeading,
+.CompactHeader.CompactHeader {
+	background: var(--ctp-bg-alt);
+}
+
+/* Tooltip */
+.AchievementTooltipBody.AchievementTooltipBody .AchievementIconBackground {
+	background: var(--ctp-bg-alt);
+}
+
+.AchievementTooltipBody.AchievementTooltipBody .UnlockInfo {
+	background: var(--ctp-elevated);
+}
+
+/* Were #1a9fff and #c26cd2, for the base game and for extra content */
+.AvatarAchievement.AvatarAchievement {
+	border-color: var(--ctp-brand);
+}
+
+.CompletedGroup.CompletedGroup.Base {
+	color: var(--ctp-brand);
+}
+
+.CompletedGroup.CompletedGroup._1cuoNm1HZSBRFue8eeEfUX {
+	color: var(--ctp-pink);
+}

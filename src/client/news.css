@@ -1,0 +1,268 @@
+/*
+ * The news viewer: the list of a game's posts and a single post. Hashes stand
+ * in for names that other parts of Steam share. The tools Steam shows only to
+ * the developer of a game are left alone.
+ */
+
+/* Page and post — were #24282e, and a #42454c gradient on #25282e */
+.EventDetailsPageContainer.EventDetailsPageContainer,
+.A_A2B6fTn_MPLlGCmsLtd.A_A2B6fTn_MPLlGCmsLtd .ToolBar {
+	background: var(--ctp-bg);
+}
+
+.EventBody.EventBody,
+._1KsYSVzmvIfRivBTcx-_GE._1KsYSVzmvIfRivBTcx-_GE {
+	background: var(--ctp-bg-alt);
+	box-shadow: 0 0 15px color-mix(in srgb, var(--ctp-bg-deep) 40%, transparent);
+}
+
+.EventCoverImageBackground.EventCoverImageBackground,
+._30-E9De2BTSA_LQAluUDUI._30-E9De2BTSA_LQAluUDUI,
+.EventDescriptionContainer.EventDescriptionContainer .ToolBar {
+	background-color: var(--ctp-bg-alt);
+}
+
+.DetailArtworkAgeNotAppropriate.DetailArtworkAgeNotAppropriate .EventBackgroundBlur {
+	background: var(--ctp-bg-deep);
+}
+
+.EventDetailsGame.EventDetailsGame {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+.GameActions.GameActions {
+	background: var(--ctp-elevated);
+}
+
+/* Title block — were #eaeaeb, #ccc and #868f98 */
+.TqEPC9bhvVpZ1rb3Z8Mbd.TqEPC9bhvVpZ1rb3Z8Mbd,
+._3_SEiDNs-lzwV7cTF6gcgt._3_SEiDNs-lzwV7cTF6gcgt .TqEPC9bhvVpZ1rb3Z8Mbd:hover {
+	color: var(--ctp-fg);
+}
+
+.EventDetailsType.EventDetailsType,
+.EventDetailsSubTitle.EventDetailsSubTitle,
+.efy3k8RozzxfFidgbdfZZ.efy3k8RozzxfFidgbdfZZ {
+	color: var(--ctp-fg-muted);
+}
+
+._3_SEiDNs-lzwV7cTF6gcgt._3_SEiDNs-lzwV7cTF6gcgt ._2KsEbGy9kiSDeQpcqEc9DG,
+.EventTypeAndTimeRow.EventTypeAndTimeRow .TimeandPostedBy,
+.EventTypeAndTimeRow.EventTypeAndTimeRow .TimeandPostedBy .PostedBy {
+	color: var(--ctp-fg-dim);
+}
+
+._3_SEiDNs-lzwV7cTF6gcgt._3_SEiDNs-lzwV7cTF6gcgt .EventDetailTitleContainer {
+	background: none;
+}
+
+/* Was #289cff */
+.EventTypeAndTimeRow.EventTypeAndTimeRow .TimeandPostedBy .Udzrpqr8534T5DvVZveNP {
+	color: var(--ctp-brand);
+}
+
+.EventTypeAndTimeRow.EventTypeAndTimeRow.WithReminder {
+	background-color: var(--ctp-card);
+}
+
+/* Text of a post — was #cfd2d3, with #80bcd2 links */
+.A_A2B6fTn_MPLlGCmsLtd.A_A2B6fTn_MPLlGCmsLtd {
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+.A_A2B6fTn_MPLlGCmsLtd.A_A2B6fTn_MPLlGCmsLtd a:not(.LinkButton, .WidgetTag) {
+	color: var(--ctp-link);
+}
+
+.A_A2B6fTn_MPLlGCmsLtd.A_A2B6fTn_MPLlGCmsLtd a:not(.LinkButton, .WidgetTag):hover {
+	color: var(--ctp-fg);
+}
+
+:is(._2LYsFAwy8wdRJQTNJOUcsT._2LYsFAwy8wdRJQTNJOUcsT, ._6-VR2WCBCDupCcUN5INQM, ._1sGnlGwCeaGUp63h4Lx-pU, .Header4, .Header5, .WBzrd438Bd8Z3J-j_iglW),
+.PullQuote.PullQuote,
+.SaleSectionHeader.SaleSectionHeader,
+:is(.CollapsableSectionTitle.CollapsableSectionTitle, ._7Qc_eWjn_s3VWDe79FmEq, .EventSectionTitle) {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.SaleSectionHeader.SaleSectionHeader span {
+	color: var(--ctp-fg-dim);
+}
+
+.HR.HR,
+._3B5HO7jdTpNaectJS1a6UZ._3B5HO7jdTpNaectJS1a6UZ {
+	background-color: var(--ctp-border);
+	border-color: var(--ctp-border);
+	color: var(--ctp-border);
+}
+
+._3MQ0Cuf_h-nZ81xIubg8rh._3MQ0Cuf_h-nZ81xIubg8rh,
+.CodeBlock.CodeBlock {
+	border-color: var(--ctp-border-strong);
+}
+
+/* Covered until it is hovered, so the text has to match the background */
+._3kRr4bh8twnlt_7wcEFZr3._3kRr4bh8twnlt_7wcEFZr3 {
+	background-color: var(--ctp-elevated-active);
+	color: var(--ctp-elevated-active);
+}
+
+._3kRr4bh8twnlt_7wcEFZr3._3kRr4bh8twnlt_7wcEFZr3:is(:hover, ._3g1-8c9NBcNDwW4-6x1pM6) {
+	color: var(--ctp-fg);
+}
+
+.Table.Table :is(.TableRow, .TableRow:first-of-type, .TableCell, .TableCell:first-of-type),
+th.TableCell.TableCell,
+th.TableCell.TableCell:first-of-type {
+	border-color: var(--ctp-border);
+}
+
+th.TableCell.TableCell {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.ExpandSectionBlock.ExpandSectionBlock .ExpandSectionHeader,
+.ExpandSectionBlock.ExpandSectionBlock .ExpandSectionHeader:hover,
+.ExpandSectionBlock.ExpandSectionBlock.ExpandSection_WithTitle .ExpandSectionHeader {
+	--bbcode-expandsection-arrow-fill: var(--ctp-fg-muted);
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.ExpandSectionBlock.ExpandSectionBlock .ExpandSectionBody {
+	border-color: var(--ctp-border);
+}
+
+/* Buttons in a post — were #2681da */
+a._3TN0uESBGJ-kUDPWWX2YWz._3TN0uESBGJ-kUDPWWX2YWz,
+._1L8MouFdSBwf8mcqLtAIPu._1L8MouFdSBwf8mcqLtAIPu .LinkButton {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+a._3TN0uESBGJ-kUDPWWX2YWz._3TN0uESBGJ-kUDPWWX2YWz span {
+	color: var(--ctp-brand-fg);
+}
+
+a._3TN0uESBGJ-kUDPWWX2YWz._3TN0uESBGJ-kUDPWWX2YWz:hover {
+	background-color: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+	color: var(--ctp-brand-fg);
+}
+
+/* Were #3d4450, and a #399aec glow for the main one */
+._1ABCOz8DSrl-YJdh1xD-m0._1ABCOz8DSrl-YJdh1xD-m0,
+._1ABCOz8DSrl-YJdh1xD-m0._1ABCOz8DSrl-YJdh1xD-m0._1dDpSuaJBGZzS41s0SPk4c {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+._1ABCOz8DSrl-YJdh1xD-m0._1ABCOz8DSrl-YJdh1xD-m0:hover,
+._1ABCOz8DSrl-YJdh1xD-m0._1ABCOz8DSrl-YJdh1xD-m0._1dDpSuaJBGZzS41s0SPk4c:hover {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+._1ABCOz8DSrl-YJdh1xD-m0._1ABCOz8DSrl-YJdh1xD-m0._30iplBvtu2x5qDH5gkzuvV,
+._1ABCOz8DSrl-YJdh1xD-m0._1ABCOz8DSrl-YJdh1xD-m0._30iplBvtu2x5qDH5gkzuvV:hover {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.TTip.TTip,
+span.tooltip_Ctn.tooltip_Ctn {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.PreservedUnsupportedTag.PreservedUnsupportedTag ._3SEDw4GZynd3ZmTQWlyOcS {
+	color: var(--ctp-fg-dim);
+}
+
+/* Heading of the list, with links to the game's other pages — was #3d424c */
+.AppPartnerEventsBanner.AppPartnerEventsBanner {
+	background: var(--ctp-bg-alt);
+	box-shadow: 0 0 10px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+.AppBannerGroup.AppBannerGroup .AppBannerTitle {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.AppBannerGroup.AppBannerGroup .AppBannerLogoCtn {
+	background: transparent;
+}
+
+.AppBannerGroup.AppBannerGroup .AppBannerLink {
+	--apppartnerevents-bannerlink-icon-fill: var(--ctp-fg-muted);
+	color: var(--ctp-fg-muted);
+}
+
+.AppBannerGroup.AppBannerGroup .AppBannerLink:hover {
+	--apppartnerevents-bannerlink-icon-fill: var(--ctp-fg);
+	color: var(--ctp-fg);
+}
+
+.AppBannerGroup.AppBannerGroup :is(.HeaderButtonDark, .AppBannerLinkDDButton) {
+	background: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+.AppBannerGroup.AppBannerGroup :is(.HeaderButtonDark, .AppBannerLinkDDButton):hover {
+	background: var(--ctp-elevated-hover);
+	box-shadow: none;
+	color: var(--ctp-fg);
+	fill: var(--ctp-fg);
+}
+
+.RssRow.RssRow svg {
+	fill: var(--ctp-fg-muted);
+}
+
+.AppSummaryCtn.AppSummaryCtn {
+	background: var(--ctp-bg-alt);
+	border-top-color: var(--ctp-border);
+}
+
+/* Previous, next and close — were #44444b with a #63636d edge */
+.ScrollButton.ScrollButton,
+._1_vCR1dPfyJ7_yukwDqblf._1_vCR1dPfyJ7_yukwDqblf {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	box-shadow: 0 3px 32px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+.ScrollButton.ScrollButton:hover,
+._1_vCR1dPfyJ7_yukwDqblf._1_vCR1dPfyJ7_yukwDqblf:hover {
+	--apppartnerevents-scrollbutton-icon-fill: var(--ctp-fg);
+	--apppartnerevents-closebutton-icon-stroke: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+	border-color: var(--ctp-border-strong);
+}
+
+.ScrollButton.ScrollButton svg polygon {
+	fill: var(--apppartnerevents-scrollbutton-icon-fill, var(--ctp-fg-muted));
+}
+
+._1_vCR1dPfyJ7_yukwDqblf._1_vCR1dPfyJ7_yukwDqblf svg line {
+	stroke: var(--apppartnerevents-closebutton-icon-stroke, var(--ctp-fg-muted));
+}
+
+.EventSectionSpacer.EventSectionSpacer {
+	border-top-color: var(--ctp-border);
+}
+
+.EventSectionMoreBtn.EventSectionMoreBtn {
+	border-color: var(--ctp-border-strong);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+.EventSectionMoreBtn.EventSectionMoreBtn:hover {
+	background: var(--ctp-elevated);
+	box-shadow: none;
+}

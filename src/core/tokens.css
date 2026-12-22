@@ -47,6 +47,9 @@
 	--ctp-warning: var(--ctp-yellow, #f9e2af);
 	--ctp-danger: var(--ctp-red, #f38ba8);
 	--ctp-info: var(--ctp-sky, #89dceb);
+	/* Installed and ready to play. Pulled toward the text color, so a label on it
+	 * stays readable on Latte */
+	--ctp-ready: color-mix(in srgb, var(--ctp-success) 75%, var(--ctp-fg));
 
 	/* Friend presence. Steam distinguishes these by colour alone, so they are
 	 * kept as separate hues and deliberately NOT tied to the accent — an
