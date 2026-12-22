@@ -58,6 +58,9 @@
 	 * state needs a hue of its own. */
 	--ctp-presence-broadcast: var(--ctp-lavender, #b4befe);
 
+	/* Extra content, where Steam tells it apart from the base game by color */
+	--ctp-dlc: var(--ctp-pink, #f5c2e7);
+
 	/* What a drive is filled with. Told apart by color alone, so like presence
 	 * these are fixed hues that the accent cannot collide with. */
 	--ctp-usage-games: var(--ctp-blue, #89b4fa);

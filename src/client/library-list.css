@@ -353,8 +353,7 @@
 	color: var(--ctp-fg);
 }
 
-/* A tile — was #313d53, and #6278a3 when hovered. The name sits on artwork, so
- * it stays white with its shadow. */
+/* A tile — was #313d53, and #6278a3 when hovered */
 .Collection.Collection {
 	background: var(--ctp-elevated);
 }
@@ -363,7 +362,23 @@
 	background: var(--ctp-elevated-hover);
 }
 
+/* The name was #fff with a shadow. Steam blends the artwork with the tile's own
+ * color, so on Latte the name would be white on a pale tint. It gets a backing
+ * of its own, which works over any artwork. */
+.Collection.Collection .CollectionLabel,
+.Collection.Collection:is(:hover, :focus) .CollectionLabel {
+	background: color-mix(in srgb, var(--ctp-bg) 80%, transparent);
+	border-radius: var(--ctp-radius-sm);
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.Collection.Collection .CollectionLabel .CollectionLabelCount {
+	color: var(--ctp-fg-dim);
+}
+
 .Collection.Collection.NewCollection {
+	background: none;
 	border-color: var(--ctp-border);
 }
 
@@ -373,8 +388,7 @@
 
 .Collection.Collection.NewCollection .CollectionLabel,
 .Collection.Collection:is(:hover, :focus).NewCollection .CollectionLabel {
-	color: var(--ctp-fg);
-	text-shadow: none;
+	background: none;
 }
 
 .Collection.Collection .BigPlus,

@@ -316,7 +316,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 ._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU.bOoe-_rU7t3I14HXKMBMs,
 ._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3._1L8RnIfWM1T6AMso4NWh6Z {
-	color: var(--ctp-mauve);
+	color: color-mix(in srgb, var(--ctp-presence-broadcast) 75%, var(--ctp-fg));
 }
 
 /* Large updates of games you play — was #303030 with a #47bfff button */
@@ -405,7 +405,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 .LibraryItemBoxSubscript.LibraryItemBoxSubscript.CompletedGroups {
 	--award-base-color: var(--ctp-brand);
-	--award-dlc-color: var(--ctp-pink);
+	--award-dlc-color: var(--ctp-dlc);
 }
 
 .LibraryItemBoxSubscript.LibraryItemBoxSubscript.AllAchieved {
