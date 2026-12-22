@@ -245,6 +245,10 @@ html:is(.client_chat_frame.client_chat_frame, .web_chat_frame) body.ContextMenuP
 	background: color-mix(in srgb, var(--ctp-success) 20%, var(--ctp-bg-deep));
 }
 
+.chatTabList.chatTabList .chatTab.VoiceActive:not(.active):hover {
+	background: color-mix(in srgb, var(--ctp-success) 20%, var(--ctp-elevated));
+}
+
 .chatTab.chatTab .chatTabClose .SVGIcon_X_Line line {
 	stroke: var(--ctp-fg-muted);
 }
@@ -1111,6 +1115,7 @@ span.mentionSearchMatch.mentionSearchMatch {
 
 .TradeOfferInvite.TradeOfferInvite .leftInviteContainer .SVGIcon_Trade {
 	background-color: var(--ctp-brand);
+	fill: var(--ctp-brand-fg);
 	box-shadow: none;
 }
 
