@@ -5,6 +5,10 @@
  */
 
 /* Search bar and its filter button — were #888 and #fff on #212124 */
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo {
+	color: var(--ctp-fg);
+}
+
 ._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS {
 	--gamelist-search-placeholder-color: var(--ctp-fg-placeholder);
 	color: var(--ctp-fg);
@@ -115,11 +119,13 @@
 
 /* Filter bar over the list — were #aeaeaf and #a9a9a9 */
 ._1ZS_xta5HMXzR8JgxDH6n7._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC {
+	--library-menuheader-arrow-fill: var(--ctp-fg-dim);
 	background-color: transparent;
 	color: var(--ctp-fg-muted);
 }
 
 ._1ZS_xta5HMXzR8JgxDH6n7._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC:hover {
+	--library-menuheader-arrow-fill: var(--ctp-fg);
 	background-color: var(--ctp-elevated);
 	color: var(--ctp-fg);
 }
@@ -471,4 +477,32 @@
 
 ._3pSPluBgf0NeR1kkCLWMhR._3pSPluBgf0NeR1kkCLWMhR ._1ooROmAgkhoBH_o65yl9dJ svg :is(rect, line) {
 	stroke: var(--ctp-fg-dim);
+}
+
+/* Line between the list and the page — was #17191b, #333741 when hovered and
+ * #5c606d while dragged */
+:is(._276E6ijBpjMA2_iTxNhhjc._276E6ijBpjMA2_iTxNhhjc, ._2sl_ld4h49_4MhwbZsqG5Y) {
+	background-color: var(--ctp-border);
+}
+
+:is(._276E6ijBpjMA2_iTxNhhjc._276E6ijBpjMA2_iTxNhhjc._2g5K_hJWc7jVo81zuejhk2, ._2sl_ld4h49_4MhwbZsqG5Y._1fn9cBVE8vtlKR4cGUNx2a):hover,
+:is(._2ZP8eOoQ1-pME4-pF91qSt._2ZP8eOoQ1-pME4-pF91qSt ._276E6ijBpjMA2_iTxNhhjc, ._37s6gm02-LeQnuxiAIuliR ._2sl_ld4h49_4MhwbZsqG5Y) {
+	background-color: var(--ctp-border-strong);
+}
+
+/* Where a game is dropped to take it out of a collection — was #a71e0b on
+ * #332727, and #582929 with a game over it */
+._1rdB72srqUsfYI63F3UmGn._1rdB72srqUsfYI63F3UmGn {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg));
+	border-color: var(--ctp-danger);
+	color: var(--ctp-fg-dim);
+}
+
+._1rdB72srqUsfYI63F3UmGn._1rdB72srqUsfYI63F3UmGn._3m8OWhk-mDnSSyNNCpYjJa {
+	background-color: color-mix(in srgb, var(--ctp-danger) 35%, var(--ctp-bg));
+	border-color: var(--ctp-danger);
+}
+
+._1rdB72srqUsfYI63F3UmGn._1rdB72srqUsfYI63F3UmGn .oYmrg9XTjJb3y4bAgWbnE :is(._1cn0X9mbJqBDSQL1BXrXPe, ._3Wdcnn441kMnbBhOOz7uba) {
+	color: var(--ctp-fg);
 }

@@ -108,7 +108,7 @@
 
 /* Shelf options: sorting, cover size and the installed filter */
 :is(._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl, .CollectionDropDown) ._DialogInputContainer,
-:is(._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl, .CollectionDropDown) ._DialogInputContainer.DialogDropDown:hover {
+:is(._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl, .CollectionDropDown) ._DialogInputContainer.DialogDropDown:is(:hover, :focus) {
 	color: var(--ctp-fg);
 }
 
@@ -173,25 +173,20 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 	box-shadow: none;
 }
 
-/* Add shelf — was #a9a9a9 */
-.AddShowcaseRow.AddShowcaseRow {
-	color: var(--ctp-fg-dim);
+/* Add shelf — was #a9a9a9. Full text color, because Steam draws it at half
+ * opacity until it is hovered. */
+.AddShowcaseRow.AddShowcaseRow,
+.AddShowcaseRow.AddShowcaseRow.ButtonHovered .AddShowcase {
+	color: var(--ctp-fg);
 }
 
-.AddShowcaseRow.AddShowcaseRow svg :is(line, circle) {
-	stroke: var(--ctp-fg-dim);
-}
-
+.AddShowcaseRow.AddShowcaseRow svg :is(line, circle),
 .AddShowcaseRow.AddShowcaseRow.ButtonHovered svg :is(line, circle) {
 	stroke: var(--ctp-fg);
 }
 
 .EmptyMessage.EmptyMessage .ShowcaseArrow svg :is(path, line) {
 	stroke: var(--ctp-border-strong);
-}
-
-.AddShowcaseRow.AddShowcaseRow.ButtonHovered .AddShowcase {
-	color: var(--ctp-fg);
 }
 
 .AddShowcaseRow.AddShowcaseRow .q-ddiNGB6Ro- {
@@ -235,6 +230,16 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 ._7KUZpami6A8IsaXHbKg6Q._7KUZpami6A8IsaXHbKg6Q:hover {
 	--news-arrow-fill: var(--ctp-fg);
+}
+
+/* Heading of a shelf, with its previous, next and close buttons. The icons
+ * have no color rule: white is an attribute of the drawing. */
+.HeaderPageControls.HeaderPageControls {
+	color: var(--ctp-fg);
+}
+
+:is(.PageClickContainer.PageClickContainer, .PageableCloseButton) svg :is(polyline, line) {
+	stroke: var(--ctp-fg);
 }
 
 ._1eFe5VbyACJE4RVGpOWKMC._1eFe5VbyACJE4RVGpOWKMC svg {
@@ -427,8 +432,8 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 	box-shadow: 0 0 16px 2px color-mix(in srgb, var(--ctp-brand) 60%, transparent);
 }
 
-.LibraryItemActionButton.LibraryItemActionButton:not(._1aml4h4CSJbtrNbX4brUYs),
-.FeaturedCapsule.FeaturedCapsule .LibraryItemActionButton:not(._1aml4h4CSJbtrNbX4brUYs),
+.LibraryItemActionButton.LibraryItemActionButton:not(._1aml4h4CSJbtrNbX4brUYs, .LockedGame),
+.FeaturedCapsule.FeaturedCapsule .LibraryItemActionButton:not(._1aml4h4CSJbtrNbX4brUYs, .LockedGame),
 ._54PuCatl_tYG836TOs4Mv._54PuCatl_tYG836TOs4Mv .LibraryItemBox .LibraryItemActionButton:hover:not(._1aml4h4CSJbtrNbX4brUYs):not(._1_Bo2Ied5s2Od4YKYTOsau) {
 	background: var(--ctp-brand);
 }

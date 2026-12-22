@@ -69,3 +69,16 @@
 .CompletedGroup.CompletedGroup._1cuoNm1HZSBRFue8eeEfUX {
 	color: var(--ctp-pink);
 }
+
+/* Round close button of the page — was #9e9ead on #44444b */
+.AchievementsOverlayContainer.AchievementsOverlayContainer .VYkhSm5FPfE- .iYW5hWQwg14WYT4PV3xe_ {
+	--library-achievements-closebutton-stroke: var(--ctp-fg-muted);
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border-strong);
+}
+
+.AchievementsOverlayContainer.AchievementsOverlayContainer .VYkhSm5FPfE- .iYW5hWQwg14WYT4PV3xe_:hover {
+	--library-achievements-closebutton-stroke: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+	border-color: var(--ctp-border-strong);
+}

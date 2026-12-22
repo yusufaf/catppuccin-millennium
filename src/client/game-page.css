@@ -139,6 +139,10 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 	fill: var(--ctp-brand);
 }
 
+._1sk5R4wYmhEZSIAS9i36Im._1sk5R4wYmhEZSIAS9i36Im .oNbJXtHMb95AACbcdOgiX {
+	color: var(--ctp-fg);
+}
+
 .WaitingForShutdownSpinner.WaitingForShutdownSpinner {
 	border-top-color: var(--ctp-brand);
 	border-left-color: var(--ctp-brand);
@@ -261,6 +265,11 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 /* Was #cdf1ff over a blue gradient */
 .HeaderStyles.HeaderStyles {
 	background: radial-gradient(circle at 0 20%, color-mix(in srgb, var(--ctp-brand) 15%, transparent) 0%, transparent 20%), linear-gradient(var(--ctp-border) 0%, var(--ctp-border) 1px, transparent 2px);
+	color: var(--ctp-fg-muted);
+}
+
+/* Was #94a1a6 */
+.SectionHeader.SectionHeader {
 	color: var(--ctp-fg-muted);
 }
 
@@ -647,10 +656,15 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 	color: var(--ctp-fg-muted);
 }
 
-:is(.CompactThumbButton.CompactThumbButton, .ReviewThumbButton):hover,
+.CompactThumbButton.CompactThumbButton:hover,
 .ReviewThumbButton.ReviewThumbButton:not(.Z3L6KGVxi4ZjGUzbYUjBC):hover {
-	color: var(--ctp-fg);
 	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Steam marks this one !important too */
+.ReviewThumbButton.ReviewThumbButton:not(.Z3L6KGVxi4ZjGUzbYUjBC):hover {
+	color: var(--ctp-fg) !important;
 }
 
 .ThumbIcon.ThumbIcon,
@@ -686,7 +700,26 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 	color: var(--ctp-fg);
 }
 
-/* Panels on the right: small print — were #67707b to #8c8d8d */
+/* Panels on the right. Text without a color of its own was #fff, such as
+ * "Manual" under Additional Content. */
+.AppDetailsSection.AppDetailsSection {
+	color: var(--ctp-fg);
+}
+
+/* The box at the top of a panel, as in "You've unlocked 5/10" — was #ccc on a
+ * #3b414a to #2c3138 gradient */
+._38t1mljBjmJfqjpVzMT1CG._38t1mljBjmJfqjpVzMT1CG {
+	background: var(--ctp-elevated);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+/* Was #888 */
+.UnlockedLabelPercent.UnlockedLabelPercent {
+	color: var(--ctp-fg-muted);
+}
+
+/* Small print — were #67707b to #8c8d8d */
 ._36fG0uZyuCsYavuVvPrzst._36fG0uZyuCsYavuVvPrzst ._1p820T7Fx7HLM4wdPqJd3Z,
 ._3QrX3TTEetJIRvEW1x2Af2._3QrX3TTEetJIRvEW1x2Af2 ._2PMlMbFfEmv1xThuy6Vgqv,
 .CardsLeft.CardsLeft,
@@ -698,7 +731,6 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 .ScreenshotsSection.ScreenshotsSection .NoRecent svg,
 .SingleAchievementProgressContainer.SingleAchievementProgressContainer .zpBMRpPhaI6jqMh9-UQAi,
 .SubscribedItemsMessage.SubscribedItemsMessage,
-.UnlockedLabelPercent.UnlockedLabelPercent,
 .VisibilityLabel.VisibilityLabel,
 .UnachievedSection.UnachievedSection .uoFNFZ7Hs5cF1IjP2fvPw,
 ._1j_gja8bHXjiS-BeSQk8hb._1j_gja8bHXjiS-BeSQk8hb .TextSection ._2gLHbXukQBdrIKhqEYVvOe,
@@ -936,6 +968,70 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 
 .SpotlightDLC.SpotlightDLC:hover {
 	background-color: var(--ctp-elevated-hover);
+}
+
+/* New or available extra content, over the feed — was dark purple with an
+ * #ad65ba frame, and a #199fff heading */
+.Rollup.Rollup .Contents {
+	background: var(--ctp-card);
+	border-color: var(--ctp-brand);
+	border-image: none;
+	box-shadow: none;
+}
+
+.Rollup.Rollup .uESl8dirJkuM6tRgRc2FY {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.CarouselItem.CarouselItem .CarouselDescription .CarouselHeader {
+	color: var(--ctp-fg);
+}
+
+.CarouselItem.CarouselItem .CarouselDescription .CarouselBody,
+.ViewAllRow.ViewAllRow .ViewAll {
+	color: var(--ctp-fg-dim);
+}
+
+.ViewAllRow.ViewAllRow .ViewAll:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Demo and playtest offers — the playtest was #1b2838 on #bfbfbf */
+.AppDetailsSpotlightDemo.AppDetailsSpotlightDemo,
+.SpotlightPlaytestInvites.SpotlightPlaytestInvites {
+	background: var(--ctp-card);
+}
+
+.AppDetailsSpotlightDemo.AppDetailsSpotlightDemo ._1AazHUNJbyL5SIWE5jC4Tz ._2rPfS5ipeg-YiBbwGz1Uzb,
+.SpotlightPlaytestInvites.SpotlightPlaytestInvites .Uhnu8BbWIFQNTGqiwjAA7 {
+	color: var(--ctp-fg);
+}
+
+/* Was #fff on #185c6c */
+.GotItMessage.GotItMessage,
+.GotItMessage.GotItMessage:hover {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* Summary of past play — was a near-black gradient */
+.SummaryCarouselContainer.SummaryCarouselContainer {
+	background: var(--ctp-bg-alt);
+}
+
+.SummaryCarouselContainer.SummaryCarouselContainer:after {
+	box-shadow: none;
+}
+
+.EventHeaderBlock.EventHeaderBlock {
+	color: var(--ctp-fg);
+}
+
+.EventDaySeparator.EventDaySeparator,
+.TypeSeparator.TypeSeparator:not(.SpaceOnly) {
+	background-color: var(--ctp-border-strong);
 }
 
 :is(.VoteContainer.VoteContainer, .ShareContainer, .DiscussContainer) {
