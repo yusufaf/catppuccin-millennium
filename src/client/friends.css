@@ -386,7 +386,7 @@
 
 /* What a friend is doing — was #c34a48 for blocked people, and the presence
  * colors one step darker for everyone else */
-.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d .richPresenceLabel {
+.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d .richPresenceLabel {
 	color: var(--ctp-danger);
 }
 

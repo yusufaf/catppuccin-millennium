@@ -158,7 +158,7 @@ html:is(.client_chat_frame.client_chat_frame, .web_chat_frame) body.ContextMenuP
 /* Every icon without a color of its own is #fff. The element name keeps this
  * weaker than any rule that does set one, and icons drawn over a video or a
  * picture stay white. */
-:where(.friendsui-container.friendsui-container) svg.SVGIcon_Button:where(:not(.chatVideoPlayControl *, .videoContainer *, .BBCodeResizableComponent *, .BBCodeAlreadyCollapsed *, .chatImageURL *, .ChatMessageSteamStore_MainMedia *, .ChatMessageSteamStore_VideoLargeContainer *)) {
+:where(.friendsui-container.friendsui-container) svg.SVGIcon_Button:where(:not(.chatVideoPlayControl *, .videoContainer *, .BBCodeResizableComponent:not(.Minimized) *, .chatImageURL *, .ChatMessageSteamStore_MainMedia *, .ChatMessageSteamStore_VideoLargeContainer *)) {
 	fill: var(--ctp-fg);
 }
 
@@ -1344,6 +1344,11 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 .BBCodeResizableComponent.BBCodeResizableComponent.Minimized:hover .BBCodeCollapsed_Friend {
 	background-color: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
+}
+
+.BBCodeAlreadyCollapsed.BBCodeAlreadyCollapsed.Minimized:hover .BBCodeCollapseControl .SVGIcon_Button,
+.BBCodeResizableComponent.BBCodeResizableComponent.Minimized:hover .BBCodeCollapseControl .SVGIcon_Button {
+	fill: var(--ctp-fg);
 }
 
 .chatImageContainer.chatImageContainer .LoadingImage {
