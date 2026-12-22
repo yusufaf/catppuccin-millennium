@@ -294,7 +294,8 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 	color: var(--ctp-fg-dim);
 }
 
-/* Kinds of news, told apart by color: updates, sales, events, livestreams */
+/* Kinds of news: updates, sales, events, livestreams. The label names the kind
+ * too, so it does no harm when one of these matches the accent. */
 ._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU {
 	color: var(--ctp-brand);
 }
@@ -404,7 +405,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 }
 
 .LibraryItemBoxSubscript.LibraryItemBoxSubscript.CompletedGroups {
-	--award-base-color: var(--ctp-brand);
+	--award-base-color: var(--ctp-base-game);
 	--award-dlc-color: var(--ctp-dlc);
 }
 

@@ -358,8 +358,7 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 }
 
 /* Cards in the feed — were gradients of #6b737f into #24282f.
- * jxUdB556VLE- is the card and iQZH-aqcFTY- its hovered state; neither has a
- * readable name. */
+ * jxUdB556VLE- is the card; it has no readable name. */
 .Event.Event .jxUdB556VLE-,
 .Event.Event .jxUdB556VLE-.UserStatus,
 .PartnerEventLargeImage_Container.PartnerEventLargeImage_Container,
@@ -374,12 +373,16 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 	box-shadow: none;
 }
 
-.Event.Event .iQZH-aqcFTY-,
 .PartnerEventLargeImage_Container.PartnerEventLargeImage_Container:hover,
 .PartnerEventMediumImage_Container.PartnerEventMediumImage_Container:hover,
 .PartnerEventTextOnly.PartnerEventTextOnly:hover,
 .Event.Event.PartnerEventTextOnly.PartnerEventFeatured:hover {
 	background: var(--ctp-elevated);
+}
+
+/* Line inside a card, 1px high — was a gradient of #3d4149 and #5e6875 */
+.Event.Event .iQZH-aqcFTY- {
+	background: var(--ctp-border);
 }
 
 /* Featured news — was a #199fff frame and heading */
@@ -693,9 +696,13 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 }
 
 .OptionButton.OptionButton:hover,
-.OptionsContainer.OptionsContainer .OptionButton,
-.OptionsContainer.OptionsContainer .OptionButton:hover {
+.OptionsContainer.OptionsContainer .OptionButton {
 	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.OptionsContainer.OptionsContainer .OptionButton:hover {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
 	color: var(--ctp-brand-fg);
 }
 
@@ -1028,11 +1035,14 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 	color: var(--ctp-fg);
 }
 
-/* Was #fff on #185c6c */
-.GotItMessage.GotItMessage,
-.GotItMessage.GotItMessage:hover {
+/* Was #fff on #185c6c, and #3ba2b9 when hovered */
+.GotItMessage.GotItMessage {
 	background: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
+}
+
+.GotItMessage.GotItMessage:hover {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
 }
 
 /* Summary of past play — was a near-black gradient */
