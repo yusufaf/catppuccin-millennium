@@ -7,7 +7,7 @@
  * rules far more durable across client updates than the library's.
  *
  * Colours here were read out of Steam's own shipped bundle,
- * <Steam>/steamui/css/chunk~2dcc5aaf7.css, rather than off the live DOM: the
+ * the largest file in <Steam>/steamui/css/, rather than off the live DOM: the
  * July 2026 client moved CEF to Chrome 146, which serves DevTools over a pipe
  * and no longer binds the TCP endpoint the recon scans in docs/HANDOFF.md
  * relied on. Each rule records the value it replaces, as usual.

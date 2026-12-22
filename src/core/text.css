@@ -35,10 +35,12 @@
 }
 
 /* Tertiary text — was rgba(255,255,255,0.4) and the grey family
- * (#999, #a9a9a9, #aeaeaf, #a0a1a5, rgb(163,170,185)) */
+ * (#999, #a9a9a9, #aeaeaf, #a0a1a5, rgb(163,170,185)).
+ * The :is() pair is the game name on a What's New card, old class then new:
+ * Millennium's table does not translate that one. */
 ._1ANYFgwMyPpwJjIndAdGSr._1ANYFgwMyPpwJjIndAdGSr,
 ._2rlKqvybYupc-uk64cdQ8D._2rlKqvybYupc-uk64cdQ8D,
-._28IqrZIgxpqkUQyhdaLDUN._28IqrZIgxpqkUQyhdaLDUN,
+:is(._28IqrZIgxpqkUQyhdaLDUN, .l-LiNZMxAiU-):is(._28IqrZIgxpqkUQyhdaLDUN, .l-LiNZMxAiU-),
 ._1kdinbVqPuXSbJRQa_pAuw._1kdinbVqPuXSbJRQa_pAuw,
 ._2aw5aUUo3lrK6wxJb4_ms5._2aw5aUUo3lrK6wxJb4_ms5,
 ._2qm05e8tWSAb-_fAHytQCP._2qm05e8tWSAb-_fAHytQCP,
