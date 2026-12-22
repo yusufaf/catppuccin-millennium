@@ -68,6 +68,20 @@
 	color: var(--ctp-fg);
 }
 
+/* Keyboard and gamepad focus — was #fff on #3d4450 */
+.PageListItem.PageListItem.PageListItem:focus {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Pages that cannot be opened — were #23262e behind the settings rows, and
+ * #414141 text in the controller list. Tripled so they outrank the hover rule above. */
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.DisabledItem,
+.PageListItem.PageListItem.PageListItem.DisabledItem {
+	background-color: transparent;
+	color: var(--ctp-fg-disabled);
+}
+
 .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem .PageListItem_Icon {
 	color: inherit;
 }
