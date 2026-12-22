@@ -282,3 +282,10 @@
 .ExplanationDialog.ExplanationDialog .ExplanationBody {
 	color: var(--ctp-fg-dim);
 }
+
+/* Settings for the What's New shelf. The hash has no readable name — was #fff
+ * at 40% */
+:is(._DialogInputContainer, .DialogLabel).g8OQ-9zhn1k-.g8OQ-9zhn1k-,
+._DialogInputContainer .g8OQ-9zhn1k-.g8OQ-9zhn1k- {
+	color: var(--ctp-fg-dim);
+}

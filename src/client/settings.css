@@ -43,6 +43,10 @@
 	color: var(--ctp-fg);
 }
 
+.FatButton.FatButton.FatButton .Highlight {
+	color: var(--ctp-brand);
+}
+
 .FatButton.FatButton.FatButton .Details {
 	color: var(--ctp-fg-muted);
 }
@@ -142,4 +146,154 @@
 /* Link to a help page. The hash is LearnMore — was #dcdedf */
 a._1ApAAvLebqhw20EWJ8lPQD._1ApAAvLebqhw20EWJ8lPQD {
 	color: var(--ctp-link);
+}
+
+/*
+ * Game recording page. Hashes stand in for Header, Body, Content, DiskSpace,
+ * Label, Value, DescriptionText, Clickable, EntryValue and GameIconAndName,
+ * names that other parts of Steam share.
+ */
+
+/* Recording modes — were #23262e, and #3d4450 at 31% and 63% */
+.RecordingModeOption.RecordingModeOption {
+	background-color: var(--ctp-card);
+	border-color: transparent;
+}
+
+.RecordingModeOption.RecordingModeOption:is(:hover, .gpfocus) {
+	background-color: var(--ctp-elevated);
+}
+
+.RecordingModeOption.RecordingModeOption.Active {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-brand);
+}
+
+/* Were #67707b, and #1a9fff inside a #dcdedf ring */
+.RecordingModeOption.RecordingModeOption .Pip {
+	background-color: var(--ctp-divider);
+}
+
+.RecordingModeOption.RecordingModeOption .Pip.ActivePip {
+	background-color: var(--ctp-brand);
+	border-color: var(--ctp-brand-fg);
+}
+
+.RecordingModeOption.RecordingModeOption.RecordingModeOption ._3HgL0eRQXwU6dIEXXK6qba ._1RUoX0kTOBfqpwCaBZGDLJ {
+	color: var(--ctp-fg);
+}
+
+.RecordingModeOption.RecordingModeOption.RecordingModeOption ._3HgL0eRQXwU6dIEXXK6qba ._2BdpWib8Zcj3QSkXzmGgIB,
+.GameRecordingModal.GameRecordingModal .GROptionLabel,
+.GameRecordingModal.GameRecordingModal .GROptionLabel :is(.OptionIconInfinite, .OptionIconNoRecord),
+.chISoWq9a8Rx4u5cMNMCd.chISoWq9a8Rx4u5cMNMCd,
+._1eeh17Xj8zm6uX658u2Inb._1eeh17Xj8zm6uX658u2Inb,
+.FolderLink.FolderLink,
+.DiskSpaceInfo.DiskSpaceInfo .Icon {
+	color: var(--ctp-fg-dim);
+}
+
+.GameRecordingModal.GameRecordingModal ._1RUoX0kTOBfqpwCaBZGDLJ,
+.GameRecordingModal.GameRecordingModal .GROptionLabel.anezF0RNV1Y-,
+.GameRecordingModal.GameRecordingModal .GROptionLabel.anezF0RNV1Y- :is(.OptionIconInfinite, .OptionIconNoRecord),
+.BackgroundDiskSpace.BackgroundDiskSpace .F0pWKDM9f53LhtDYnOQyF:not(.Invalid),
+.FolderLink.FolderLink:hover,
+.Yc3_Ah2ZI5nQUvQh_3nXP.Yc3_Ah2ZI5nQUvQh_3nXP:hover,
+.BackgroundInstructions.BackgroundInstructions,
+.MeVUVecBNIjNDqDChleJ1.MeVUVecBNIjNDqDChleJ1 span,
+.PerGameLastRow.PerGameLastRow,
+.AddPerGameRow.AddPerGameRow {
+	color: var(--ctp-fg);
+}
+
+.InfinityIcon.InfinityIcon,
+.NoSmokingIcon.NoSmokingIcon,
+.BackgroundSettingOperator.BackgroundSettingOperator,
+.BackgroundSetting.BackgroundSetting ._1RUoX0kTOBfqpwCaBZGDLJ {
+	color: var(--ctp-fg-muted);
+}
+
+.NewLabel.NewLabel {
+	color: var(--ctp-brand);
+}
+
+/* Time fields in its dialogs — were #fff at 10% and 15% */
+.GameRecordingModal.GameRecordingModal .DurationInput:not(.gpfocus) {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+.BackgroundSettingRow.BackgroundSettingRow {
+	border-bottom-color: var(--ctp-border);
+}
+
+/* Sound level meters — were #1a9fff on #3b3f48 at 25% */
+.AudioSessionVUMeter.AudioSessionVUMeter .VU,
+.AudioSessionVUMeter.AudioSessionVUMeter .VU .VUBase {
+	background-color: var(--ctp-elevated-hover);
+	border-color: var(--ctp-border);
+}
+
+.AudioSessionVUMeter.AudioSessionVUMeter .VUActive {
+	background-color: var(--ctp-brand);
+}
+
+.AudioSessionVUMeter.AudioSessionVUMeter .VUActive.VUMuted {
+	background-color: var(--ctp-divider);
+}
+
+/* Disk space used by recordings — was #91bfdf, #6597be and a #99d4ff button */
+.ClearDiskSpaceRightColumn.ClearDiskSpaceRightColumn ._3ecQ1hQjQoPVLsXOMrf0Ss {
+	color: var(--ctp-fg-dim);
+}
+
+.ClearDiskSpaceRightColumn.ClearDiskSpaceRightColumn ._2jiG8w8sVwGu2jwOMfyI92 {
+	color: var(--ctp-fg);
+}
+
+.ClearDiskSpaceRightColumn.ClearDiskSpaceRightColumn .ClearDiskSpaceButton .BrightButton.BrightButton {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+div.TrashButton.TrashButton svg {
+	color: var(--ctp-fg-dim);
+}
+
+/* Were #de3618 over a fade of #5a2820 into #191d25 */
+.EstimationWarning.EstimationWarning,
+.BackgroundDiskSpace.BackgroundDiskSpace .F0pWKDM9f53LhtDYnOQyF.Invalid,
+.LowDiskSpaceWarning.LowDiskSpaceWarning :is(.LowDiskSpaceHeader, .LowDiskSpaceIcon) {
+	color: var(--ctp-danger);
+}
+
+.LowDiskSpaceWarning.LowDiskSpaceWarning {
+	background: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg));
+	border-color: var(--ctp-danger);
+}
+
+.LowDiskSpaceWarning.LowDiskSpaceWarning .LowDiskSpaceDescription {
+	color: var(--ctp-fg);
+}
+
+/* Boxed notes. The hue is in the frame and the tint, and the text stays plain —
+ * were #ef806c, #ffd55f and #91bfdf over dark gradients */
+.WarningBox.WarningBox:is(.Error, .Warning, .Info),
+.WarningBox.WarningBox.WarningBox:is(.Error, .Warning, .Info) .Explainer .Body {
+	color: var(--ctp-fg);
+}
+
+.WarningBox.WarningBox.Error {
+	background: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg));
+	border-color: var(--ctp-danger);
+}
+
+.WarningBox.WarningBox.Warning {
+	background: var(--ctp-warning-bg);
+	border-color: var(--ctp-warning);
+}
+
+.WarningBox.WarningBox.Info {
+	background: color-mix(in srgb, var(--ctp-link) 15%, var(--ctp-bg));
+	border-color: var(--ctp-link);
 }

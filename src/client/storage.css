@@ -163,6 +163,7 @@
 /* The box beside each game — was #3d4450, then #67707b and #fff */
 .AppsGrid.AppsGrid .DialogCheckbox.DialogCheckbox.DialogCheckbox {
 	background-color: var(--ctp-bg-deep);
+	box-shadow: inset 0 0 0 1px var(--ctp-border-strong);
 }
 
 /* What the list is sorted by — was #fff, on #3d4450 when hovered */
