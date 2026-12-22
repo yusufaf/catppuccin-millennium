@@ -1,0 +1,56 @@
+/*
+ * Window frame: the strip along the top and its minimize, maximize and close
+ * buttons. The main window and the friends windows both have one.
+ */
+
+.TitleBar.TitleBar,
+.title-area.title-area {
+	color: var(--ctp-fg);
+}
+
+/* Was a teal-to-blue gradient, rgb(0,120,150) -> rgb(31,61,150) */
+.title-area-highlight.title-area-highlight {
+	background-color: var(--ctp-bg-deep);
+	background-image: none;
+}
+
+.windowControlButton.windowControlButton {
+	color: var(--ctp-fg-dim);
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.windowControlButton.windowControlButton:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.closeButton.closeButton:hover {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+/* Buttons of the friends and chat windows — were #788a92, #fff on #3d4450, and
+ * #e22a27 for close */
+.title-area-icon.title-area-icon .SVGIcon_X_Line line {
+	stroke: var(--ctp-fg-dim);
+}
+
+.title-area-icon.title-area-icon:hover .SVGIcon_Button :is(rect, line, polyline) {
+	stroke: var(--ctp-fg);
+}
+
+:is(.DesktopUI, .friendsui-container) .title-area-icon.title-area-icon:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+:is(.DesktopUI, .friendsui-container) .title-area-icon.title-area-icon.closeButton:hover {
+	background: var(--ctp-danger);
+}
+
+.title-area-icon.title-area-icon.closeButton:hover .SVGIcon_X_Line line {
+	stroke: var(--ctp-brand-fg);
+}
+
+.singleWindowFocusBar.singleWindowFocusBar {
+	background: var(--ctp-bg-deep);
+}

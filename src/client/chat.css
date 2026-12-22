@@ -1,0 +1,1771 @@
+/*
+ * Chat windows: tabs, header, transcript, message box, and everything that can
+ * be sent in a message. Voice is in voice.css, the friends list in friends.css.
+ *
+ * Steam names two generations of tab here: .chatTab is the markup of a group
+ * chat and .ChatTab, a generated class, is the newer one.
+ */
+
+/* Icons that take their color from a variable. Setting those once saves a rule
+ * per icon; Steam sets the hovered color on the button itself, so that part has
+ * to be repeated below. Were greys from #434953 to #dfe3e6. */
+:root {
+	--chatentry-embed-icon-stroke: var(--ctp-fg-muted);
+	--chatentry-emoticon-icon-stroke: var(--ctp-fg-muted);
+	--friends-block-delete-icon-stroke: var(--ctp-fg-dim);
+	--friends-changelog-icon-fill: var(--ctp-fg-dim);
+	--friends-chat-button-icon-fill: var(--ctp-fg-dim);
+	--friends-chat-button-icon-stroke: var(--ctp-fg-dim);
+	--friends-chattab-close-icon-stroke: var(--ctp-fg-dim);
+	--friends-dismiss-icon-stroke: var(--ctp-fg-dim);
+	--friends-group-expand-icon-stroke: var(--ctp-fg-dim);
+	--friends-hideshowchat-icon-stroke: var(--ctp-fg-dim);
+	--friends-inline-volume-icon-color: var(--ctp-fg-muted);
+	--friends-invite-accept-icon-stroke: var(--ctp-fg-dim);
+	--friends-invite-decline-icon-stroke: var(--ctp-fg-dim);
+	--friends-leave-button-icon-stroke: var(--ctp-danger);
+	--friends-mini-slider-arrow-stroke: var(--ctp-fg-dim);
+	--friends-open-group-arrow-stroke: var(--ctp-fg-dim);
+	--friends-recent-clear-icon-stroke: var(--ctp-fg-dim);
+	--friends-role-priority-icon-fill: var(--ctp-fg-dim);
+	--friends-voice-close-icon-stroke: var(--ctp-fg-dim);
+}
+
+._1JXI4j2_xSpVK1YjyEuebr._1JXI4j2_xSpVK1YjyEuebr:hover {
+	--friends-chattab-close-icon-stroke: var(--ctp-fg);
+}
+
+.RD2MZ5ZsWy91rWuHd1ypk.RD2MZ5ZsWy91rWuHd1ypk:is(:hover, :focus) {
+	--friends-dismiss-icon-stroke: var(--ctp-fg);
+}
+
+.ChatMessageBlockDelete.ChatMessageBlockDelete:hover {
+	--friends-block-delete-icon-stroke: var(--ctp-fg);
+}
+
+.ChatMessageBlockDelete.ChatMessageBlockDelete:hover .lines :is(.line2, .line3) {
+	stroke: var(--ctp-danger);
+}
+
+:is(.inviteAnotherFriendButton.inviteAnotherFriendButton, .chatRoomButton:not(.Disabled)):hover {
+	--friends-chat-button-icon-fill: var(--ctp-fg);
+	--friends-chat-button-icon-stroke: var(--ctp-fg);
+}
+
+:is(.BroadcastChatExpander.BroadcastChatExpander, .ChatBodyControls .Close):hover {
+	--friends-hideshowchat-icon-stroke: var(--ctp-fg);
+}
+
+.rolePriorityButton.rolePriorityButton:hover {
+	--friends-role-priority-icon-fill: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* -------------------------------------------------------------- window -- */
+
+/* Was a radial gradient of #212329 into #1c1d22 */
+.chatWindow.chatWindow,
+.chatDialogs.chatDialogs {
+	background: var(--ctp-bg);
+}
+
+html:is(.client_chat_frame.client_chat_frame, .web_chat_frame) body {
+	background: var(--ctp-bg);
+}
+
+html:is(.client_chat_frame.client_chat_frame, .web_chat_frame) body.ContextMenuPopupBody:has(.ready) {
+	background: var(--ctp-bg-alt);
+}
+
+/* Who you are talking to — was #393e45, and #3a3e46 for a group */
+.chatWindow.chatWindow .chatHeader,
+.chatWindow.chatWindow.SingleUserChat .chatHeader {
+	background: var(--ctp-bg-alt);
+}
+
+.chatWindow.chatWindow .chatHeaderGradient {
+	background: none;
+}
+
+.chatRoomGroupHeader.chatRoomGroupHeader {
+	border-bottom-color: var(--ctp-border);
+}
+
+.chatRoomGroupHeaderName.chatRoomGroupHeaderName {
+	color: var(--ctp-fg);
+}
+
+.chatRoomGroupHeaderTagline.chatRoomGroupHeaderTagline {
+	color: var(--ctp-fg-dim);
+}
+
+.chatRoomGroupControls.chatRoomGroupControls .SVGIcon_VoiceRoom {
+	stroke: var(--ctp-fg);
+}
+
+.chatRoomGroupNavColumn.chatRoomGroupNavColumn {
+	box-shadow: none;
+}
+
+.chatRoomMembers.chatRoomMembers {
+	border-inline-start-color: var(--ctp-border);
+}
+
+.chatRoomGroupNavFooter.chatRoomGroupNavFooter {
+	background-color: var(--ctp-bg-alt);
+}
+
+.chatRoomGroupHBar.chatRoomGroupHBar,
+.BothChatsSeperator.BothChatsSeperator {
+	background-color: var(--ctp-border);
+	border-color: transparent;
+}
+
+.inviteAnotherFriendButton.inviteAnotherFriendButton {
+	background-color: var(--ctp-elevated);
+}
+
+/* Switches between text chat and broadcast chat — were #2c3037 and #393e45 */
+.chatBody.chatBody .ChatBodyControls {
+	border-bottom-color: var(--ctp-border);
+}
+
+.chatBody.chatBody .InnerChatTab,
+.ChatRoomGroupDialog_contents.ChatRoomGroupDialog_contents.BothChatsDisplayed .chatBody .InnerChatTab,
+.chatBody.chatBody .ChatBodyControls .InnerChatTabs .InnerChatTab {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg-dim);
+}
+
+.chatBody.chatBody .ChatBodyControls .InnerChatTabs .InnerChatTab.Active,
+.ChatRoomGroupDialog_contents.ChatRoomGroupDialog_contents.BothChatsDisplayed .chatBody .InnerChatTab.Active {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.chatBody.chatBody .ChatBodyControls :is(.showBothTabs, .Close) {
+	fill: var(--ctp-fg-disabled);
+}
+
+.chatBody.chatBody .ChatBodyControls .Close:hover {
+	fill: var(--ctp-fg);
+}
+
+.BothChatsDisplayed.BothChatsDisplayed .chatBody .ChatBodyControls .showBothTabs .SVGIcon_ShowBothChats :is(circle, polyline) {
+	fill: var(--ctp-brand);
+}
+
+/* History search selector — was #3d4450 */
+.ChatHistorySelector.ChatHistorySelector {
+	background-color: var(--ctp-elevated);
+	background-image: none;
+}
+
+/* Icons in the window's own buttons — were #898989, #686e73 and #505561 */
+.friendsui-container.friendsui-container :is(.SVGIcon_TextRoom, .SVGIcon_VoiceRoom, .SVGIcon_ScratchPad),
+.friendsui-container.friendsui-container .SVGIcon_Button:is(.SVGIcon_TextRoom, .SVGIcon_VoiceRoom, .SVGIcon_ScratchPad) {
+	color: var(--ctp-fg-dim);
+}
+
+.friendsui-container.friendsui-container .SVGIcon_TextRoom .TextLines {
+	stroke: var(--ctp-fg-dim);
+}
+
+.friendsui-container.friendsui-container .SVGIcon_VoiceRoom :is(.Microphone, .AudioLines) {
+	fill: var(--ctp-fg-dim);
+}
+
+.friendsui-container.friendsui-container .SVGIcon_PlusCircle {
+	fill: transparent;
+	stroke: var(--ctp-fg-dim);
+}
+
+.friendsui-container.friendsui-container .SVGIcon_Pin :is(.ground, .point, .head) {
+	fill: var(--ctp-fg-disabled);
+	stroke: var(--ctp-fg-disabled);
+}
+
+.friendsui-container.friendsui-container .SVGIcon_Pin.Pinned :is(.ground, .point, .head) {
+	fill: var(--ctp-brand);
+	stroke: var(--ctp-brand);
+}
+
+/* ---------------------------------------------------------------- tabs -- */
+
+/* Chat tab strip — was #1c232c with a light inset hairline */
+.titleBarContainer.ChatTabs.ChatTabs {
+	background-color: var(--ctp-bg-alt);
+	box-shadow: inset 1px 1px 0px var(--ctp-border);
+}
+
+/* The tab that reopens the friends list — was #ddd on #1c1f22 */
+.chatTabOpenFriendsList.chatTabOpenFriendsList {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg);
+	box-shadow: none;
+}
+
+/* Was #3a3e46 */
+.chatTabOpenFriendsList.chatTabOpenFriendsList:hover {
+	background-color: var(--ctp-elevated);
+}
+
+/* The open tab continues into the header below it. Were #393e45 when open and
+ * #1c1f22 otherwise. */
+.chatTabList.chatTabList .chatTab,
+.ChatTabsBackButton.ChatTabsBackButton {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+}
+
+.chatTabList.chatTabList .chatTab:not(.active) {
+	background: var(--ctp-bg-deep);
+	box-shadow: none;
+	color: var(--ctp-fg-dim);
+}
+
+.chatTabList.chatTabList .chatTab:not(.active):hover,
+.chatTab.chatTab:not(.active):hover {
+	background-color: var(--ctp-elevated);
+}
+
+.chatTabList.chatTabList .chatTab.active,
+.chatTabList.chatTabList .chatTab:hover {
+	color: var(--ctp-fg);
+}
+
+.chatTabList.chatTabList .chatTab.VoiceActive:not(.active) {
+	background: color-mix(in srgb, var(--ctp-success) 20%, var(--ctp-bg-deep));
+}
+
+.chatTab.chatTab .chatTabClose .SVGIcon_X_Line line {
+	stroke: var(--ctp-fg-muted);
+}
+
+.chatTab.chatTab .chatTabHighlight {
+	background: none;
+}
+
+.chatTab.chatTab.VoiceActive .chatTabHighlight {
+	background: radial-gradient(at 10% -8px, color-mix(in srgb, var(--ctp-success) 45%, transparent) 0%, transparent 80%);
+}
+
+.chatTab.chatTab .avatarHolder img {
+	box-shadow: none;
+}
+
+.chatTabGroupName.chatTabGroupName {
+	text-shadow: none;
+}
+
+.ChatTab.ChatTab.Yd-DsWkYiFiYwpci--Yk_ {
+	background-color: var(--ctp-elevated);
+}
+
+.ChatTab.ChatTab:hover:not(.Yd-DsWkYiFiYwpci--Yk_) {
+	background-color: color-mix(in srgb, var(--ctp-elevated) 50%, transparent);
+}
+
+.ChatTabsContextMenu.ChatTabsContextMenu .ChatTabContextMenuItem .ChatTab.Yd-DsWkYiFiYwpci--Yk_:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.ChatTab.ChatTab:before,
+.ChatTab.ChatTab:last-of-type:after {
+	background: var(--ctp-border);
+}
+
+/* No line beside the open tab, or before the first */
+.ChatTab.ChatTab.Yd-DsWkYiFiYwpci--Yk_:before,
+.ChatTab.ChatTab.Yd-DsWkYiFiYwpci--Yk_:last-of-type:after,
+.ChatTab.ChatTab.Yd-DsWkYiFiYwpci--Yk_ + .ChatTab:before,
+.ChatTab.ChatTab:first-of-type:before {
+	background: transparent;
+}
+
+.ChatTab.ChatTab svg {
+	color: var(--ctp-fg);
+}
+
+.ChatTabContent_ChatRoomName.ChatTabContent_ChatRoomName {
+	color: var(--ctp-fg-muted);
+}
+
+.ChatTabs.ChatTabs .compactView .playerNickname,
+.ChatTabs.ChatTabs .compactView .offline :is(.statusAndName, .richPresenceLabel) {
+	color: var(--ctp-fg-dim);
+}
+
+/* Talking in this chat: the microphone and the glow behind it — were #7af55b,
+ * #a4ff3a and #a0ff74 */
+.ChatTab.ChatTab:not(.Yd-DsWkYiFiYwpci--Yk_) .MicStatus * {
+	fill: var(--ctp-ready);
+	stroke: var(--ctp-ready);
+}
+
+.ChatTab.ChatTab.Yd-DsWkYiFiYwpci--Yk_ .MicStatus,
+.chatTab.chatTab .MicStatus {
+	background: radial-gradient(at 14px 20px, color-mix(in srgb, var(--ctp-success) 45%, transparent) 0%, transparent 70%);
+}
+
+.ChatTab.ChatTab.Yd-DsWkYiFiYwpci--Yk_.MicMuted .MicStatus,
+.chatTab.chatTab.MicMuted .MicStatus {
+	background: radial-gradient(at 14px 20px, color-mix(in srgb, var(--ctp-success) 15%, transparent) 0%, transparent 70%);
+}
+
+.ChatTab.ChatTab.MicMuted .MicStatus .SVGIcon_Microphone .MicStrike {
+	stroke: var(--ctp-fg);
+}
+
+.ChatTab.ChatTab.VoiceActive .SVGIcon_Microphone_On,
+.ChatTab.ChatTab.VoiceActive.Yd-DsWkYiFiYwpci--Yk_ .SVGIcon_Microphone_On,
+.chatTab.chatTab.VoiceActive .SVGIcon_Microphone_On,
+.chatTab.chatTab.active.VoiceActive .SVGIcon_Microphone_On {
+	fill: var(--ctp-ready);
+}
+
+/* Unread — was #ffff00 on amber */
+.UnreadGlow.UnreadGlow,
+.chatTab.chatTab .UnreadGlow {
+	background: radial-gradient(at 98% 90%, color-mix(in srgb, var(--ctp-brand) 60%, transparent) 0%, transparent 70%);
+}
+
+.ChatTabContextMenuItem.ChatTabContextMenuItem .TabRightContainer .UnreadGlow {
+	background: radial-gradient(at 98%, color-mix(in srgb, var(--ctp-brand) 60%, transparent) 0%, transparent 70%);
+}
+
+.UnreadCircle.UnreadCircle,
+.unreadChatMessages.unreadChatMessages,
+.ChatTabsContextMenu.ChatTabsContextMenu.compactView .ChatTabContextMenuItem .TabRightContainer .chatTabUnreadBadge:before {
+	background-color: var(--ctp-brand);
+}
+
+.unreadChatMessages.unreadChatMessages {
+	color: var(--ctp-brand-fg);
+}
+
+.chatTab.chatTab .chatTabUnreadBadge {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.unreadMessageViolator.unreadMessageViolator {
+	background: var(--ctp-brand);
+	border-color: transparent;
+	color: var(--ctp-brand-fg);
+}
+
+/* Lists the tabs that do not fit — was a #393e45 gradient */
+.chatTabSelector.chatTabSelector {
+	background: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+.chatTabSelector.chatTabSelector:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+.chatTabSelector.chatTabSelector.UnreadMessages .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-brand);
+}
+
+.chatTabSelector.chatTabSelector.UnreadMessages .ChatUnreadMessageIndicator {
+	background: radial-gradient(52px 42px at 22px 100%, color-mix(in srgb, var(--ctp-brand) 60%, transparent) 0%, transparent 70%);
+}
+
+/* ---------------------------------------------------------- transcript -- */
+
+/* Were #c1c6cf, and #969aa1 for your own lines in a group */
+.msgText.msgText {
+	color: var(--ctp-fg);
+}
+
+.MultiUserChat.MultiUserChat .isCurrentUser .msgText {
+	color: var(--ctp-fg-muted);
+}
+
+.msgText.msgText.MessageFromBlockedUser,
+.msgNewEntryMarker.msgNewEntryMarker {
+	color: var(--ctp-fg-dim);
+}
+
+.msg.msg a,
+.msg.msg .msgText>a {
+	border-bottom-color: color-mix(in srgb, var(--ctp-link) 60%, transparent);
+	color: var(--ctp-link);
+}
+
+.msg.msg a:hover,
+.msg.msg .msgText>a:hover {
+	border-bottom-color: var(--ctp-fg);
+	color: var(--ctp-fg);
+}
+
+.MsgWithAddons.MsgWithAddons:hover {
+	background-color: var(--ctp-bg-alt);
+}
+
+/* Names, by presence. Your own is a step quieter, as in Steam. */
+.SpeakerName_InGame.SpeakerName_InGame {
+	color: var(--ctp-ready);
+}
+
+.SpeakerName_Online.SpeakerName_Online {
+	color: var(--ctp-presence-online-fg);
+}
+
+.SpeakerName_WatchingBroadcast.SpeakerName_WatchingBroadcast {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+.SpeakerName_Default.SpeakerName_Default,
+.isCurrentUser.isCurrentUser .SpeakerName_Default,
+.ChatRoomSpeaker.ChatRoomSpeaker .speaker,
+.ChatRoomSpeaker.ChatRoomSpeaker .speaker .speakerName .playerNickname {
+	color: var(--ctp-fg-dim);
+}
+
+.isCurrentUser.isCurrentUser .SpeakerName_InGame {
+	color: color-mix(in srgb, var(--ctp-ready) 65%, var(--ctp-fg-dim));
+}
+
+.isCurrentUser.isCurrentUser .SpeakerName_Online {
+	color: color-mix(in srgb, var(--ctp-presence-online-fg) 65%, var(--ctp-fg-dim));
+}
+
+.isCurrentUser.isCurrentUser .SpeakerName_WatchingBroadcast {
+	color: color-mix(in srgb, var(--ctp-presence-broadcast-fg) 65%, var(--ctp-fg-dim));
+}
+
+:is(.ChatRoomSpeaker.ChatRoomSpeaker, .ChatMsgSlashEmote) .speaker .speakerStatus {
+	background-color: var(--ctp-fg-disabled);
+}
+
+:is(.ChatRoomSpeaker.ChatRoomSpeaker, .ChatMsgSlashEmote) .speaker.ingame .speakerStatus,
+.speaker.speaker.ingame .speakerStatus {
+	background-color: var(--ctp-success);
+}
+
+:is(.ChatRoomSpeaker.ChatRoomSpeaker, .ChatMsgSlashEmote) .speaker.online .speakerStatus,
+.speaker.speaker.online .speakerStatus {
+	background-color: var(--ctp-info);
+}
+
+:is(.ChatRoomSpeaker.ChatRoomSpeaker, .ChatMsgSlashEmote) .speaker.watchingbroadcast .speakerStatus,
+.speaker.speaker.watchingbroadcast .speakerStatus {
+	background: var(--ctp-presence-broadcast);
+}
+
+/* Times — were #555, or a dark shade of the presence color */
+.FriendChatTimeStamp.FriendChatTimeStamp,
+.FriendChatTimeStamp.FriendChatTimeStamp:is(.online, .ingame, .offline),
+.FriendChatTimeStamp.FriendChatTimeStamp.online.watchingbroadcast,
+.speakerTimeStamp.speakerTimeStamp {
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg-dim);
+}
+
+.msg.msg .FriendChatTimeStamp {
+	border-top-color: var(--ctp-border);
+}
+
+.ChatMessageBlock.ChatMessageBlock.SingletonMsg .FriendChatTimeStamp {
+	background: linear-gradient(var(--ctp-bg) 60%, transparent 100%);
+}
+
+/* Date separators in the transcript — was #4f5257, and a translucent amber
+ * rgba(254,205,69,.47) for the unread marker. */
+.msg.timeDivision.timeDivision {
+	color: var(--ctp-fg-dim);
+}
+
+.msg.timeDivision.new_messages.new_messages {
+	color: var(--ctp-warning-fg);
+}
+
+/* System / server messages ("X has joined") — was #5097b4 */
+.msg.serverMsg .msgText.msgText {
+	color: var(--ctp-presence-online-fg);
+}
+
+/* Lines beside a date, and the marker above new messages — were #4f5257 and
+ * #ff9900 */
+.timeDivision.timeDivision :is(.preHorizDivider, .horizDivider) {
+	background-color: var(--ctp-border);
+}
+
+.timeDivision.timeDivision.time_passes :is(.preHorizDivider, .horizDivider) {
+	background-color: transparent;
+	border-color: var(--ctp-border);
+}
+
+.timeDivision.timeDivision.new_messages :is(.preHorizDivider, .horizDivider) {
+	background-color: color-mix(in srgb, var(--ctp-warning) 50%, transparent);
+}
+
+/* "/me" messages — were #2984af */
+.ChatMsgSlashEmote.ChatMsgSlashEmote .msgText,
+.SingleUserChat.SingleUserChat .ChatMsgSlashEmote.isCurrentUser .msgText {
+	color: var(--ctp-presence-online-fg);
+}
+
+.msg.msg.ChatMsgSlashEmote .speaker {
+	background: none;
+	color: var(--ctp-presence-online-fg);
+}
+
+.msg.msg.voiceChannelInvite,
+.ChatMessageErrorPermissionDeniedAlert.ChatMessageErrorPermissionDeniedAlert {
+	color: var(--ctp-presence-online-fg);
+}
+
+.ChatMessageErrorPermissionDeniedAlert.ChatMessageErrorPermissionDeniedAlert .SVGIcon_Lock .topLock {
+	fill: var(--ctp-presence-online-fg);
+}
+
+.ChatMessageErrorPermissionDeniedAlert.ChatMessageErrorPermissionDeniedAlert .SVGIcon_Lock .baseLock {
+	stroke: var(--ctp-presence-online-fg);
+}
+
+/* Not sent — was #ac2800 on dark red */
+.msg.msg.isCurrentUser.ChatMessageErrorSending {
+	background: color-mix(in srgb, var(--ctp-danger) 12%, transparent);
+	border-color: color-mix(in srgb, var(--ctp-danger) 50%, transparent);
+}
+
+.msg.msg.isCurrentUser.ChatMessageErrorSending .msgText {
+	color: var(--ctp-fg-dim);
+}
+
+.ChatMessageErrorSendingAlert.ChatMessageErrorSendingAlert {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, transparent);
+	color: var(--ctp-danger);
+}
+
+/* Mentions — were #8d8d8d on #313236, and #fff on #6b7080 for you */
+span.mention.mention {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg-muted);
+}
+
+span.mention.mention.me {
+	background: color-mix(in srgb, var(--ctp-brand) 25%, var(--ctp-bg));
+	border-color: var(--ctp-brand);
+	color: var(--ctp-fg);
+}
+
+.MentionAtSymbol.MentionAtSymbol,
+.me.me .MentionAtSymbol {
+	color: var(--ctp-fg-dim);
+}
+
+/* Spoilers stay covered until clicked — were a #000 outline on black at 20% */
+.msgText.msgText .spoilerMsgText {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+}
+
+.FriendChatTypingNotification.FriendChatTypingNotification {
+	background: linear-gradient(0deg, var(--ctp-bg) 12px, transparent 80%);
+	color: var(--ctp-fg-dim);
+}
+
+.ScrollToBottomButton.ScrollToBottomButton {
+	color: var(--ctp-fg-dim);
+}
+
+.ScrollToBottomButton.ScrollToBottomButton:hover {
+	color: var(--ctp-fg);
+}
+
+.ScrollToBottomButton.ScrollToBottomButton>span {
+	background: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+.ScrollToBottomButton.ScrollToBottomButton.UnreadMessages>span {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* Reactions under a message, and the bar for adding one — were #33363d */
+.MessageReaction.MessageReaction {
+	background-color: var(--ctp-elevated);
+}
+
+.MessageReaction.MessageReaction:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.a2_2ffGgB_f8RBwW8D8Rj.a2_2ffGgB_f8RBwW8D8Rj {
+	color: var(--ctp-fg);
+}
+
+.MsgWithAddons.MsgWithAddons .Addons {
+	background: var(--ctp-elevated);
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+.MsgWithAddons.MsgWithAddons .Addons .Emoticon:hover {
+	color: var(--ctp-fg);
+	fill: var(--ctp-fg);
+}
+
+.OpenPickerButton.OpenPickerButton {
+	stroke: var(--ctp-fg-dim);
+}
+
+.AddReactionIcon.AddReactionIcon ._2YHrf2fI4VgpaENp_7HDsk {
+	background-color: var(--ctp-elevated);
+}
+
+/* Links Steam removed as unsafe — were #c91616 on #000 */
+.msg.msg .filteredURL.bb_removedlink {
+	background-color: color-mix(in srgb, var(--ctp-danger) 12%, var(--ctp-bg-deep));
+	border-color: var(--ctp-danger);
+	color: var(--ctp-danger);
+}
+
+.msg.msg .filteredURL.bb_removedlink .SVGIcon_Caution .triangle path {
+	fill: color-mix(in srgb, var(--ctp-danger) 40%, var(--ctp-bg-deep));
+}
+
+.msg.msg .filteredURL.bb_removedlink .threatURL::selection {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+.msg.msg.ChatMessageDeleted .filteredURL.bb_removedlink {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	color: var(--ctp-fg-dim);
+}
+
+/* Warnings about a sender — were #f34c2b on dark red */
+.ChatMessageBlock_SuspiciousSender.ChatMessageBlock_SuspiciousSender {
+	background: color-mix(in srgb, var(--ctp-danger) 8%, transparent);
+	border-inline-start-color: var(--ctp-danger);
+}
+
+.SuspiciousSenderNotice.SuspiciousSenderNotice {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, transparent);
+}
+
+.SuspiciousSenderNotice.SuspiciousSenderNotice:is(:hover, :focus) {
+	background-color: color-mix(in srgb, var(--ctp-danger) 25%, transparent);
+}
+
+.SuspiciousSenderNotice.SuspiciousSenderNotice .SuspiciousSenderText {
+	color: var(--ctp-danger);
+}
+
+.SuspiciousSenderNotice.SuspiciousSenderNotice .SuspiciousSenderAction {
+	color: var(--ctp-fg-dim);
+}
+
+.SuspiciousSenderNotice.SuspiciousSenderNotice:is(:hover, :focus) .SuspiciousSenderAction {
+	color: var(--ctp-fg);
+}
+
+.SuspiciousSenderDialog.SuspiciousSenderDialog ._24EjcMmQkupVsDCIQ3kZ5Z {
+	color: var(--ctp-fg);
+}
+
+.ChatNoticeCtn.ChatNoticeCtn {
+	box-shadow: none;
+}
+
+.ChatNoticeBody.ChatNoticeBody {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg));
+}
+
+.DangerIcon.DangerIcon .SVGIcon_Caution .exclamation path {
+	fill: var(--ctp-danger);
+}
+
+.DangerIcon.DangerIcon svg :is(line, path) {
+	fill: color-mix(in srgb, var(--ctp-danger) 27%, transparent);
+	stroke: var(--ctp-danger);
+}
+
+.ChatNoticeBody.ChatNoticeBody .ExplanationHeader {
+	color: var(--ctp-danger);
+}
+
+.ChatNoticeBody.ChatNoticeBody .ExplanationSharedGroup,
+.ChatNoticeBody.ChatNoticeBody .ExplanationLinkCtn a {
+	border-bottom-color: var(--ctp-fg-dim);
+	color: var(--ctp-fg-muted);
+}
+
+.ChatNoticeBody.ChatNoticeBody .ExplanationSharedGroup a,
+.ChatNoticeBody.ChatNoticeBody .ExplanationLinkCtn a:is(:hover, :focus) {
+	border-bottom-color: var(--ctp-fg);
+	color: var(--ctp-fg);
+}
+
+/* --------------------------------------------------------- message box -- */
+
+/* Strip the message box sits in — was #22252b, and #0c0d0f when it floats over a
+ * voice channel */
+.chatWindow .chatEntry.chatEntry {
+	background-color: var(--ctp-bg-alt);
+}
+
+.chatWindow .InsetWindowOpen .chatEntry.chatEntry {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* Were #1b1c20 with an inner shadow, on the window's #22252b */
+.chatEntryControls.chatEntryControls,
+.chatEntryActionsGroup.chatEntryActionsGroup {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+.chatWindow.chatWindow .InsetWindowOpen .chatEntry .chatEntryControls {
+	border-color: var(--ctp-border);
+}
+
+/* The shared text field rule would draw a second box inside this one */
+.chatTextarea.chatTextarea,
+.chatTextarea.chatTextarea:focus {
+	background-color: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+/* Attach, emoticons and voice — were #898989 on #2c3036 */
+.chatSubmitButton.chatSubmitButton,
+.chatSubmitButton.chatSubmitButton.disabled,
+.EmbedButton.EmbedButton {
+	border-color: transparent;
+	color: var(--ctp-fg-muted);
+}
+
+.chatSubmitButton.chatSubmitButton.disabled {
+	background-color: var(--ctp-elevated);
+}
+
+.EmoticonPickerButton.EmoticonPickerButton:is(:hover, :focus) {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.chatSubmitButton.chatSubmitButton:is(.EmbedButton, .EmoticonPickerButton) {
+	background-color: var(--ctp-elevated);
+}
+
+.chatSubmitButton.chatSubmitButton:is(.EmbedButton, .EmoticonPickerButton) svg {
+	color: var(--ctp-fg-muted);
+}
+
+.chatSubmitButton.chatSubmitButton:is(.EmbedButton, .EmoticonPickerButton):is(:hover, :focus) {
+	--chatentry-embed-icon-stroke: var(--ctp-fg);
+	--chatentry-emoticon-icon-stroke: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.EmbedButton.EmbedButton:focus .SVGIcon_Paperclip path,
+.EmoticonPickerButton.EmoticonPickerButton:focus .SVGIcon_Emoticon :is(line, circle, path) {
+	stroke: var(--ctp-fg);
+}
+
+.chatSubmitButton.chatSubmitButton:not(.disabled):is(:focus, :hover) .SVGIcon_VoiceRoom {
+	fill: transparent;
+	stroke: var(--ctp-ready);
+}
+
+.chatSubmitButton.chatSubmitButton:not(.disabled):is(:focus, :hover) .SVGIcon_VoiceRoom .AudioLines {
+	fill: var(--ctp-ready);
+}
+
+/* Send — was #24272b until something is typed, then #0056d6 into #1a9fff */
+.chatEntryControls.chatEntryControls .chatSubmitButton,
+.chatEntryControls.chatEntryControls .chatSubmitButton.disabled {
+	background: var(--ctp-elevated);
+	border-color: transparent;
+	color: var(--ctp-fg-disabled);
+}
+
+.chatEntryControls.chatEntryControls .chatSubmitButton:not(.disabled) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.chatEntryControls.chatEntryControls .chatSubmitButton:not(.disabled):hover {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+}
+
+.chatSubmitButton.chatSubmitButton .SVGIcon_Submit path {
+	fill: var(--ctp-fg-disabled);
+}
+
+.chatEntryControls.chatEntryControls .chatSubmitButton:not(.disabled) .SVGIcon_Submit path {
+	fill: var(--ctp-brand-fg);
+}
+
+/* Suggestions while typing @ or : — were #adaeaf on #2c3036 */
+.mentionDialog.mentionDialog {
+	background: var(--ctp-bg-alt);
+	border-top: 1px solid var(--ctp-border);
+	box-shadow: none;
+}
+
+.mentionSearchText.mentionSearchText {
+	color: var(--ctp-fg-dim);
+}
+
+.suggestOption.suggestOption {
+	color: var(--ctp-fg-muted);
+}
+
+.suggestOption.suggestOption ._2dKJqMZUnKQIInZReBkcRI,
+.suggestOption.suggestOption .nickname {
+	color: var(--ctp-fg-dim);
+}
+
+.suggestOption.suggestOption.selected {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+span.mentionSearchMatch.mentionSearchMatch {
+	color: var(--ctp-fg);
+}
+
+/* Sending a file — was #2c3036 with a #ccc button */
+.chatFileUploadPreviewContainer.chatFileUploadPreviewContainer,
+.chatFileUploadProgressContainer.chatFileUploadProgressContainer {
+	background: var(--ctp-bg-alt);
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+.chatFileUploadPreviewContainer.chatFileUploadPreviewContainer img {
+	box-shadow: none;
+}
+
+.chatFileUploadPreviewContainer.chatFileUploadPreviewContainer .SVGIcon_Video {
+	background-color: var(--ctp-bg-deep);
+	fill: var(--ctp-fg-dim);
+}
+
+.chatFileUploadBtn.chatFileUploadBtn {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.chatFileUploadBtn.chatFileUploadBtn:hover {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+}
+
+.chatFileUploadCancel.chatFileUploadCancel {
+	background-color: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+.chatFileUploadCancel.chatFileUploadCancel:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.chatFileUploadCancel.chatFileUploadCancel .SVGIcon_X_Line line {
+	stroke: var(--ctp-fg);
+}
+
+/* ------------------------------------------- emoticons and stickers -- */
+
+._1yVkTX9Mo_7qb2sxWhM0Cr._1yVkTX9Mo_7qb2sxWhM0Cr {
+	border-bottom-color: var(--ctp-border);
+}
+
+._2CJ0LpiSgVs2JuTlwbzBM._2CJ0LpiSgVs2JuTlwbzBM ._1mROo5bpUJSg8D8ILx7qpw {
+	color: var(--ctp-fg);
+}
+
+._2CJ0LpiSgVs2JuTlwbzBM._2CJ0LpiSgVs2JuTlwbzBM._1xH5si_KorJpS4ST2Geksh ._1mROo5bpUJSg8D8ILx7qpw,
+.ItemList.ItemList ._1SFqyFzFrpPOEAKCrq2kKZ:is(:hover, ._1xH5si_KorJpS4ST2Geksh) {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Steam sets the hovered and focused field with !important — was #2b2c2f */
+.FilterInputContainer.FilterInputContainer .FilterInput {
+	background-color: var(--ctp-bg-deep);
+}
+
+.FilterInputContainer.FilterInputContainer .FilterInput:is(:hover, :focus) {
+	background-color: var(--ctp-bg-deep) !important;
+}
+
+.AddonPickerMessage.AddonPickerMessage a {
+	color: var(--ctp-link);
+}
+
+.GetFestive.GetFestive>a {
+	color: var(--ctp-fg);
+}
+
+.NewEmoticonIndicator.NewEmoticonIndicator {
+	background: radial-gradient(color-mix(in srgb, var(--ctp-brand) 60%, transparent) 0%, transparent 85%);
+}
+
+.NewEmoticonIndicator.NewEmoticonIndicator .NewEmoticonCircle {
+	background-color: var(--ctp-brand);
+}
+
+.EmoticonSelector_Separator.EmoticonSelector_Separator .EmoticonSelector_SeparatorBackground,
+._1gjpUnY8RyS8HpizGQvyFI._1gjpUnY8RyS8HpizGQvyFI {
+	background: var(--ctp-border);
+}
+
+.EmoticonHover.EmoticonHover,
+.ReactionHover.ReactionHover {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: 0 0 0 1px var(--ctp-border);
+}
+
+.emoticon_hover_content.emoticon_hover_content {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.emoticon_hover_title.emoticon_hover_title {
+	color: var(--ctp-fg);
+}
+
+.emoticon_hover_desc.emoticon_hover_desc {
+	color: var(--ctp-fg-dim);
+}
+
+/* ------------------------------------------------------------- invites -- */
+
+/* Cards for groups, games, trades and broadcasts — were gradients of #3d444e
+ * into #24272e. Ones that are used up or your own are flat, not faded. */
+.ChatMessageInvite.ChatMessageInvite {
+	background: var(--ctp-card);
+	box-shadow: none;
+	color: var(--ctp-fg-muted);
+}
+
+.ChatMessageInvite.ChatMessageInvite:is(.GroupAlreadyJoined, .Inviter, .InviteExpired),
+.tradeInviteMsg.tradeInviteMsg.tradeInviteSender,
+.msg.msg.isCurrentUser .TradeOfferInvite {
+	background: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+.ChatMessageInvite.ChatMessageInvite.broadcastInviteMsg .leftInviteContainer {
+	background: var(--ctp-bg-deep);
+}
+
+.ChatMessageInvite.ChatMessageInvite .groupName,
+.inviteeNameLabel.inviteeNameLabel,
+.chatRoomInviteInline.chatRoomInviteInline h1,
+.inviteDescription.inviteDescription .roomName,
+:is(.gameInviteMsg.gameInviteMsg, .broadcastInviteMsg, .broadcastViewRequestMsg, .playtestInviteMsg) .productName {
+	color: var(--ctp-fg);
+}
+
+.ChatMessageInvite.ChatMessageInvite.InviteExpired .groupName,
+.ChatMessageInvite.ChatMessageInvite :is(.groupAlreadyJoined, .groupTagline, .inviteURLLinkDesc),
+.ChatMessageInvite.ChatMessageInvite:is(.RequestingInfo, .InviteExpired) .postedExpiredInvite,
+.ChatMessageInvite.ChatMessageInvite.VoiceChannelInvite .VoiceChannelDetails,
+.ChatMessageInvite.ChatMessageInvite.VoiceChannelInvite .VoiceChannelDetails .inviteHighlight,
+.gameInviteMsg.gameInviteMsg .playingWithExtraCount,
+.tradeInviteDismissed.tradeInviteDismissed,
+.isCurrentUser.isCurrentUser .tradeInviteDismissed {
+	color: var(--ctp-fg-dim);
+}
+
+.inviteDescription.inviteDescription .inviterName {
+	color: var(--ctp-presence-online-fg);
+}
+
+.chatRoomInviteInline.chatRoomInviteInline.msg {
+	background: var(--ctp-card);
+}
+
+.ChatMessageInvite.ChatMessageInvite .inviteURLLink,
+.DialogTextInputBase.DialogTextInputBase.inviteURLLink {
+	background: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	color: var(--ctp-fg-dim);
+}
+
+.ChatMessageInvite.ChatMessageInvite.InviteExpired .inviteURLLink {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg-deep));
+	color: var(--ctp-danger);
+}
+
+:is(.VoiceChannelDetails.VoiceChannelDetails, .gameInviteMsg) .playingWithLine {
+	border-color: var(--ctp-divider);
+}
+
+/* Expiry text on an invite — was rgba(116,133,155,.5) */
+.msg.ChatMessageInvite .invitedTimeLabel.invitedTimeLabel,
+.Invite_ExpireTime.Invite_ExpireTime {
+	color: var(--ctp-fg-dim);
+}
+
+/* Accept is the accent. Joining a call or a game stays green and declining red,
+ * as in Steam — were gradients of #15a2fe, #12a123, #8bc429 and #da3d23. */
+.inviteButton.inviteButton {
+	background: var(--ctp-brand);
+	box-shadow: none;
+	color: var(--ctp-brand-fg);
+}
+
+.inviteButton.inviteButton:is(:hover, :active) {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+}
+
+.inviteButton.inviteButton:is(.inviteButtonJoinVoice, .inviteButtonJoinGame),
+.gameInviteMsg.gameInviteMsg .acceptGameInviteButton {
+	background: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+}
+
+.inviteButton.inviteButton:is(.inviteButtonJoinVoice, .inviteButtonJoinGame):is(:hover, :active),
+.gameInviteMsg.gameInviteMsg .acceptGameInviteButton:hover {
+	background: color-mix(in srgb, var(--ctp-ready) 85%, var(--ctp-fg));
+	outline-color: transparent;
+}
+
+.inviteButton.inviteButton.inviteButtonDeclineVoice {
+	background: var(--ctp-danger);
+}
+
+.inviteButton.inviteButton.inviteButtonDeclineVoice:is(:hover, :active) {
+	background: color-mix(in srgb, var(--ctp-danger) 85%, var(--ctp-fg));
+}
+
+.VoiceChannelInvite.VoiceChannelInvite .leftInviteContainer .ChatRoomGroupAvatar {
+	box-shadow: 0 0 20px color-mix(in srgb, var(--ctp-success) 50%, transparent);
+}
+
+.VoiceChannelInvite.VoiceChannelInvite .leftInviteContainer .SVGIcon_VoiceRoom .AudioLines {
+	fill: var(--ctp-ready);
+}
+
+.InviteExpired.InviteExpired.VoiceChannelInvite .leftInviteContainer .SVGIcon_VoiceRoom .Bubble {
+	fill: var(--ctp-bg-deep);
+	stroke: var(--ctp-fg-disabled);
+}
+
+.InviteExpired.InviteExpired.VoiceChannelInvite .leftInviteContainer .SVGIcon_VoiceRoom .AudioLines {
+	fill: var(--ctp-fg-disabled);
+}
+
+.TradeOfferInvite.TradeOfferInvite .leftInviteContainer .SVGIcon_Trade {
+	background-color: var(--ctp-brand);
+	box-shadow: none;
+}
+
+.TradeOfferInvite.TradeOfferInvite .leftInviteContainer .avatarHolder.Large .avatar {
+	border-color: var(--ctp-border);
+}
+
+.TradeOffer_NoteFromFriend.TradeOffer_NoteFromFriend {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+/* Dragging a friend onto a chat — was a #4a515c gradient with white text */
+.dropTargetBox.dropTargetBox {
+	border-color: color-mix(in srgb, var(--ctp-brand) 45%, transparent);
+}
+
+.chatRoomActiveDrop.chatRoomActiveDrop .dropTargetBox,
+.chatRoomVoiceChannel.chatRoomVoiceChannel.voiceRoomActiveDrop .dropTargetBox,
+body.in_global_drag.in_global_drag .dropTargetBox:hover {
+	border-color: var(--ctp-brand);
+}
+
+.dropGroupInviteDialog.dropGroupInviteDialog .highlight,
+.dropGroupInviteDialog.dropGroupInviteDialog .addMoreFriendsButton:hover {
+	color: var(--ctp-fg);
+}
+
+.dropGroupInviteDialog.dropGroupInviteDialog .dropGroupInviteDialog_Graphic {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: none;
+}
+
+.dropGroupInviteDialog.dropGroupInviteDialog .dropGroupInviteDialog_Friend img {
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.dropGroupInviteDialog.dropGroupInviteDialog .SVGIcon_VoiceRoom .Bubble {
+	fill: var(--ctp-ready);
+}
+
+.dropGroupInviteDialog.dropGroupInviteDialog .SVGIcon_VoiceRoom .Microphone {
+	fill: var(--ctp-bg);
+}
+
+.dropGroupInviteDialog.dropGroupInviteDialog .movingArrow polyline {
+	stroke: var(--ctp-brand);
+}
+
+.InviteDropBackground.InviteDropBackground {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border-strong);
+	box-shadow: none;
+}
+
+.InviteDropMessage.InviteDropMessage,
+.InviteDropName.InviteDropName {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+/* Remote Play invite links — were #185c6c with #6dcff6 text. Millennium's table
+ * does not translate the row, LinkRow, so it is written as Steam has it now. */
+.RemotePlayInviteLinkSection.RemotePlayInviteLinkSection .s9cUDOODj0Y- {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.RemotePlayInviteLinkSection.RemotePlayInviteLinkSection .s9cUDOODj0Y-:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* The link itself in the invite dialog — was #30353b on #434953 */
+.inviteLinkContainer.inviteLinkContainer .DialogInputLabelGroup .DialogInput,
+.inviteLinkContainer.inviteLinkContainer .DialogInput_Wrapper._DialogLayout {
+	background: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.RemotePlayInviteLinkSection.RemotePlayInviteLinkSection .LinkExplanation {
+	background: var(--ctp-card);
+	border-bottom-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.RemotePlayInviteLinkSection.RemotePlayInviteLinkSection .LinkExplanation .ExplanationText {
+	color: var(--ctp-fg);
+}
+
+.RemotePlayInviteLinkSection.RemotePlayInviteLinkSection .LinkExplanation .GotItButton {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.RemotePlayInviteLinkSection.RemotePlayInviteLinkSection .LinkExplanation .GotItButton:hover {
+	background-color: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+}
+
+/* --------------------------------------------------- links and embeds -- */
+
+/* Preview cards — were #575c68 at 30%, fading out to the right */
+.msg.msg div.ChatMessageOpenGraph,
+.msg.msg div.SteamPublishedFile,
+.BBCodeYouTubeComponent.BBCodeYouTubeComponent:not(.Minimized),
+.BBCodeOEmbedComponent.BBCodeOEmbedComponent,
+.ChatMessageTweet.ChatMessageTweet,
+.DynamicLinkBox.DynamicLinkBox,
+:is(.ChatMessageSteamStore.ChatMessageSteamStore, .ChatMessageSteamStore_Failed):not(.ChatMessagesSteamStore_FilteredContent) {
+	background: var(--ctp-card);
+	box-shadow: none;
+}
+
+.msg.msg :is(.SteamPublishedFile, .CommunityBroadcastWatch) {
+	box-shadow: none;
+}
+
+.msg.msg .ChatMessageOpenGraph_Description,
+.DynamicLink_Content.DynamicLink_Content {
+	text-shadow: none;
+}
+
+.msg.msg .OpenGraphMessageURL,
+.OpenGraphMessageURL_full.OpenGraphMessageURL_full {
+	background: transparent;
+	color: var(--ctp-fg-dim);
+}
+
+.OpenGraphFooter.OpenGraphFooter:hover .OpenGraphMessageURL {
+	color: var(--ctp-fg);
+}
+
+:is(.OpenGraphFooter.OpenGraphFooter .OpenGraphURLButton, .copyInviteLink):hover .SVGIcon_CopyToClipboard {
+	stroke: var(--ctp-fg);
+}
+
+:is(.OpenGraphFooter.OpenGraphFooter .OpenGraphURLButton, .copyInviteLink):active .SVGIcon_CopyToClipboard :is(polygon, polyline) {
+	fill: color-mix(in srgb, var(--ctp-fg) 45%, transparent);
+}
+
+.OpenGraphImgContainer.OpenGraphImgContainer,
+.ChatLargeImageContainer.ChatLargeImageContainer {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+}
+
+.BBCodeOEmbedComponent.BBCodeOEmbedComponent .OpenGraphImgContainer {
+	background-color: transparent;
+}
+
+.SteamPublishedFile.SteamPublishedFile.image .OpenGraphImgContainer {
+	border-color: var(--ctp-border);
+}
+
+.oembedProvider.oembedProvider {
+	color: var(--ctp-fg);
+}
+
+.oembedTitle.oembedTitle,
+.BBCodeDetails.BBCodeDetails {
+	color: var(--ctp-fg-dim);
+}
+
+.YoutubePlayer.YoutubePlayer {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* Link previews. Title was #aad8ec, the URL strip #8fc3d8. */
+.msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title {
+	color: var(--ctp-link);
+}
+
+.msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title:hover {
+	color: var(--ctp-fg);
+}
+
+.msg .OpenGraphMessageURL.OpenGraphMessageURL {
+	color: var(--ctp-fg-dim);
+}
+
+/* Posts from other sites */
+.ChatMessageTweet.ChatMessageTweet,
+a.ChatMessageTweet_Body.ChatMessageTweet_Body {
+	color: var(--ctp-fg);
+}
+
+.ChatMessageTweet.ChatMessageTweet a.ChatMessageTweet_Name {
+	color: var(--ctp-fg);
+}
+
+.ChatMessageTweet.ChatMessageTweet a.ChatMessageTweet_ScreenName {
+	color: var(--ctp-fg-dim);
+}
+
+.ChatMessageTweet_ProfileImage.ChatMessageTweet_ProfileImage>img,
+.ChatMessageTweet_Body.ChatMessageTweet_Body>img {
+	box-shadow: none;
+}
+
+.DynamicLink_Author.DynamicLink_Author,
+.DynamicLink_Author.DynamicLink_Author span,
+.DynamicLink_YoutubeViews.DynamicLink_YoutubeViews {
+	color: var(--ctp-fg-dim);
+}
+
+.DynamicLink_Name.DynamicLink_Name {
+	border-bottom-color: color-mix(in srgb, var(--ctp-link) 60%, transparent);
+	color: var(--ctp-link);
+}
+
+.DynamicLink_URL.DynamicLink_URL a,
+.DynamicLink_AuthorName.DynamicLink_AuthorName {
+	color: var(--ctp-fg);
+}
+
+/* Collapsed and still loading pictures — were #2e3c44 and #3ab0ff */
+.BBCodeAlreadyCollapsedText.BBCodeAlreadyCollapsedText,
+.BBCodeCollapsed_Friend.BBCodeCollapsed_Friend {
+	background-color: var(--ctp-elevated);
+}
+
+.BBCodeAlreadyCollapsed.BBCodeAlreadyCollapsed.Minimized:hover .BBCodeAlreadyCollapsedText,
+.BBCodeResizableComponent.BBCodeResizableComponent.Minimized:hover .BBCodeCollapsed_Friend {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.chatImageContainer.chatImageContainer .LoadingImage {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	color: var(--ctp-fg-dim);
+}
+
+.chatImageContainer.chatImageContainer .LoadingImage a,
+.chatImageContainer.chatImageContainer .LoadingImage a:hover {
+	color: var(--ctp-link);
+}
+
+.chatImageContainer.chatImageContainer.FailedToLoad {
+	background-color: var(--ctp-bg-alt);
+	border-color: color-mix(in srgb, var(--ctp-danger) 50%, transparent);
+	box-shadow: none;
+}
+
+.msg.msg .FailedToLoadImage a,
+.msg.msg .FailedToLoadImage a:hover {
+	color: var(--ctp-danger);
+}
+
+.spoilerLabelContainer.spoilerLabelContainer .BBCodeResizableComponent.chatVideoContainer:not(.Minimized) {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* Game cards. Text over the header picture and the buttons on a video keep
+ * their stock white on black, because they are drawn on artwork. */
+.ChatMessageSteamStore.ChatMessageSteamStore,
+.ChatMessageSteamStore_Failed.ChatMessageSteamStore_Failed {
+	color: var(--ctp-fg-muted);
+}
+
+:is(.ChatMessageSteamStore.ChatMessageSteamStore, .ChatMessageSteamStore_Failed).ChatMessagesSteamStore_FilteredContent {
+	background: color-mix(in srgb, var(--ctp-danger) 10%, var(--ctp-card));
+}
+
+.ChatMessageSteamStore_Header.ChatMessageSteamStore_Header {
+	background: var(--ctp-bg-alt);
+}
+
+.ChatMessageSteamStore_Name.ChatMessageSteamStore_Name,
+.ChatMessageSteamStore.ChatMessageSteamStore:not(.ChatMessagesSteamStore_FilteredContent) .ChatMessageSteamStore_GameNameAndIcon:hover .ChatMessageSteamStore_Name {
+	border-bottom-color: transparent;
+	color: var(--ctp-fg);
+}
+
+.ChatMessageSteamStore.ChatMessageSteamStore:not(.ChatMessagesSteamStore_FilteredContent) .ChatMessageSteamStore_GameNameAndIcon:hover .ChatMessageSteamStore_Name {
+	border-bottom-color: var(--ctp-fg-dim);
+}
+
+.ChatMessageSteamStore_Description.ChatMessageSteamStore_Description .ChatMessageSteamStore_FilteredDescription {
+	color: var(--ctp-fg-dim);
+}
+
+.ChatMessageSteamStore_Failed.ChatMessageSteamStore_Failed .MzKG_Fv--vrsl4huc2r7E,
+.ChatMessageSteamStore_Failed.ChatMessageSteamStore_Failed .SteamURL:hover {
+	color: var(--ctp-fg);
+}
+
+.ChatMessageSteamStore_Failed.ChatMessageSteamStore_Failed .URLSent {
+	color: var(--ctp-danger);
+}
+
+.ChatMessageSteamStore_MainMedia.ChatMessageSteamStore_MainMedia,
+.ChatMessageSteamStore_Screenshot.ChatMessageSteamStore_Screenshot {
+	border-color: var(--ctp-border);
+}
+
+/* Price — was #acdbf5 on #000, with a #77b84b discount */
+.ChatMessageSteamStore_PricingContainer.ChatMessageSteamStore_PricingContainer,
+.ChatMessageSteamStore_Pricing.ChatMessageSteamStore_Pricing {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+.ChatMessageSteamStore_Pricing_Discount.ChatMessageSteamStore_Pricing_Discount {
+	background: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+}
+
+.ChatMessageSteamStore_Pricing_Initial.ChatMessageSteamStore_Pricing_Initial {
+	color: var(--ctp-fg-dim);
+}
+
+.ChatMessageSteamStore_ViewStore.ChatMessageSteamStore_ViewStore {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.ChatMessageSteamStore_ViewStore.ChatMessageSteamStore_ViewStore:hover {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+	color: var(--ctp-brand-fg);
+}
+
+.ChatMessageSteamStore_CopyURL.ChatMessageSteamStore_CopyURL:hover .SVGIcon_CopyToClipboard {
+	stroke: var(--ctp-fg);
+}
+
+.ChatMessageSteamStore_CopyURL.ChatMessageSteamStore_CopyURL:active .SVGIcon_CopyToClipboard :is(polyline, polygon) {
+	fill: color-mix(in srgb, var(--ctp-fg) 45%, transparent);
+}
+
+/* Full size picture in its own window */
+.ImageModalBackground.ImageModalBackground {
+	background: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+}
+
+.AssociatedAppContainer.AssociatedAppContainer .AssociatedApp {
+	color: var(--ctp-fg-dim);
+}
+
+.AssociatedAppContainer.AssociatedAppContainer .AssociatedApp:hover {
+	color: var(--ctp-fg);
+}
+
+/* /code, /pre and /quote — were #070a0e at 40% with #008800 and #006688 edges */
+.PreMessage.PreMessage,
+.CodeMessage.CodeMessage {
+	background: var(--ctp-bg-deep);
+	border-left-color: var(--ctp-brand);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+.QuoteMessage.QuoteMessage {
+	background: var(--ctp-card);
+	border-left-color: var(--ctp-border-strong);
+	box-shadow: none;
+	color: var(--ctp-fg-muted);
+}
+
+.CodeMessage.CodeMessage :is(.pun, .pln) {
+	color: var(--ctp-fg);
+}
+
+.CodeMessage.CodeMessage :is(.str, .atv) {
+	color: var(--ctp-success);
+}
+
+.CodeMessage.CodeMessage :is(.kwd, .tag) {
+	color: var(--ctp-brand);
+}
+
+.CodeMessage.CodeMessage .com {
+	color: var(--ctp-fg-dim);
+}
+
+.CodeMessage.CodeMessage :is(.typ, .lit, .dec) {
+	color: var(--ctp-link);
+}
+
+.CodeMessage.CodeMessage .atn {
+	color: var(--ctp-warning-fg);
+}
+
+/* /random, /flip and room effects. The coin keeps its own greys. */
+.numberCounterContainer.numberCounterContainer {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+.randomNumberShadow.randomNumberShadow {
+	background: linear-gradient(var(--ctp-elevated) 0, transparent 20% 50%, var(--ctp-elevated) 100%);
+}
+
+._3HJh0r_3r_Hpr7oB_JgnSF._3HJh0r_3r_Hpr7oB_JgnSF,
+.plusOne.plusOne {
+	color: var(--ctp-fg);
+}
+
+.RoomEffectContainer.RoomEffectContainer {
+	background: var(--ctp-card);
+	color: var(--ctp-fg-muted);
+}
+
+.RoomEffectIcon.RoomEffectIcon {
+	color: var(--ctp-fg);
+}
+
+/* ------------------------------------------------- members of a group -- */
+
+/* Presence bar at the edge of a member — was #6dcff6, #8cd61d and #9c8fd4 */
+.MemberListColumn.MemberListColumn .friend.online .avatarHolder .avatarStatus {
+	background: linear-gradient(90deg, var(--ctp-info) 0% 2px, transparent 2px);
+}
+
+.MemberListColumn.MemberListColumn .friend.ingame .avatarHolder .avatarStatus {
+	background: linear-gradient(90deg, var(--ctp-success) 0% 2px, transparent 2px);
+}
+
+.MemberListColumn.MemberListColumn .friend.watchingbroadcast .avatarHolder .avatarStatus {
+	background: linear-gradient(90deg, var(--ctp-presence-broadcast) 0% 2px, transparent 2px);
+}
+
+.MemberListColumn.MemberListColumn .friendGroup .groupName .groupCountCollapsed {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.MemberListColumn.MemberListColumn.MemberListViewCompact .friendGroup .groupName .groupIcon .SVGIcon_Group {
+	fill: var(--ctp-fg-dim);
+}
+
+.MemberListColumn.MemberListColumn .friend .chatMemberFriendIcon svg :is(circle, path) {
+	fill: var(--ctp-fg-dim);
+}
+
+.MemberListColumn.MemberListColumn .friend .chatMemberFriendIcon svg .Outline :is(circle, path) {
+	fill: var(--ctp-bg);
+	stroke: var(--ctp-bg);
+}
+
+/* Crown of the owner — was #ffbb00 on black */
+:is(.ChatSpeaker.ChatSpeaker.ChatRoomSpeaker .speaker, .MemberListColumn .friend) .rankIcon .SVGIcon_Crown {
+	background: none;
+	fill: var(--ctp-warning);
+	stroke: transparent;
+}
+
+.FriendMenuRoleCheckbox.FriendMenuRoleCheckbox .SVGIcon_Crown path {
+	fill: var(--ctp-warning);
+}
+
+.MemberListColumn.MemberListColumn .friend .chatMemberPartyBeaconIcon svg {
+	background: var(--ctp-ready);
+}
+
+.MemberListColumn.MemberListColumn .friend .chatMemberPartyBeaconIcon svg .playTriangle {
+	fill: var(--ctp-brand-fg);
+}
+
+.chatMemberGameButton.chatMemberGameButton {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-dim);
+}
+
+.chatMemberGameButton.chatMemberGameButton:hover:not(.gpfocus):not(.Hidden) {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Card shown when you click a name — was #383e47 */
+.SpeakerPopup.SpeakerPopup {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+/* ------------------------------------------------------ group settings -- */
+
+.ChatGroupSettingsChannels_Row.ChatGroupSettingsChannels_Row ._DialogRow {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg);
+}
+
+.ChatGroupSettingsChannels_Row.ChatGroupSettingsChannels_Row .ChannelDeleteButton {
+	color: var(--ctp-fg-dim);
+}
+
+.ChatGroupSettingsChannels_Row.ChatGroupSettingsChannels_Row .ChannelDeleteButton:hover {
+	color: var(--ctp-danger);
+}
+
+.Page_GroupSettings_Save.Page_GroupSettings_Save .groupChatUpgradeIcon .SVGIcon_Upgrade path {
+	stroke: var(--ctp-brand);
+}
+
+.Page_GroupSettings_Save.Page_GroupSettings_Save .ErrorWhileSaving {
+	color: var(--ctp-danger);
+}
+
+.roleSubtitle.roleSubtitle,
+button.DialogButton.DialogButton.roleButton .roleSubtitle,
+button.DialogButton.DialogButton.roleButton.owner:disabled:hover .roleSubtitle {
+	color: var(--ctp-fg-dim);
+}
+
+button.DialogButton.DialogButton.roleButton:hover .roleSubtitle {
+	color: var(--ctp-fg);
+}
+
+button.DialogButton.DialogButton.roleButton.owner:disabled {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Voice and text icons on buttons — were #fff */
+.DialogButton.DialogButton :is(.SVGIcon_VoiceRoom .Bubble, .SVGIcon_TextRoom line) {
+	stroke: currentColor;
+}
+
+.DialogButton.DialogButton .SVGIcon_VoiceRoom .Microphone path {
+	fill: currentColor;
+}
+
+.Page_GroupSettings_Permissions.Page_GroupSettings_Permissions .DialogToggleField.Disabled .DialogToggle_Label {
+	color: var(--ctp-fg-dim);
+}
+
+/* Banned and invited people, and invite links — were #383d45 */
+.DialogSpanningTable.DialogSpanningTable:is(.BannedUsersTable, .InvitedUsersTable) tr.hoverRow,
+.DialogSpanningTable.DialogSpanningTable.InviteLinksTable tbody tr {
+	background: var(--ctp-card);
+}
+
+.DialogSpanningTable.DialogSpanningTable tr.hoverRow:hover {
+	background-color: var(--ctp-elevated);
+}
+
+.meKey.meKey .SVGIcon_DialogCheck path,
+button.DialogButton.DialogButton.roleButton .SVGIcon_DialogCheck path {
+	stroke: var(--ctp-fg);
+}
+
+button.DialogButton.DialogButton.createNewRoleButton svg {
+	stroke: var(--ctp-brand);
+}
+
+.editRoleName.editRoleName:disabled {
+	color: var(--ctp-fg);
+}
+
+.rolePriorityButton.rolePriorityButton {
+	background-color: var(--ctp-elevated);
+}
+
+.rolePriorityButton.rolePriorityButton:active {
+	background-color: var(--ctp-elevated-active);
+}
+
+.rolePriorityButton.rolePriorityButton.Disabled,
+.rolePriorityButton.rolePriorityButton.Disabled:is(:hover, :active) {
+	--friends-role-priority-icon-fill: var(--ctp-fg-disabled);
+	background-color: var(--ctp-elevated);
+}
+
+.RoleNameHeader.RoleNameHeader.FixedRoleName {
+	color: var(--ctp-fg);
+}
+
+.ChatRoomNotificationSettingsDialog.ChatRoomNotificationSettingsDialog :is(.notificationChimeAndToast, .NotificationChannelName) {
+	background-color: var(--ctp-card);
+}
+
+.ChatRoomNotificationSettingsDialog.ChatRoomNotificationSettingsDialog .notificationGeneralHeader .notificationChimeAndToast {
+	background-color: transparent;
+}
+
+.ChatRoomNotificationSettingsDialog.ChatRoomNotificationSettingsDialog .notificationGeneralHeader .notificationChimeAndToast .SVGIcon_Toast line {
+	stroke: var(--ctp-fg-dim);
+}
+
+.chatModalCover.chatModalCover {
+	background: color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+.chatActionMenu.chatActionMenu.popupMenu {
+	background: var(--ctp-bg-alt);
+}
+
+/* Shown while Steam reconnects — was white on a #007896 to #1f3d96 gradient */
+.ConnectionTroubleContent.ConnectionTroubleContent {
+	background: var(--ctp-bg-deep);
+}
+
+.ConnectionTroubleContent.ConnectionTroubleContent :is(.ConnectionTroubleMessage, .ConnectionTroubleReconnectMessage) {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.dropConfirmationNotice.dropConfirmationNotice {
+	background-color: color-mix(in srgb, var(--ctp-bg-deep) 80%, transparent);
+}
+
+.dropConfirmationNotice.dropConfirmationNotice .avatar {
+	border-color: var(--ctp-border);
+}
+
+/* -------------------------------------------- broadcasts in a chat -- */
+
+/* Banner while a group watches together — was #8277b1 */
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer {
+	background-color: color-mix(in srgb, var(--ctp-presence-broadcast) 25%, transparent);
+	border-color: color-mix(in srgb, var(--ctp-presence-broadcast) 40%, transparent);
+}
+
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer:hover {
+	background-color: color-mix(in srgb, var(--ctp-presence-broadcast) 35%, transparent);
+	border-color: var(--ctp-presence-broadcast);
+}
+
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .broadcastDetails {
+	text-shadow: none;
+}
+
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .broadcastDetails .nowWatching {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .broadcastDetails .gameTitle {
+	color: var(--ctp-fg);
+}
+
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .broadcastDetails .broadcastTitle {
+	color: var(--ctp-fg-dim);
+}
+
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .thumbnail,
+.chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer:hover .thumbnail {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-presence-broadcast);
+}
+
+.watchPartyDialog.watchPartyDialog .watchOptionRow {
+	border-bottom-color: var(--ctp-border);
+}
+
+.watchPartyDialog.watchPartyDialog :is(.watchOption .watchOptionTitle, .watchPartyPrompt) {
+	color: var(--ctp-fg);
+}
+
+.watchPartyDialog.watchPartyDialog .watchOption .watchOptionSubtitle {
+	color: var(--ctp-fg-dim);
+}
+
+.watchPartyDialog.watchPartyDialog .watchOption .watchOptionTitle .friendName {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+.DialogButton.DialogButton.watchHowButton .highlight {
+	color: var(--ctp-fg);
+}
+
+.DialogButton.DialogButton.watchHowButton :is(.SVGIcon_FriendRequest, .SVGIcon_NewChatGroup .Bubble) {
+	fill: var(--ctp-fg-muted);
+}
+
+.DialogButton.DialogButton.watchHowButton .SVGIcon_NewChatGroup line {
+	stroke: var(--ctp-elevated);
+}
+
+.BroadcastChatExpander.BroadcastChatExpander {
+	background-color: color-mix(in srgb, var(--ctp-bg) 80%, transparent);
+}
+
+.BroadcastChat.BroadcastChat {
+	background-color: var(--ctp-bg-alt);
+}
+
+.broadcastChatContainer.broadcastChatContainer {
+	background-color: var(--ctp-bg-alt);
+}
+
+.ToggleBroadcastChat.ToggleBroadcastChat {
+	background-color: var(--ctp-presence-broadcast);
+	color: var(--ctp-brand-fg);
+}
+
+.BroadcastChatDivider.BroadcastChatDivider {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+}
+
+.BroadcastChatDivider.BroadcastChatDivider:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.FriendChatBroadcastDetails.FriendChatBroadcastDetails {
+	color: var(--ctp-fg);
+}

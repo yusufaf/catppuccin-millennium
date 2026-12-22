@@ -1,5 +1,6 @@
 /*
- * Friends list and chat.
+ * Friends list, friend requests and the list of group chats. The chat windows
+ * are in chat.css and voice in voice.css.
  *
  * Unlike the library, Steam styles this UI almost entirely through readable
  * class names (.friendsui-container, .chatWindow, .friendsListSectionTitle),
@@ -46,22 +47,6 @@
 	background-color: var(--ctp-bg-alt);
 }
 
-/* Chat tab strip — was #1c232c with a light inset hairline */
-.titleBarContainer.ChatTabs.ChatTabs {
-	background-color: var(--ctp-bg-alt);
-	box-shadow: inset 1px 1px 0px var(--ctp-border);
-}
-
-/* Friends window body and the chat side of it — was #22252b, and #0c0d0f
- * for the inset (docked-window) variant. */
-.chatWindow .chatEntry.chatEntry {
-	background-color: var(--ctp-bg-alt);
-}
-
-.chatWindow .InsetWindowOpen .chatEntry.chatEntry {
-	background-color: var(--ctp-bg-deep);
-}
-
 /* Section headers ("FRIENDS", "GROUP CHATS"). Steam ships two variants of
  * this rule; the live one is #434953 on #b7ccd5. */
 .friendsListSectionTitle.friendsListSectionTitle {
@@ -82,16 +67,188 @@
 	fill: var(--ctp-fg);
 }
 
-/* The tab that reopens the friends list — was #ddd on #1c1f22 */
-.chatTabOpenFriendsList.chatTabOpenFriendsList {
+/* -------------------------------------------------------------- header -- */
+
+/* Your own name and status, above the list — was #1c232c with a #3d4450
+ * hairline and a blue or green glow behind the avatar */
+.friendListHeaderContainer.friendListHeaderContainer {
 	background-color: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+.currentUserContainer.currentUserContainer {
+	border-bottom-color: var(--ctp-border);
+}
+
+.statusHeaderGlow.statusHeaderGlow stop:first-child {
+	stop-color: color-mix(in srgb, var(--ctp-info) 30%, transparent);
+}
+
+.statusHeaderGlow.statusHeaderGlow stop:last-child {
+	stop-color: transparent;
+}
+
+.currentUserContainer.currentUserContainer.ingame .statusHeaderGlow stop:first-child {
+	stop-color: color-mix(in srgb, var(--ctp-success) 30%, transparent);
+}
+
+.currentUserContainer.currentUserContainer.ingame .statusHeaderGlow stop:last-child {
+	stop-color: transparent;
+}
+
+/* Notes under the entries of the status menu — were #707379 */
+.persona_menu_descriptor.persona_menu_descriptor,
+.persona_menu_dnd_descriptor.persona_menu_dnd_descriptor {
+	color: var(--ctp-fg-dim);
+}
+
+.personaContextMenuItem.personaContextMenuItem:hover :is(.persona_menu_descriptor, .persona_menu_dnd_descriptor) {
+	color: var(--ctp-fg-muted);
+}
+
+/* Add a friend, requests and settings — were #788a92, #b7ccd5 and #7c858a */
+.addFriendButton.addFriendButton .SVGIcon_AddFriend :is(.friendHead, .friendBody, .plusCircle) {
+	color: var(--ctp-fg-muted);
+}
+
+.addFriendButton.addFriendButton:hover .SVGIcon_AddFriend :is(.friendHead, .friendBody, .plusCircle) {
+	color: var(--ctp-fg);
+}
+
+.friendRequestButton.friendRequestButton .SVGIcon_FriendRequest :is(.friendBodyFull, .friendHead, .friendArm, .friendBody) {
+	fill: var(--ctp-fg-muted);
+}
+
+.friendRequestButton.friendRequestButton:hover .SVGIcon_FriendRequest :is(.friendBodyFull, .friendHead, .friendArm, .friendBody) {
+	fill: var(--ctp-fg);
+}
+
+/* While the requests are open — was #ffc628 */
+.friendRequestButton.friendRequestButton.friendRequestViewActive .SVGIcon_FriendRequest :is(.friendBodyFull, .friendHead, .friendArm, .friendBody),
+.friendRequestButton.friendRequestButton.friendRequestViewActive:hover .SVGIcon_FriendRequest :is(.friendBodyFull, .friendHead, .friendArm, .friendBody) {
+	fill: var(--ctp-warning);
+}
+
+.friendRequestButton.friendRequestButton .SVGIcon_FriendRequest .redCircle,
+.friendRequestButton.friendRequestButton:hover .SVGIcon_FriendRequest .redCircle,
+.friendRequestButton.friendRequestButton.friendRequestViewActive .SVGIcon_FriendRequest .redCircle {
+	fill: var(--ctp-danger);
+}
+
+.friendRequestButton.friendRequestButton .requestsNumber,
+.friendRequestButton.friendRequestButton:hover .requestsNumber {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+.friendSettingsButton.friendSettingsButton .SVGIcon_Settings {
+	fill: var(--ctp-fg-dim);
+}
+
+.friendSettingsButton.friendSettingsButton:hover .SVGIcon_Settings {
+	fill: var(--ctp-fg);
+}
+
+.friendSettingsButton.friendSettingsButton:active .SVGIcon_Settings {
+	stroke: var(--ctp-fg);
+}
+
+/* Offers to reload an outdated list — were #00ff0d and #ff5100 */
+.friendsListNeedsUpdate.friendsListNeedsUpdate {
+	background-color: var(--ctp-success);
+	color: var(--ctp-brand-fg);
+}
+
+.friendsListNeedsUpdate.friendsListNeedsUpdate.friendsListVeryOutOfDate {
+	background-color: var(--ctp-danger);
+}
+
+.friendsListNeedsUpdate.friendsListNeedsUpdate:hover {
+	background-color: color-mix(in srgb, var(--ctp-success) 85%, var(--ctp-fg));
+}
+
+.friendsListNeedsUpdate.friendsListNeedsUpdate.friendsListVeryOutOfDate:hover {
+	background-color: color-mix(in srgb, var(--ctp-danger) 85%, var(--ctp-fg));
+}
+
+.friendsListNeedsUpdate.friendsListNeedsUpdate .SVGIcon_Reload path {
+	stroke: var(--ctp-brand-fg);
+}
+
+.friendsListNeedsUpdate.friendsListNeedsUpdate .SVGIcon_Reload polygon {
+	fill: var(--ctp-brand-fg);
+}
+
+/* Search — was #262930, and #2c3036 while typing */
+.friendSearchInput.friendSearchInput[type='text'] {
+	background-color: var(--ctp-bg-deep);
 	color: var(--ctp-fg);
 	box-shadow: none;
 }
 
-/* Was #3a3e46 */
-.chatTabOpenFriendsList.chatTabOpenFriendsList:hover {
-	background-color: var(--ctp-elevated);
+.friendSearchInput.friendSearchInput[type='text']:focus {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+	box-shadow: 0 0 0 1px var(--ctp-focus);
+}
+
+.friendSearchInput.friendSearchInput,
+.friendSearchInput.friendSearchInput:is(:hover, :focus),
+.MemberListOptionsContainer.MemberListOptionsContainer .friendSearchInput,
+.MemberListOptionsContainer.MemberListOptionsContainer .friendSearchInput:is(:hover, :focus) {
+	--friend-search-placeholder-color: var(--ctp-fg-placeholder);
+}
+
+.friendSearchInput.friendSearchInput::selection {
+	background-color: var(--ctp-selection);
+	color: var(--ctp-brand-fg);
+}
+
+.friendSearchClear.friendSearchClear .SVGIcon_X_Line line {
+	stroke: var(--ctp-fg-dim);
+}
+
+.friendSearchNoResultsContainer.friendSearchNoResultsContainer a {
+	color: var(--ctp-link);
+}
+
+/* What's new in the friends list — was #888 with a #e64a35 dot */
+.changeLog.changeLog:hover {
+	color: var(--ctp-fg);
+}
+
+.changeLog.changeLog:hover,
+.changeLog.changeLog.showViolator:hover {
+	--friends-changelog-icon-fill: var(--ctp-fg);
+}
+
+.changeLog.changeLog .changeLogViolator,
+.changeLog.changeLog:hover .changeLogViolator {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+.changeLogDetails.changeLogDetails {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: none;
+}
+
+.changeLogPage.changeLogPage .changeLogTitle {
+	color: var(--ctp-fg);
+}
+
+.changeLogPage.changeLogPage .changeLogDate {
+	color: var(--ctp-fg-dim);
+}
+
+.changeLogPage.changeLogPage .changeLogItem:before {
+	color: var(--ctp-brand);
+}
+
+.friendListFooter.friendListFooter,
+.friendlist.friendlist.collapsed {
+	background-color: var(--ctp-bg-alt);
+	box-shadow: none;
 }
 
 /* ------------------------------------------------------------ list rows -- */
@@ -127,18 +284,18 @@
  * strength: this is a hover hint sitting on top of the group wash, and the
  * two stack.
  */
-.friendStatusHover.ingame:hover,
-.friendStatusHover.ingame.Friend_ContextMenuActive {
+.friendStatusHover.friendStatusHover.ingame:hover,
+.friendStatusHover.friendStatusHover.ingame.Friend_ContextMenuActive {
 	background-color: color-mix(in srgb, var(--ctp-success) 18%, transparent);
 }
 
-.friendStatusHover.online:hover,
-.friendStatusHover.online.Friend_ContextMenuActive {
+.friendStatusHover.friendStatusHover.online:hover,
+.friendStatusHover.friendStatusHover.online.Friend_ContextMenuActive {
 	background-color: color-mix(in srgb, var(--ctp-info) 18%, transparent);
 }
 
-.friendStatusHover.offline:hover,
-.friendStatusHover.offline.Friend_ContextMenuActive {
+.friendStatusHover.friendStatusHover.offline:hover,
+.friendStatusHover.friendStatusHover.offline.Friend_ContextMenuActive {
 	background-color: color-mix(in srgb, var(--ctp-elevated) 45%, transparent);
 }
 
@@ -150,33 +307,238 @@
 }
 
 .online .playerName.playerName {
-	color: color-mix(in srgb, var(--ctp-info) 75%, var(--ctp-fg));
+	color: var(--ctp-presence-online-fg);
 }
 
 .watchingbroadcast .playerName.playerName {
-	color: color-mix(in srgb, var(--ctp-presence-broadcast) 75%, var(--ctp-fg));
+	color: var(--ctp-presence-broadcast-fg);
 }
 
 .offline .playerName.playerName {
 	color: var(--ctp-fg-dim);
 }
 
-/* Group labels ("In-Game", "Online", "Offline") — was #c5d6d4 */
-.FriendsListContent .friendlistListContainer .friendGroup.onlineFriends .groupName.groupName,
-.FriendsListContent .friendlistListContainer .friendGroup.offlineFriends .groupName.groupName {
+/* A row before its presence is known, and the rest of the name line — were
+ * #898989, #666 and #999 */
+.friend.friend,
+.friend.friend.offline,
+.FriendPicker_Suggestions.FriendPicker_Suggestions .friend.offline,
+.playerNickname.playerNickname,
+.playerNicknameBracket.playerNicknameBracket {
 	color: var(--ctp-fg-dim);
+}
+
+.friend.friend.online {
+	color: var(--ctp-presence-online-fg);
+}
+
+.friend.friend.ingame {
+	color: var(--ctp-ready);
+}
+
+.friend.friend.watchingbroadcast {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+:is(.currentUserContainer.currentUserContainer, .friend).online .status {
+	color: var(--ctp-presence-online-fg);
+}
+
+.friend.friend.ingame .status {
+	color: var(--ctp-ready);
+}
+
+/* What a friend is doing — was #c34a48 for blocked people, and the presence
+ * colors one step darker for everyone else */
+.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d .richPresenceLabel {
+	color: var(--ctp-danger);
+}
+
+.ingame.ingame .richPresenceLabel,
+.ingame.ingame .richPresenceLabel a,
+.ingame.ingame .richPresenceLabel a:is(:hover, :active),
+.ingame.ingame.twoLine .richPresenceLabel,
+.ingame.ingame.awayOrSnooze .richPresenceLabel,
+.ingame.ingame ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel,
+.ingame.ingame ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a {
+	color: var(--ctp-ready);
+}
+
+.online.online .richPresenceLabel,
+.online.online .richPresenceLabel a,
+.online.online .richPresenceLabel a:is(:hover, :active),
+.online.online ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a {
+	color: var(--ctp-presence-online-fg);
+}
+
+.watchingbroadcast.watchingbroadcast .richPresenceLabel,
+.watchingbroadcast.watchingbroadcast .richPresenceLabel a:is(:hover, :active),
+.watchingbroadcast.watchingbroadcast ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+.offline.offline .richPresenceLabel,
+.offline.offline .richPresenceLabel a:is(:hover, :active),
+.offline.offline ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a {
+	color: var(--ctp-fg-dim);
+}
+
+.ingame.ingame ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a:is(:hover, :active) {
+	color: var(--ctp-ready);
+}
+
+.online.online ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a:is(:hover, :active) {
+	color: var(--ctp-presence-online-fg);
+}
+
+.watchingbroadcast.watchingbroadcast ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a:is(:hover, :active) {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+.offline.offline ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a:is(:hover, :active) {
+	color: var(--ctp-fg-dim);
+}
+
+.gameIsPrivateIcon.gameIsPrivateIcon svg :is(line, path) {
+	stroke: var(--ctp-ready);
+}
+
+/* Bar beside the avatar — was #6dcff6, #a1f410 and #9c8fd4 */
+.online.online ._3xUpb5DWXPFNcHHIcv-9pe {
+	background: var(--ctp-info);
+}
+
+.ingame.ingame ._3xUpb5DWXPFNcHHIcv-9pe,
+.ingame.ingame .X-Large ._3xUpb5DWXPFNcHHIcv-9pe {
+	background: var(--ctp-success);
+}
+
+.watchingbroadcast.watchingbroadcast ._3xUpb5DWXPFNcHHIcv-9pe {
+	background: var(--ctp-presence-broadcast);
+}
+
+/* The arrow that opens a row's menu */
+:not(.friendInviteContainer.friendInviteContainer) .online .ContextMenuButton .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-presence-online-fg);
+}
+
+:not(.friendInviteContainer.friendInviteContainer) .ingame .ContextMenuButton .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-ready);
+}
+
+.currentUserContainer.currentUserContainer .ContextMenuButton:hover .SVGIcon_DownArrowContextMenu,
+.friend.friend:hover .ContextMenuButton:hover .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-fg);
+}
+
+/* Group headings and their counts — were #c5d6d4, #676666 and #73c257 */
+.friendGroup.friendGroup .groupName,
+.recentChatsGroup.recentChatsGroup .friendGroup .groupName,
+.friendGroup.friendGroup:is(.taggedGroup, .gameGroup, .offlineFriends, .onlineFriends) .groupName,
+.FriendsListContent.FriendsListContent .friendlistListContainer .friendGroup:is(.offlineFriends, .onlineFriends) .groupName {
+	color: var(--ctp-fg-dim);
+}
+
+.friendGroup.friendGroup .groupName .groupCount,
+.chatRoomMembers.chatRoomMembers .friendGroup .groupName .groupCount,
+.friendGroup.friendGroup .groupName .groupCount.collapsed,
+.friendGroup.friendGroup:is(.offlineFriends, .onlineFriends) .groupName .groupCount {
+	color: var(--ctp-fg-dim);
+}
+
+.friendGroup.friendGroup .groupName .groupIcon .SVGIcon_Group {
+	stroke: var(--ctp-fg-dim);
+}
+
+.groupName.groupName:hover {
+	--friends-group-expand-icon-stroke: var(--ctp-fg);
+}
+
+.friendGroup.friendGroup:is(.taggedGroup, .gameGroup),
+.FriendsListContent.FriendsListContent .friendlistListContainer .friendGroup:is(.onlineFriends, .offlineFriends) {
+	border-top-color: var(--ctp-border);
+}
+
+.friendGroup.friendGroup.Friends {
+	border-bottom-color: var(--ctp-border);
+}
+
+.groupHeaderContainer.groupHeaderContainer .SortByRecent .SVGIcon_SortBy {
+	stroke: var(--ctp-fg-dim);
+}
+
+.groupHeaderContainer.groupHeaderContainer .SortByRecent:hover .SVGIcon_SortBy {
+	stroke: var(--ctp-fg);
+}
+
+.recentChatsGroup.recentChatsGroup .recentClearFriend:hover {
+	--friends-recent-clear-icon-stroke: var(--ctp-fg);
+}
+
+/* Friends playing together: the bracket beside them, and the count under them —
+ * were #74859b, #91c257 and #e3ffc2 */
+.friend.friend:is(.firstInGroup, .inGroup, .lastInGroup) .SteamPlayerGroupLines,
+.SteamPlayerGroupFooter.SteamPlayerGroupFooter .SteamPlayerGroupLines {
+	border-color: var(--ctp-divider);
+}
+
+.SteamPlayerGroupFooter.SteamPlayerGroupFooter,
+.SteamPlayerGroupFooterLabel.SteamPlayerGroupFooterLabel,
+.SteamPlayerGroupFooterCount.SteamPlayerGroupFooterCount .count {
+	color: var(--ctp-ready);
+}
+
+.SteamPlayerGroupFooterCount.SteamPlayerGroupFooterCount {
+	border-color: color-mix(in srgb, var(--ctp-success) 40%, transparent);
+}
+
+.chatroomBucket_partybeacon.chatroomBucket_partybeacon {
+	background: linear-gradient(90deg, color-mix(in srgb, var(--ctp-success) 20%, transparent), transparent);
+}
+
+/* Favorites, above the list. Empty, it is an outline to drop people on — was
+ * #00d9ff at 30-50% */
+.quickAccessFriendsMessage.quickAccessFriendsMessage {
+	border-color: color-mix(in srgb, var(--ctp-brand) 45%, transparent);
+	color: var(--ctp-fg-dim);
+}
+
+body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgroup, .drag_type_clan, .drag_type_chattab) .quickAccessFriendsMessage {
+	border-color: transparent;
+}
+
+.quickAccessFriend.quickAccessFriend .clanName {
+	color: var(--ctp-fg-muted);
+}
+
+.quickAccessFriends.quickAccessFriends .favoriteElement:hover .friend .playerName,
+.favoriteElement.favoriteElement:hover .quickAccessFriend .clanName {
+	color: var(--ctp-fg);
+}
+
+.quickAccessFriends.quickAccessFriends .friend .SnoozeContainer {
+	text-shadow: 0 0 3px var(--ctp-bg);
+}
+
+.quickAccessFriends.quickAccessFriends .ChatUnreadMessageIndicator .chatUnreadCircle {
+	box-shadow: 0 0 14px 1px color-mix(in srgb, var(--ctp-brand) 60%, transparent);
+}
+
+/* Shown when a game has no icon — was #555 on #030303 */
+.FriendInGameIcon.FriendInGameIcon .FriendInGameIcon_NA {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg-dim);
+}
+
+.FavoriteFriend_GameIcon.FavoriteFriend_GameIcon {
+	background-color: var(--ctp-elevated);
 }
 
 /* Pending friend requests are called out in amber — was #ffc628. Kept as a
  * distinct warning colour rather than folded into the accent, because it is
  * the only thing separating a request from an ordinary group header. */
 .FriendsListContent .friendlistListContainer .friendGroup.friendRequests .groupName.groupName {
-	color: var(--ctp-warning);
-}
-
-/* Member counts inside a group chat — was #666 */
-.chatRoomMembers .friendGroup .groupName .groupCount.groupCount {
-	color: var(--ctp-fg-disabled);
+	color: var(--ctp-warning-fg);
 }
 
 /* Empty-state text and its link — were rgba(197,214,212,.35) and
@@ -198,53 +560,334 @@
 	box-shadow: none;
 }
 
-/* --------------------------------------------------------------- chat  --- */
+/* ------------------------------------------------------------ requests -- */
 
-/* Active text channel underline, drawn as ::after — was #1a9fff. Steam scopes
- * this through a hashed parent (0-3-0), so both halves are doubled to clear
- * it without reaching for !important. */
-.chatRoomTextChannel.chatRoomTextChannel.ActiveTextChannel.ActiveTextChannel::after {
-	background: var(--ctp-brand);
-}
-
-/* Date separators in the transcript — was #4f5257, and a translucent amber
- * rgba(254,205,69,.47) for the unread marker. */
-.msg.timeDivision.timeDivision {
-	color: var(--ctp-fg-disabled);
-}
-
-.msg.timeDivision.new_messages.new_messages {
-	color: var(--ctp-warning);
-}
-
-/* System / server messages ("X has joined") — was #5097b4 */
-.msg.serverMsg .msgText.msgText {
-	color: var(--ctp-info);
-}
-
-/* Link previews. Title was #aad8ec, the URL strip #8fc3d8. */
-.msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title {
-	color: var(--ctp-link);
-}
-
-.msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title:hover {
+.friendRequests.friendRequests .playerName,
+.friendRequests.friendRequests .bright .moMutualFriends .playerName {
 	color: var(--ctp-fg);
 }
 
-.msg .OpenGraphMessageURL.OpenGraphMessageURL {
+.friendRequests.friendRequests .noMutualFriends .playerName {
 	color: var(--ctp-fg-dim);
 }
 
-/* Expiry text on an invite — was rgba(116,133,155,.5) */
-.msg.ChatMessageInvite .invitedTimeLabel.invitedTimeLabel,
-.Invite_ExpireTime.Invite_ExpireTime {
+/* Steam sets this one with !important — was #4f6168 */
+.friendInviteContainer.friendInviteContainer .friend .inviteLabel {
+	color: var(--ctp-fg-dim) !important;
+}
+
+.mutualFriendTitle.mutualFriendTitle,
+.mutualFriendNumber.mutualFriendNumber {
+	color: var(--ctp-presence-online-fg);
+}
+
+.mutualFriendLabel.mutualFriendLabel,
+.mutualFriendLabel.mutualFriendLabel.plusOthersLabel {
+	color: var(--ctp-fg-dim);
+}
+
+.friendInviteBlockContainer.friendInviteBlockContainer .blockCommunicationLabel {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.friendInviteBlockContainer.friendInviteBlockContainer .blockCommunicationLabel.subtitle {
+	color: var(--ctp-fg-dim);
+}
+
+.friendInviteBlockContainer.friendInviteBlockContainer .DialogCheckbox {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg-deep));
+	border-color: color-mix(in srgb, var(--ctp-danger) 50%, transparent);
+}
+
+.friendInviteBlockContainer.friendInviteBlockContainer .DialogCheckbox:hover {
+	border-color: var(--ctp-danger);
+}
+
+.friendInviteBlockContainer.friendInviteBlockContainer .DialogCheckbox .SVGIcon_DialogCheck path {
+	stroke: var(--ctp-danger);
+}
+
+.mutualFriends.mutualFriends {
+	background-color: color-mix(in srgb, var(--ctp-bg-deep) 85%, transparent);
+}
+
+/* Accept and decline — were #444 outlines until hovered, then #273 and #732.
+ * The bright pair, #2d3 and #d32, is for people you share friends with. */
+.friendInviteButton.friendInviteButton {
+	border-color: var(--ctp-border-strong);
+}
+
+.friendInviteButton.friendInviteButton:is(.acceptFriendInvite, .declineFriendInvite) {
+	color: var(--ctp-fg-dim);
+}
+
+.friendInviteButton.friendInviteButton.bright:is(.acceptFriendInvite, .declineFriendInvite) {
+	background-color: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+.friendInviteButton.friendInviteButton.bright:is(.acceptFriendInvite, .declineFriendInvite):hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.friendInviteButton.friendInviteButton:not(.bright).acceptFriendInvite:hover {
+	--friends-invite-accept-icon-stroke: var(--ctp-success);
+	border-color: var(--ctp-success);
+}
+
+.friendInviteButton.friendInviteButton:not(.bright).declineFriendInvite:hover {
+	--friends-invite-decline-icon-stroke: var(--ctp-danger);
+	border-color: var(--ctp-danger);
+	color: var(--ctp-danger);
+}
+
+.friendInviteButton.friendInviteButton.bright.acceptFriendInvite .SVGIcon_Check polyline {
+	stroke: var(--ctp-success);
+}
+
+.friendInviteButton.friendInviteButton.bright.declineFriendInvite .SVGIcon_X_Line line {
+	stroke: var(--ctp-danger);
+}
+
+:is(.acceptFriendInvite.acceptFriendInvite, .declineFriendInvite).dim {
+	border-color: var(--ctp-border);
+}
+
+/* Buttons under the list — were #3d434d, and #3366ff to send */
+.confirmInviteRequestContainer.confirmInviteRequestContainer .confirmInviteButton,
+.clanInvitesGroupContainer.clanInvitesGroupContainer a.clanManageButton {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.confirmInviteRequestContainer.confirmInviteRequestContainer .confirmInviteButton:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.confirmInviteRequestContainer.confirmInviteRequestContainer .confirmInviteButton.confirmInvites {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.confirmInviteRequestContainer.confirmInviteRequestContainer .confirmInviteButton.confirmInvites:hover {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+	box-shadow: none;
+}
+
+.confirmInviteRequestContainer.confirmInviteRequestContainer .confirmInviteButton.dim,
+.confirmInviteRequestContainer.confirmInviteRequestContainer .confirmInviteButton.confirmInvites.dim,
+.confirmInviteRequestContainer.confirmInviteRequestContainer .confirmInviteButton.confirmInvites.dim:hover {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border);
 	color: var(--ctp-fg-disabled);
 }
 
-/* History search selector — was #3d4450 */
-.ChatHistorySelector.ChatHistorySelector {
+.confirmInviteRequestContainer.confirmInviteRequestContainer .cancelAddFriends .SVGIcon_Arrow polyline {
+	stroke: var(--ctp-warning);
+}
+
+.confirmInviteRequestContainer.confirmInviteRequestContainer .cancelAddFriends:hover .SVGIcon_Arrow polyline {
+	stroke: var(--ctp-fg);
+}
+
+/* Steam group invites — were #ccc under a #ffc628 heading */
+.clanInviteContainer.clanInviteContainer .clanName,
+.clanInviteContainer.clanInviteContainer a {
+	color: var(--ctp-fg-muted);
+}
+
+.clanInviteContainer.clanInviteContainer a:hover .clanName {
+	color: var(--ctp-fg);
+}
+
+.clanInviteContainer.clanInviteContainer .clanAvatar .clanAvatarIcon {
+	border-color: var(--ctp-border);
+}
+
+.clanInvitesGroupContainer.clanInvitesGroupContainer .clanInviteTitle {
+	color: var(--ctp-warning-fg);
+}
+
+.clanActionButtons.clanActionButtons button.TextButton {
+	color: var(--ctp-fg-dim);
+}
+
+.clanActionButtons.clanActionButtons button.TextButton:hover {
+	color: var(--ctp-fg);
+}
+
+.clanInvitesGroupContainer.clanInvitesGroupContainer .statMembersTotal {
+	color: var(--ctp-fg-dim);
+}
+
+/* --------------------------------------------------------- group chats -- */
+
+/* Was a radial gradient of #222b35 into #20242b */
+.chatRoomListContainer.chatRoomListContainer {
+	background: var(--ctp-bg);
+}
+
+.friendsListSectionTitle.friendsListSectionTitle .SVGIcon_NewChatGroup line {
+	stroke: var(--ctp-bg-alt);
+}
+
+.ToggleGroupChatList.ToggleGroupChatList:hover {
+	--friends-togglechatlist-arrow-stroke: var(--ctp-fg);
+}
+
+.ToggleGroupChatList.ToggleGroupChatList .SVGIcon_DoubleArrow polyline {
+	stroke: var(--friends-togglechatlist-arrow-stroke, var(--ctp-fg-muted));
+}
+
+.createChatRoomButton.createChatRoomButton {
+	color: var(--ctp-fg-muted);
+}
+
+/* Was #2f3844, half as strong when hovered */
+.ChatRoomListGroupItem.ChatRoomListGroupItem:hover .ChatRoomListGroupItem,
+.ChatRoomListGroupItem.ChatRoomListGroupItem:hover .ChatRoomListGroupItem_header {
+	background-color: color-mix(in srgb, var(--ctp-elevated) 50%, transparent);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem.expanded {
 	background-color: var(--ctp-elevated);
-	background-image: none;
+	box-shadow: none;
+}
+
+.ChatRoomListItem.ChatRoomListItem:hover {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem .groupNameStatusContainer .chatRoomName {
+	color: var(--ctp-fg-muted);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem:not(.NonGroupHovered) .ChatRoomListGroupItem_header:hover .chatRoomName,
+.activeVoiceChat.activeVoiceChat .chatRoomName {
+	color: var(--ctp-fg);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem .groupNameStatusContainer .richPresenceLabel {
+	color: var(--ctp-fg-dim);
+}
+
+/* A group watching a broadcast together — was #9384d4 */
+.ChatRoomListGroupItem.ChatRoomListGroupItem.WatchPartyGroup .groupNameStatusContainer .chatRoomDetails,
+.ChatRoomListGroupItem.ChatRoomListGroupItem.HasLinkedBroadcast .steamTVSubtitle {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem.HasLinkedBroadcast .SVGIcon_SteamTV .logoBG {
+	fill: var(--ctp-elevated);
+	stroke: var(--ctp-border);
+}
+
+.ChatRoomListGroupItem_header.ChatRoomListGroupItem_header:hover {
+	--friends-open-group-arrow-stroke: var(--ctp-fg-muted);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem .openGroupButton:hover {
+	--friends-open-group-arrow-stroke: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem .ContextMenuButton .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-fg-dim);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem .ContextMenuButton:hover .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-fg);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem.ShowAllChannels .detailsView {
+	background-color: var(--ctp-bg-alt);
+	border-bottom-color: var(--ctp-border);
+}
+
+/* Unread dots and glows. Steam marks every unread chat in #ffff00 on amber;
+ * the accent does that here, and only mentions keep the warning color. */
+.FriendMessageCount.FriendMessageCount {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* A glow from the start of the row, with a dot on it */
+.ChatUnreadMessageIndicator.ChatUnreadMessageIndicator {
+	background: radial-gradient(at 0%, color-mix(in srgb, var(--ctp-brand) 60%, transparent) 0%, transparent 70%);
+	color: var(--ctp-fg);
+}
+
+.ChatUnreadMessageIndicator.ChatUnreadMessageIndicator .chatUnreadCircle {
+	background-color: var(--ctp-brand);
+}
+
+.quickAccessFriends.quickAccessFriends .ChatUnreadMessageIndicator,
+.ChatUnreadMessageIndicator.ChatUnreadMessageIndicator.ChatTabUnread,
+.UnreadMention.UnreadMention.ChatUnreadMessageIndicator .chatUnreadCircle,
+.Collapsed.Collapsed .chatSectionTitle .ChatUnreadMessageIndicator .chatUnreadCircle {
+	background: transparent;
+}
+
+.Collapsed.Collapsed.HasUnreadChats .chatSectionTitle .SVGIcon_DoubleArrow :is(.Arrow1, .Arrow2) {
+	stroke: var(--friends-togglechatlist-arrow-stroke, var(--ctp-brand));
+}
+
+.Header_NotificationUnreadMention.Header_NotificationUnreadMention {
+	background-color: var(--ctp-warning-bg);
+	color: var(--ctp-warning-fg);
+	box-shadow: none;
+}
+
+/* Picture of a group without one of its own — was a dark gradient with a
+ * #535c68 ring, and letters filled from #fff into #92a2b8 */
+.ChatRoomGroupAvatar.ChatRoomGroupAvatar {
+	border-color: var(--ctp-border-strong);
+}
+
+.ChatRoomGroupAvatar.ChatRoomGroupAvatar:not(.HasAvatar) {
+	background: var(--ctp-elevated);
+}
+
+.ChatRoomGroupAvatar_initials.ChatRoomGroupAvatar_initials {
+	background: var(--ctp-fg);
+	background-clip: text;
+	text-shadow: none;
+}
+
+.ChatRoomGroupAvatar.ChatRoomGroupAvatar.EmojiInitials .ChatRoomGroupAvatar_initials {
+	-webkit-text-fill-color: color-mix(in srgb, var(--ctp-fg) 60%, transparent);
+	text-shadow: none;
+}
+
+.ChatRoomGroupOGGAvatar.ChatRoomGroupOGGAvatar,
+.ChatRoomMultiFriendAvatar.ChatRoomMultiFriendAvatar {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border-strong);
+}
+
+.ChatRoomMultiFriendMore.ChatRoomMultiFriendMore {
+	background: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+/* Members online and in a game — were #6dcff6 and #a1f410 */
+.statMembersInGame.statMembersInGame {
+	color: var(--ctp-ready);
+}
+
+.statMembersInGame.statMembersInGame .statCircle {
+	background-color: var(--ctp-success);
+}
+
+.statMembersOnline.statMembersOnline {
+	color: var(--ctp-presence-online-fg);
+}
+
+.statMembersOnline.statMembersOnline .statCircle {
+	background-color: var(--ctp-info);
 }
 
 /* ------------------------------------------------------------- presence -- */
@@ -331,31 +974,132 @@
 }
 
 /* Toolbar icons — copy-to-clipboard was #8492a4, text-chat #686e73 */
-.friendsui-container .SVGIcon_Button.SVGIcon_CopyToClipboard {
+.friendsui-container.friendsui-container .SVGIcon_Button.SVGIcon_CopyToClipboard {
 	stroke: var(--ctp-fg-dim);
 }
 
-.friendsui-container .SVGIcon_TextChat {
+.friendsui-container.friendsui-container .SVGIcon_TextChat {
 	fill: var(--ctp-fg-dim);
 }
 
-.friendsui-container .SVGIcon_SortBy {
+.friendsui-container.friendsui-container .SVGIcon_SortBy {
 	stroke: var(--ctp-fg-muted);
 }
 
 /* Invite-a-friend plus sign — was #539eff */
-.friendsui-container .SVGIcon_InviteFriend .InvitePlus {
+.friendsui-container.friendsui-container .SVGIcon_InviteFriend .InvitePlus {
 	fill: var(--ctp-brand);
 }
 
-.friendsui-container .SVGIcon_InviteFriend:hover .InvitePlus {
+.friendsui-container.friendsui-container .SVGIcon_InviteFriend:hover .InvitePlus {
 	fill: var(--ctp-fg);
 }
 
 /* Notification bell — was #ffdc17 */
-.friendsui-container .SVGIcon_Notification polygon,
-.friendsui-container .SVGIcon_Notification polyline,
-.friendsui-container .SVGIcon_Notification rect,
-.friendsui-container .SVGIcon_Notification line {
+.friendsui-container.friendsui-container .SVGIcon_Notification polygon,
+.friendsui-container.friendsui-container .SVGIcon_Notification polyline,
+.friendsui-container.friendsui-container .SVGIcon_Notification rect,
+.friendsui-container.friendsui-container .SVGIcon_Notification line {
 	fill: var(--ctp-warning);
+}
+
+/* ------------------------------------------------------------- dialogs -- */
+
+/* Picking people to invite — chosen friends were #1f8dfe */
+.FriendPicker_Suggestions.FriendPicker_Suggestions {
+	background-color: var(--ctp-bg-alt);
+}
+
+.FriendPicker_SuggestedFriend.FriendPicker_SuggestedFriend.Hover,
+.FriendPicker_Focus.FriendPicker_Focus .FriendPicker_SuggestedFriend.Focus {
+	background: var(--ctp-elevated);
+}
+
+.FriendPicker_ChosenFriend.FriendPicker_ChosenFriend,
+.FriendPicker_ChosenFriend.FriendPicker_ChosenFriend:hover {
+	--friends-picker-chosen-name-color: var(--ctp-brand-fg);
+	--friends-picker-chosen-icon-stroke: var(--ctp-brand-fg);
+	background: var(--ctp-brand);
+}
+
+.FriendPicker_ChosenFriend.FriendPicker_ChosenFriend.FriendPicker_InvitedFriendNotInBeta {
+	background: var(--ctp-elevated);
+}
+
+.FriendPicker_ChosenFriend.FriendPicker_ChosenFriend.FriendPicker_InvitedFriendNotInBeta span {
+	color: var(--ctp-fg-dim);
+}
+
+.CreateChat_NonBetaFriendsWarning.CreateChat_NonBetaFriendsWarning.Active {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, transparent);
+	border-color: color-mix(in srgb, var(--ctp-danger) 40%, transparent);
+	color: var(--ctp-fg);
+}
+
+.FriendPicker_InvitedFriend_NotInBetaWarning.FriendPicker_InvitedFriend_NotInBetaWarning {
+	background: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+.AssignCategoriesDialog_Friend.AssignCategoriesDialog_Friend,
+.Page_GroupSettings_General.Page_GroupSettings_General .friend.groupOwnerFriend {
+	background-color: var(--ctp-card);
+}
+
+.ClanListEntry.ClanListEntry {
+	color: var(--ctp-fg-dim);
+}
+
+.friend.friend.editNickname .labelHolder .nickNamedAs {
+	color: var(--ctp-fg-dim);
+}
+
+.friend.friend.editNickname.nickNamed.ingame .labelHolder .mediumName:not(.asNickName),
+:is(.Dialog_EditNickName.Dialog_EditNickName, .Dialog_ChangePersonaName) .friend.ingame .DialogTextInputBase {
+	color: var(--ctp-ready);
+}
+
+.friend.friend.editNickname.nickNamed.online .labelHolder .mediumName:not(.asNickName),
+:is(.Dialog_EditNickName.Dialog_EditNickName, .Dialog_ChangePersonaName) .friend.online .DialogTextInputBase {
+	color: var(--ctp-presence-online-fg);
+}
+
+:is(.Dialog_EditNickName.Dialog_EditNickName, .Dialog_ChangePersonaName) .friend .avatarMedium {
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.nicknameError.nicknameError {
+	color: var(--ctp-danger);
+}
+
+/* Rows of the friends settings — were #434953 at 30% */
+.FriendsSettingsNotificationRow.FriendsSettingsNotificationRow:not(.FriendsSettingsNotificationRow_Header),
+.FriendsSettingsFlashSection_ButtonRow.FriendsSettingsFlashSection_ButtonRow {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg);
+}
+
+.FriendsSettingsNotificationRow.FriendsSettingsNotificationRow.FriendsSettingsNotificationRow_Header :is(.FriendsSettingsNotificationRow_Label, .FriendsSettingsNotificationRow_Checkbox),
+.DialogBody.DialogBody.useDefaults .FriendsSettingsNotificationRow:not(.FriendsSettingsNotificationRow_Header) .FriendsSettingsNotificationRow_Label {
+	color: var(--ctp-fg-dim);
+}
+
+/* A friend's menu: the game they are in, and notes about them */
+.contextMenuUnselectable.contextMenuUnselectable.disabled,
+:is(.contextMenuUnselectable.contextMenuUnselectable, .contextMenuGameTitle, .contextMenuBroadcast, .contextMenuGameOptions) {
+	background-color: var(--ctp-bg-alt);
+}
+
+.contextMenuBroadcastTitle.contextMenuBroadcastTitle,
+.contextMenuBroadcastSubtitle.contextMenuBroadcastSubtitle {
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+.SendMessageContextNotFriends.SendMessageContextNotFriends.disabled {
+	color: var(--ctp-fg-disabled);
+}
+
+.contextMenuLabel.contextMenuLabel.contextMenuNotAFriend {
+	color: var(--ctp-warning-fg);
 }

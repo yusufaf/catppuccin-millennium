@@ -57,6 +57,10 @@
 	 * In-game reuses --ctp-success and online --ctp-info; only the broadcast
 	 * state needs a hue of its own. */
 	--ctp-presence-broadcast: var(--ctp-lavender, #b4befe);
+	/* The same hues as text, pulled toward the text color for Latte. In-game text
+	 * is --ctp-ready. */
+	--ctp-presence-online-fg: color-mix(in srgb, var(--ctp-info) 75%, var(--ctp-fg));
+	--ctp-presence-broadcast-fg: color-mix(in srgb, var(--ctp-presence-broadcast) 75%, var(--ctp-fg));
 
 	/* Completion badges of the base game and of extra content. Told apart by
 	 * color alone, so these are fixed hues as well. */
