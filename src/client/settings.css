@@ -23,9 +23,20 @@
 	color: var(--ctp-fg);
 }
 
-.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton {
+/* Were #dfe3e6 on #3b3f48 at 50%, and #fff on #464d58 */
+.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton:where(:not(.Primary)) {
 	background-color: var(--ctp-elevated);
 	color: var(--ctp-fg);
+}
+
+.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton:hover:where(:not(.Primary, .Disabled, :disabled)) {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton:is(.Disabled, :disabled) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled);
 }
 
 /* Large buttons on the account page — were #23262e, and #3b3f48 at 50% */

@@ -46,6 +46,10 @@
 	color: var(--ctp-fg);
 }
 
+._2Kd9iR6ekFY-._2Kd9iR6ekFY-._2Kd9iR6ekFY- {
+	background-color: var(--ctp-elevated);
+}
+
 ._2Kd9iR6ekFY-._2Kd9iR6ekFY-._2Kd9iR6ekFY- :is(.DriveName, .DriveSize) {
 	color: var(--ctp-fg);
 }
@@ -164,6 +168,16 @@
 .AppsGrid.AppsGrid .DialogCheckbox.DialogCheckbox.DialogCheckbox {
 	background-color: var(--ctp-bg-deep);
 	box-shadow: inset 0 0 0 1px var(--ctp-border-strong);
+}
+
+.AppsGrid.AppsGrid .AppBody:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.AppsGrid.AppsGrid .AppBody:focus .DialogCheckbox.DialogCheckbox.DialogCheckbox,
+.AppsGrid.AppsGrid .DialogCheckbox.DialogCheckbox.DialogCheckbox:focus {
+	background-color: var(--ctp-elevated-hover);
+	box-shadow: inset 0 0 0 2px var(--ctp-focus);
 }
 
 /* What the list is sorted by — was #fff, on #3d4450 when hovered */

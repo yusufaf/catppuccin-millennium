@@ -38,7 +38,7 @@
 	background-image: none;
 }
 
-.DialogButton.DialogButton.DialogButton.Primary:is(:hover, .gpfocus) {
+.DialogButton.DialogButton.DialogButton.Primary:is(:hover, .gpfocus):where(:not(.Disabled, :disabled)) {
 	background-color: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
 	filter: brightness(1.1);

@@ -66,6 +66,7 @@
 
 /* Was #3d4450 to #8b929a, which is already hard to read on the dark flavors */
 :is(.StandardTemplate, .StandardTemplateDesktop, .PinnedTemplate, .PinnedTemplateDesktop, .PinnedTemplateWeb, .AllNotificationsTemplate, .DesktopToastTemplate) .Timestamp.Timestamp.Timestamp,
+._3q7nNrnxIUlXvIZkxi5mom._3q7nNrnxIUlXvIZkxi5mom,
 .TimestampDesktop.TimestampDesktop {
 	color: var(--ctp-fg-dim);
 }

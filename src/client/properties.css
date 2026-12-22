@@ -114,6 +114,12 @@
 	color: var(--ctp-fg);
 }
 
+.AppProperties.AppProperties.AppProperties.AppProperties .SettingsDialogButton:is(.Disabled, :disabled),
+.AppProperties.AppProperties.AppProperties.AppProperties .SettingsDialogButton:is(.Disabled, :disabled):hover {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled);
+}
+
 .AppProperties.AppProperties .Checkbox.Disabled {
 	color: var(--ctp-fg-disabled);
 }

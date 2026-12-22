@@ -132,7 +132,7 @@
 	background-color: var(--ctp-elevated-active);
 }
 
-.ActiveItemProgressBar.ActiveItemProgressBar .Icon {
+.ActiveItemProgressBar.ActiveItemProgressBar :is(.Icon, ._3a973VY2X3US_cZqA9ZgNF) {
 	color: var(--ctp-fg);
 }
 
