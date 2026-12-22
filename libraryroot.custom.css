@@ -11,6 +11,11 @@
 @import "src/core/text.css";
 @import "src/client/shell.css";
 @import "src/client/library.css";
+@import "src/client/library-list.css";
+@import "src/client/library-home.css";
+@import "src/client/game-page.css";
+@import "src/client/achievements.css";
+@import "src/client/news.css";
 @import "src/client/settings.css";
 @import "src/client/notifications.css";
 @import "src/client/downloads.css";

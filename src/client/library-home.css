@@ -1,0 +1,529 @@
+/*
+ * The library home page: shelves, What's New, and the card that appears over a
+ * game. Hashes stand in for names that other parts of Steam share. Labels drawn
+ * on game artwork keep their dark backing, so they read the same on any cover.
+ */
+
+/* Shelf headings — were #ddd and #a0a1a5 */
+.ShowcaseHeader.ShowcaseHeader,
+.AppGridFilterText.AppGridFilterText,
+._2AUVZlzQq67qe3yhLZsPPB._2AUVZlzQq67qe3yhLZsPPB,
+.EmptyGridMessageLine.EmptyGridMessageLine,
+.LibraryHomeSection.LibraryHomeSection ._1QOqxv1IVU4TSd_6unnCY0,
+.LibraryHomeSection.LibraryHomeSection ._1QOqxv1IVU4TSd_6unnCY0 ._1p4KV0LZCs0tnDlcOahdCN._2nS9STMfZyyU3Rf4cMv0Jg:hover,
+.InGameGame.InGameGame .EZ-F-qwveg8WDiTu38_DQ,
+._1VGPO4xU5sgRK6DFt4t74O._1VGPO4xU5sgRK6DFt4t74O .MIHa_O-B1JXrzkoGc255n {
+	color: var(--ctp-fg);
+}
+
+.AppGridSectionLabel.AppGridSectionLabel,
+.CollectionDropDown.CollectionDropDown :is(.tfg3_RdonFKIGYRd12bKl, .CountDisplay),
+._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl .SortingDropDownLabel,
+._3_xMyCJAh_Dv99KgZ54P3j._3_xMyCJAh_Dv99KgZ54P3j .l-LiNZMxAiU-,
+._3bkuozxKIatrWG3aeisthc._3bkuozxKIatrWG3aeisthc:is(.PlayedTotal, .PlayedRecent),
+.FriendsBar.FriendsBar .SummaryCount {
+	color: var(--ctp-fg-dim);
+}
+
+.ShowcaseHeader.ShowcaseHeader .Collapser {
+	background-color: var(--ctp-elevated);
+}
+
+.ShowcaseHeader.ShowcaseHeader .Collapser:hover {
+	--library-showcase-collapser-stroke: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+}
+
+.ShowcaseHeader.ShowcaseHeader .Collapser polyline {
+	stroke: var(--library-showcase-collapser-stroke, var(--ctp-fg-dim));
+}
+
+/* Hairlines — were #fff at 5% */
+:is(.ShowcaseHeader.ShowcaseHeader, .AddShowcaseRow) ._1PhK8scyztOxjJwWUpkiLJ,
+.LibraryHomeSection.LibraryHomeSection ._1QOqxv1IVU4TSd_6unnCY0 ._1MYMREA5xYFsdsMnorH64r {
+	background-color: var(--ctp-border);
+}
+
+.AppGridSectionHeader.AppGridSectionHeader ._3pJqXMYgfG8Emi3vn6e2WV {
+	background: linear-gradient(90deg, var(--ctp-border), transparent);
+}
+
+.ShowcaseHeader.ShowcaseHeader ._1OGfHXv6ksR1Ub-OuLN2NB {
+	fill: var(--ctp-fg-dim);
+	stroke: var(--ctp-fg-dim);
+}
+
+.ShowcaseHeader.ShowcaseHeader ._3cK5jtEHkhfw50DntUGWjp svg path {
+	stroke: var(--ctp-fg-dim);
+}
+
+.ShowcaseHeader.ShowcaseHeader.Reordering {
+	background-color: var(--ctp-card);
+}
+
+.DragElement.DragElement .ShowcaseHeader {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-brand);
+	box-shadow: 0 4px 8px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+.OptionsRule.OptionsRule {
+	border-top-color: var(--ctp-border);
+}
+
+/* "Ready to play" mark — was #09b9ff */
+.ShowcaseHeader.ShowcaseHeader .SVGIcon_ReadyToPlay circle {
+	stroke: var(--ctp-ready);
+}
+
+.ShowcaseHeader.ShowcaseHeader .SVGIcon_ReadyToPlay path {
+	fill: var(--ctp-ready);
+}
+
+.CollectionOptionsRightJustified.CollectionOptionsRightJustified .ShowingReadyToPlay {
+	color: var(--ctp-ready);
+}
+
+.CollectionOptionsRightJustified.CollectionOptionsRightJustified .SVGIcon_Installed {
+	fill: var(--ctp-fg-dim);
+}
+
+.CollectionOptionsRightJustified.CollectionOptionsRightJustified .SVGIcon_Installed polyline {
+	stroke: var(--ctp-fg-dim);
+}
+
+.ReadyToPlayBigButton.ReadyToPlayBigButton :is(.CountGamesExcluded, .CountGamesExcludedDesc),
+.ReadyToPlayBigButton.ReadyToPlayBigButton .ReadyToPlayIcon:after {
+	color: var(--ctp-fg-dim);
+}
+
+.ReadyToPlayBigButton.ReadyToPlayBigButton .SVGIcon_ReadyToPlay path {
+	fill: var(--ctp-fg-dim);
+	stroke: var(--ctp-fg-dim);
+}
+
+.ReadyToPlayBigButton.ReadyToPlayBigButton .SVGIcon_ReadyToPlay circle {
+	stroke: var(--ctp-fg-dim);
+}
+
+/* Shelf options: sorting, cover size and the installed filter */
+:is(._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl, .CollectionDropDown) ._DialogInputContainer,
+:is(._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl, .CollectionDropDown) ._DialogInputContainer.DialogDropDown:is(:hover, :focus) {
+	color: var(--ctp-fg);
+}
+
+:is(._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl, .CollectionDropDown) ._DialogInputContainer.DialogDropDown.Disabled:hover {
+	color: var(--ctp-fg-disabled);
+}
+
+._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl ._DialogInputContainer :is(.DialogDropDown_CurrentDisplay, .DialogDropDown_Arrow) {
+	background-color: var(--ctp-elevated);
+}
+
+:is(._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl, .CollectionDropDown) ._DialogInputContainer .DialogDropDown_Arrow svg {
+	fill: var(--ctp-fg-dim);
+}
+
+.InstalledCheckBox.InstalledCheckBox,
+.CoverSizeLabel.CoverSizeLabel {
+	color: var(--ctp-fg-muted);
+}
+
+.InstalledCheckBox.InstalledCheckBox:hover {
+	color: var(--ctp-fg);
+}
+
+.CoverSizePickerContainer.CoverSizePickerContainer .CoverSizePicker {
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg-dim);
+}
+
+.CoverSizePickerContainer.CoverSizePickerContainer .CoverSizePicker:hover {
+	--library-coversizepicker-icon-fill: var(--ctp-fg);
+	border-color: var(--ctp-border-strong);
+	color: var(--ctp-fg);
+}
+
+/* Was #1e90ff */
+.CoverSizePickerContainer.CoverSizePickerContainer .CoverSizePicker._2uzBHe_-3BsqBGh2Ovg0Nn {
+	--library-coversizepicker-icon-fill: var(--ctp-brand);
+	color: var(--ctp-brand);
+}
+
+div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Slider {
+	background-color: var(--ctp-elevated-active);
+}
+
+div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber,
+div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
+	background-color: var(--ctp-brand);
+}
+
+.InstalledCheckBox.InstalledCheckBox .DialogCheckbox {
+	border-color: var(--ctp-border-strong);
+}
+
+.CoverSizePickerContainer.CoverSizePickerContainer .CoverSizePicker svg {
+	fill: var(--library-coversizepicker-icon-fill, var(--ctp-fg-dim));
+}
+
+/* Heading that sticks to the top of a grid — was a #313d53 gradient */
+.AppGridSectionHeader.AppGridSectionHeader:after {
+	background: var(--ctp-bg);
+	box-shadow: none;
+}
+
+/* Add shelf — was #a9a9a9. Full text color, because Steam draws it at half
+ * opacity until it is hovered. */
+.AddShowcaseRow.AddShowcaseRow,
+.AddShowcaseRow.AddShowcaseRow.ButtonHovered .AddShowcase {
+	color: var(--ctp-fg);
+}
+
+.AddShowcaseRow.AddShowcaseRow svg :is(line, circle),
+.AddShowcaseRow.AddShowcaseRow.ButtonHovered svg :is(line, circle) {
+	stroke: var(--ctp-fg);
+}
+
+.EmptyMessage.EmptyMessage .ShowcaseArrow svg :is(path, line) {
+	stroke: var(--ctp-border-strong);
+}
+
+.AddShowcaseRow.AddShowcaseRow .q-ddiNGB6Ro- {
+	background: linear-gradient(90deg, var(--ctp-elevated), transparent);
+}
+
+.AddShowcaseRow.AddShowcaseRow .-pCoRG3JSeM- {
+	background: linear-gradient(270deg, var(--ctp-elevated), transparent);
+}
+
+/* What's New */
+.PartnerEventRowCapsule_TextCtn.PartnerEventRowCapsule_TextCtn {
+	color: var(--ctp-fg-dim);
+}
+
+._3_xMyCJAh_Dv99KgZ54P3j._3_xMyCJAh_Dv99KgZ54P3j {
+	background-color: var(--ctp-elevated);
+}
+
+._3_xMyCJAh_Dv99KgZ54P3j._3_xMyCJAh_Dv99KgZ54P3j:hover {
+	--news-game-name-color: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Was #01a9ea */
+.PartnerEventRowCapsule_Container.PartnerEventRowCapsule_Container .EventTimeSpan {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* Summary over the blurred picture — was #002241 at 70% with white text */
+.PartnerEventRowCapsule_Container.PartnerEventRowCapsule_Container._278jFDApipeB4kFsi44_F5:hover {
+	--news-row-summary-bg: color-mix(in srgb, var(--ctp-bg) 85%, transparent);
+	--news-row-summary-text-color: var(--ctp-fg);
+	--news-row-summary-type-color: var(--ctp-brand);
+}
+
+._7KUZpami6A8IsaXHbKg6Q._7KUZpami6A8IsaXHbKg6Q svg polygon {
+	fill: var(--news-arrow-fill, var(--ctp-fg-dim));
+}
+
+._7KUZpami6A8IsaXHbKg6Q._7KUZpami6A8IsaXHbKg6Q:hover {
+	--news-arrow-fill: var(--ctp-fg);
+}
+
+/* Heading of a shelf, with its previous, next and close buttons. The icons
+ * have no color rule: white is an attribute of the drawing. */
+.HeaderPageControls.HeaderPageControls {
+	color: var(--ctp-fg);
+}
+
+:is(.PageClickContainer.PageClickContainer, .PageButtons, .PageableCloseButton) svg :is(polyline, line) {
+	stroke: var(--ctp-fg);
+}
+
+._1eFe5VbyACJE4RVGpOWKMC._1eFe5VbyACJE4RVGpOWKMC svg {
+	color: var(--ctp-fg-dim);
+	fill: var(--ctp-fg-dim);
+}
+
+._1eFe5VbyACJE4RVGpOWKMC._1eFe5VbyACJE4RVGpOWKMC svg :is(circle, polyline) {
+	stroke: var(--ctp-fg-dim);
+}
+
+.UpdateLoweredPriorityNotice.UpdateLoweredPriorityNotice {
+	color: var(--ctp-fg-dim);
+}
+
+.UpdateLoweredPriorityUndo.UpdateLoweredPriorityUndo {
+	background-color: var(--ctp-elevated);
+}
+
+.UpdateLoweredPriorityUndo.UpdateLoweredPriorityUndo:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Updates and finished downloads — were #8b929a on #23262e */
+.RecentlyCompletedItem.RecentlyCompletedItem,
+.RecentlyCompletedItem.RecentlyCompletedItem.MajorUpdate {
+	background: var(--ctp-card);
+}
+
+.RecentlyCompletedItem.RecentlyCompletedItem.MajorUpdate {
+	box-shadow: inset 0 0 0 1px var(--ctp-warning);
+}
+
+._3LyF6X2UzrKOnCPSpoVFeT._3LyF6X2UzrKOnCPSpoVFeT,
+.EventInfo.EventInfo {
+	background-color: var(--ctp-elevated);
+}
+
+.OuterWrapper.OuterWrapper:hover .EventInfo {
+	background-color: var(--ctp-elevated-hover);
+}
+
+._2RTo4iH5C026PtVTtWrBK3._2RTo4iH5C026PtVTtWrBK3 .GameName,
+._1wLpmwH1g8b3Xra-xAL-iK._1wLpmwH1g8b3Xra-xAL-iK .Bytes {
+	color: var(--ctp-fg);
+}
+
+._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE,
+._1wLpmwH1g8b3Xra-xAL-iK._1wLpmwH1g8b3Xra-xAL-iK,
+._1xu4iu0Qa3cGcIr-rZAsVb._1xu4iu0Qa3cGcIr-rZAsVb,
+._2hemZcvJgBSV9YvlToW1Zv._2hemZcvJgBSV9YvlToW1Zv ._11NNMU7s1rEnvE2bfegIiX {
+	color: var(--ctp-fg-dim);
+}
+
+/* Kinds of news: updates, sales, events, livestreams. The label names the kind
+ * too, so it does no harm when one of these matches the accent. */
+._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU {
+	color: var(--ctp-brand);
+}
+
+._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU._3a8OV6RnNIFEP1qrjio_QS,
+._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3.gLZjPGCKNuCNBc4lvQhbi {
+	color: var(--ctp-warning-fg);
+}
+
+._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU:is(._1ojisp652alyE1_QPbb7t3, ._1PWPAOvQSOcqgBUOK6Qjuf),
+._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3:is(._3MFItBS7mzl0KUY8rGlRVR, .PyrxQAzTPltF7zR7liLwc) {
+	color: var(--ctp-link);
+}
+
+._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU:is(._2sLzTPnpdniw73JXezyJH2, ._1EJGZLpjcpUub7dfCHCZUp, ._1v4rE5A_gYI_XUSlR_IlQU),
+._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3:is(.MYncehPXClENgF4g0sd5p, ._2qrafKz-Brh1U6gnHXpGf4, ._33xkNOnLZEjnPz1LQlSHeA) {
+	color: var(--ctp-ready);
+}
+
+._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU.bOoe-_rU7t3I14HXKMBMs,
+._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3._1L8RnIfWM1T6AMso4NWh6Z {
+	color: color-mix(in srgb, var(--ctp-presence-broadcast) 75%, var(--ctp-fg));
+}
+
+/* Large updates of games you play — was #303030 with a #47bfff button */
+.LibraryHomeMajorUpdates.LibraryHomeMajorUpdates {
+	background-color: var(--ctp-card);
+}
+
+.LibraryHomeMajorUpdates.LibraryHomeMajorUpdates .UpdateButton {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.LibraryHomeMajorUpdates.LibraryHomeMajorUpdates .DetailsButton,
+.NextUpdateLink.NextUpdateLink {
+	color: var(--ctp-fg-muted);
+}
+
+.LibraryHomeMajorUpdates.LibraryHomeMajorUpdates .DetailsButton:hover {
+	color: var(--ctp-fg);
+}
+
+.TopBarTabs.TopBarTabs .TopBarTab {
+	background-color: var(--ctp-elevated);
+}
+
+.TopBarTabs.TopBarTabs .TopBarTab._1bkIpLtAGLlHFC1OSvaETM {
+	background-color: var(--ctp-elevated-active);
+}
+
+/* Tint over a hovered picture — was #0056d6 */
+.Darkener.Darkener {
+	background-color: var(--ctp-brand);
+}
+
+/* Friends on the home page — were #acb2c9 at 14% */
+.FavoriteFriend.FavoriteFriend,
+.GoToFriends.GoToFriends,
+.InGameGame.InGameGame,
+.FavoriteFriend.FavoriteFriend:focus,
+.GoToFriends.GoToFriends:focus,
+.InGameGame.InGameGame:focus {
+	background: var(--ctp-card);
+}
+
+.InGameGame.InGameGame ._15rrZcW27Qo2PQ_U9T9gQG {
+	color: var(--ctp-ready);
+}
+
+.InGameGame.InGameGame .ho5QoRrgV_CBMhtyuWHG6 {
+	color: var(--ctp-fg-dim);
+}
+
+.InGameGame.InGameGame .RemainderInner {
+	background: var(--ctp-elevated);
+}
+
+.AchievementCacheStatus.AchievementCacheStatus {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-dim);
+}
+
+/* Label under a cover, which says what the shelf is sorted by — was #3d4450,
+ * and full red, orange, green and blue for scores */
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript,
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript:is(.MCGreen, .MCOrange, .MCRed),
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript:is(.SteamReviewPositive, .SteamReviewMixed, .SteamReviewNegative),
+:is(.yGeS63NTeSwJCWS395eIb.yGeS63NTeSwJCWS395eIb, ._3plHTO4zZYLfPx0Xem8Af4, ._3SNGKeQeenu7zQZ85Ug8aj) .LibraryItemBoxSubscript.SteamReview {
+	color: var(--ctp-fg);
+}
+
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript {
+	background-color: var(--ctp-elevated);
+}
+
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript:is(.MCGreen, .SteamReviewPositive) {
+	background: color-mix(in srgb, var(--ctp-success) 40%, var(--ctp-bg));
+}
+
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript:is(.MCOrange, .SteamReviewMixed) {
+	background: color-mix(in srgb, var(--ctp-warning) 40%, var(--ctp-bg));
+}
+
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript:is(.MCRed, .SteamReviewNegative) {
+	background: color-mix(in srgb, var(--ctp-danger) 40%, var(--ctp-bg));
+}
+
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript.CompletedGroups {
+	--award-base-color: var(--ctp-base-game);
+	--award-dlc-color: var(--ctp-dlc);
+}
+
+.LibraryItemBoxSubscript.LibraryItemBoxSubscript.AllAchieved {
+	--award-base-color: var(--ctp-brand-fg);
+	--award-dlc-color: var(--ctp-brand-fg);
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* On the cover itself: download bar, updated badge and the play button — were
+ * #20aaeb, #9cffff with a #2e32ff glow, and #0c3547 */
+.kX-tIJx4a9vKVuUkKJARv.kX-tIJx4a9vKVuUkKJARv .UninstalledProgressBar {
+	background-color: var(--ctp-brand);
+}
+
+.AppPortraitBanner.AppPortraitBanner.ComingSoonBanner {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-brand);
+}
+
+.LibraryItemUpdateBadge.LibraryItemUpdateBadge ._3ezYo41AlVbEsm7a4T5foZ,
+.GameUpdatedContainer.GameUpdatedContainer ._158pN0u30Fddq7XVASpxEe {
+	background: var(--ctp-brand);
+	box-shadow: 0 0 16px 2px color-mix(in srgb, var(--ctp-brand) 60%, transparent);
+}
+
+.LibraryItemActionButton.LibraryItemActionButton:not(._1aml4h4CSJbtrNbX4brUYs, .LockedGame),
+.FeaturedCapsule.FeaturedCapsule .LibraryItemActionButton:not(._1aml4h4CSJbtrNbX4brUYs, .LockedGame),
+._54PuCatl_tYG836TOs4Mv._54PuCatl_tYG836TOs4Mv .LibraryItemBox .LibraryItemActionButton:hover:not(._1aml4h4CSJbtrNbX4brUYs):not(._1_Bo2Ied5s2Od4YKYTOsau) {
+	background: var(--ctp-brand);
+}
+
+.LibraryItemActionButton.LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs),
+.FeaturedCapsule.FeaturedCapsule .LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs),
+._54PuCatl_tYG836TOs4Mv._54PuCatl_tYG836TOs4Mv .LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs):hover {
+	background: var(--ctp-ready);
+}
+
+.LibraryItemActionButton.LibraryItemActionButton .SVGIcon_Play,
+.LibraryItemActionButton.LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs) .SVGIcon_Play,
+._54PuCatl_tYG836TOs4Mv._54PuCatl_tYG836TOs4Mv .LibraryItemActionButton:hover:not(._1aml4h4CSJbtrNbX4brUYs) .SVGIcon_Play {
+	fill: var(--ctp-brand-fg);
+}
+
+._54PuCatl_tYG836TOs4Mv._54PuCatl_tYG836TOs4Mv .LibraryItemActionButton:hover:not(._1aml4h4CSJbtrNbX4brUYs):after,
+._54PuCatl_tYG836TOs4Mv._54PuCatl_tYG836TOs4Mv .LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs):hover:after {
+	border-color: var(--ctp-fg);
+}
+
+.LibraryItemActionButton.LibraryItemActionButton._1aml4h4CSJbtrNbX4brUYs {
+	background: var(--ctp-elevated);
+}
+
+.LibraryItemActionButton.LibraryItemActionButton._1aml4h4CSJbtrNbX4brUYs .SVGIcon_Play {
+	fill: var(--ctp-fg-disabled);
+}
+
+.FriendsBar.FriendsBar .IconsRestCount {
+	background: var(--ctp-elevated);
+	color: var(--ctp-ready);
+}
+
+.FriendsBar.FriendsBar .SummaryLeader {
+	background-color: var(--ctp-ready);
+}
+
+/* Card beside a hovered game — was #363c45 */
+.AppPortraitHover.AppPortraitHover {
+	background-color: var(--ctp-elevated);
+	box-shadow: 4px 4px 18px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+._1Kdi2PBxcdQwDpa-48hrf2._1Kdi2PBxcdQwDpa-48hrf2 {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.My_SveQxVY_oRxfkK5mqN.My_SveQxVY_oRxfkK5mqN,
+._1VGPO4xU5sgRK6DFt4t74O._1VGPO4xU5sgRK6DFt4t74O {
+	color: var(--ctp-fg-muted);
+}
+
+.My_SveQxVY_oRxfkK5mqN.My_SveQxVY_oRxfkK5mqN .Owners {
+	color: var(--ctp-fg);
+}
+
+/* Were #64c5f2 */
+.GameUpdatedContainer.GameUpdatedContainer .ImportantUpdate,
+._1KHOCigl8AaK2eHxQqPMlc._1KHOCigl8AaK2eHxQqPMlc .DownloadContainer :is(.DownloadStatusTitle, .DownloadStatusDetails) {
+	color: var(--ctp-brand);
+}
+
+._1KHOCigl8AaK2eHxQqPMlc._1KHOCigl8AaK2eHxQqPMlc,
+._3_0Qbu8IAsqsv_6W5AxRhe._3_0Qbu8IAsqsv_6W5AxRhe {
+	background-color: var(--ctp-card);
+}
+
+.DownloadPauseButton.DownloadPauseButton {
+	background: var(--ctp-elevated-hover);
+}
+
+.DownloadPauseButton.DownloadPauseButton:hover {
+	background: var(--ctp-elevated-active);
+	color: var(--ctp-fg);
+}
+
+/* Were #a1f410 and #a8ff00 */
+._3_0Qbu8IAsqsv_6W5AxRhe._3_0Qbu8IAsqsv_6W5AxRhe .dfy8sRBn82Ozvw4RiqewN .FriendsLabel {
+	color: var(--ctp-ready);
+}
+
+._3_0Qbu8IAsqsv_6W5AxRhe._3_0Qbu8IAsqsv_6W5AxRhe .dfy8sRBn82Ozvw4RiqewN .FriendsCircle {
+	background: var(--ctp-ready);
+	box-shadow: 0 0 8px 2px color-mix(in srgb, var(--ctp-ready) 60%, transparent);
+}
+
+/* Art behind recent games, before it loads */
+.RecentGamesBackgroundImage.RecentGamesBackgroundImage.OffScreen {
+	background-color: var(--ctp-elevated);
+}

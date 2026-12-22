@@ -64,6 +64,26 @@ html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
 	fill: var(--ctp-fg-dim);
 }
 
+/* Play or install, at the top of a game's menu, in the same two colors as the
+ * button on its page — were #59bf40 and #1a9fff gradients */
+.DesktopUI .ContextMenuAction.ContextMenuAction.ContextMenuAction.ContextMenuAction:is(.Stream, .Connect, .Launch, .PlayMusic, .Play):not(.disabled) {
+	background: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+}
+
+.DesktopUI .ContextMenuAction.ContextMenuAction.ContextMenuAction.ContextMenuAction:is(.Stream, .Connect, .Launch, .PlayMusic, .Play):not(.disabled):is(:hover, :focus) {
+	background: color-mix(in srgb, var(--ctp-ready) 85%, var(--ctp-fg));
+}
+
+.DesktopUI .ContextMenuAction.ContextMenuAction.ContextMenuAction.ContextMenuAction:is(.Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .Install, .PurchaseApp):not(.disabled) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.DesktopUI .ContextMenuAction.ContextMenuAction.ContextMenuAction.ContextMenuAction:is(.Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .Install, .PurchaseApp):not(.disabled):is(:hover, :focus) {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+}
+
 /* Separators — were #67707b and #696969 */
 .ContextMenuHRSeparator.ContextMenuHRSeparator {
 	border-bottom-color: var(--ctp-border-strong);
@@ -89,20 +109,23 @@ html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
 	background-color: var(--ctp-border-strong);
 }
 
-/* Sort order list. Steam sets its background with !important, which only
- * another !important can replace — was #3d4450 */
-.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer > div {
+/* Sort order list, and the list of collections. Steam sets their background with
+ * !important, which only another !important can replace — was #3d4450 */
+.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer > div,
+.CollectionDropDownContainer.CollectionDropDownContainer.CollectionDropDownContainer.CollectionDropDownContainer ._DialogInputContainer {
 	background: var(--ctp-elevated) !important;
 	border-color: var(--ctp-border-strong);
 	color: var(--ctp-fg);
 }
 
 /* Were #dcdedf, and #3d4450 on #dcdedf when focused */
-.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer .SortingDropDownItems {
+.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer .SortingDropDownItems,
+.CollectionDropDownContainer.CollectionDropDownContainer.CollectionDropDownContainer.CollectionDropDownContainer .DropDownItems {
 	color: var(--ctp-fg);
 }
 
-.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer .SortingDropDownItems:is(:hover, :focus) {
+.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer .SortingDropDownItems:is(:hover, :focus),
+.CollectionDropDownContainer.CollectionDropDownContainer.CollectionDropDownContainer.CollectionDropDownContainer .DropDownItems:is(:hover, :focus) {
 	background: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
 }

@@ -1,0 +1,522 @@
+/*
+ * The game list on the left with its search and filters, and the collections
+ * page. Hashes stand in for names that other parts of Steam share: in the list
+ * these are a section heading, a game row, the search bar and the filter bar.
+ */
+
+/* Search bar and its filter button — were #888 and #fff on #212124 */
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo {
+	color: var(--ctp-fg);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS {
+	--gamelist-search-placeholder-color: var(--ctp-fg-placeholder);
+	color: var(--ctp-fg);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogInput_Wrapper:is(:hover, :focus-within) {
+	--gamelist-search-placeholder-color: var(--ctp-fg-dim);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase:hover {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: none;
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer {
+	color: var(--ctp-fg-muted);
+}
+
+/* Filter panel — was #3f4047 */
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer .AdvancedSearchPaneContainer:before,
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer .AdvancedSearchPaneContainer .AdvancedSearchPane {
+	background-color: var(--ctp-elevated);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer .AdvancedSearchPaneContainer .AdvancedSearchPane {
+	box-shadow: 0 2px 8px 1px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer:is(.Extended, :hover):not(._1Gjk27xaRIzt2zOSwOSP0N) {
+	background-color: var(--ctp-elevated);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer._1Gjk27xaRIzt2zOSwOSP0N {
+	background-color: transparent;
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer._1Gjk27xaRIzt2zOSwOSP0N .AdvancedSearchButton svg path {
+	fill: var(--ctp-fg-disabled);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer .AdvancedSearchButton svg path {
+	fill: var(--ctp-fg-dim);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer:is(.Extended, :hover):not(._1Gjk27xaRIzt2zOSwOSP0N) .AdvancedSearchButton svg path {
+	fill: var(--ctp-fg);
+}
+
+/* Lit while a filter is on — was #1e90ff */
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer ._2rILnoW6swWh4_9TDWWc31 {
+	background-color: var(--ctp-brand);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer ._2rILnoW6swWh4_9TDWWc31 svg path {
+	fill: var(--ctp-brand-fg);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo ._2_ts8Ie0B4UnLKd-WZfTDK,
+._1ZS_xta5HMXzR8JgxDH6n7._1ZS_xta5HMXzR8JgxDH6n7 ._2ryPgV3cJuO9ZNSR1ge1Ja {
+	background: linear-gradient(var(--ctp-bg-alt), transparent);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .FilterBucketLabel {
+	color: var(--ctp-brand);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .FilterBucketBoxes ._1J53P1yXTWlwJRyCAzMQei ._3VddNiXyMYFjWRF3LPyKA2 {
+	color: var(--ctp-fg-dim);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .FilterBucketBoxes ._1J53P1yXTWlwJRyCAzMQei ._2AOkQORncEi9SJ3FCWnPmY:hover {
+	color: var(--ctp-fg);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket.SearchResultsBox .FilterBucketBoxes {
+	background-color: var(--ctp-elevated);
+	box-shadow: 0 2px 8px 1px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .DialogInput_Wrapper .DialogTextInputBase,
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .DialogInput_Wrapper .DialogTextInputBase:hover {
+	background: var(--ctp-bg-deep);
+}
+
+/* Filters typed into the search bar — were #1e90ff, and #8f3636 for one that
+ * is excluded */
+.SearchFilterInput.SearchFilterInput {
+	color: var(--ctp-fg);
+}
+
+.SearchFilterInput.SearchFilterInput .FilterTag {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.SearchFilterInput.SearchFilterInput .FilterTag .Asterisk {
+	color: var(--ctp-brand-fg);
+}
+
+.SearchFilterInput.SearchFilterInput .FilterTag:is(.RemovedAppTag, ._2cpSBApqycTLpwhqkkTLNf) {
+	background-color: color-mix(in srgb, var(--ctp-danger) 25%, var(--ctp-bg));
+	color: var(--ctp-fg);
+}
+
+.SearchFilterInput.SearchFilterInput .FilterTag.RemovedAppTag ._2uTOQMAnj7oiMD7sOvO3_2:before {
+	background: color-mix(in srgb, var(--ctp-danger) 50%, transparent);
+}
+
+/* Filter bar over the list — were #aeaeaf and #a9a9a9 */
+._1ZS_xta5HMXzR8JgxDH6n7._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC {
+	--library-menuheader-arrow-fill: var(--ctp-fg-dim);
+	background-color: transparent;
+	color: var(--ctp-fg-muted);
+}
+
+._1ZS_xta5HMXzR8JgxDH6n7._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC:hover {
+	--library-menuheader-arrow-fill: var(--ctp-fg);
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.EDl_mzaY3WxkgmYVD8W4d.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY {
+	color: var(--ctp-fg-muted);
+}
+
+.EDl_mzaY3WxkgmYVD8W4d.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY:hover {
+	color: var(--ctp-fg);
+}
+
+.EDl_mzaY3WxkgmYVD8W4d.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY._2_iY4UJOlWDXNQ21c-a3hD.b2N-TSWiyr4-,
+.EDl_mzaY3WxkgmYVD8W4d.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY._2_iY4UJOlWDXNQ21c-a3hD.b2N-TSWiyr4-:hover {
+	color: var(--ctp-fg-disabled);
+}
+
+.EDl_mzaY3WxkgmYVD8W4d.EDl_mzaY3WxkgmYVD8W4d ._2kvdTEDgtIT7T9wZIzanom {
+	background-color: var(--ctp-border);
+}
+
+/* The "ready to play" filter. RQcpt2-HN6o- marks it as switched on — was #09b9ff */
+._1ZS_xta5HMXzR8JgxDH6n7._1ZS_xta5HMXzR8JgxDH6n7 ._1PgAonvorr0o_NMxNKiDFU .CheckboxWithImage.RQcpt2-HN6o- {
+	--library-filter-checkbox-icon-color: var(--ctp-ready);
+}
+
+._1ZS_xta5HMXzR8JgxDH6n7._1ZS_xta5HMXzR8JgxDH6n7 ._1PgAonvorr0o_NMxNKiDFU .CheckboxWithImage.RQcpt2-HN6o-:hover {
+	--library-filter-checkbox-icon-color: var(--ctp-success);
+}
+
+.ScrollToTop.ScrollToTop .SVGIcon_Arrow,
+.ScrollToTop.ScrollToTop:hover .SVGIcon_Arrow {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+}
+
+.ScrollToTop.ScrollToTop .SVGIcon_Arrow polyline {
+	stroke: var(--ctp-fg-muted);
+}
+
+.OneCollectionWarning.OneCollectionWarning {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.OneCollectionWarning.OneCollectionWarning:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Section headings — were #707379 on a #292f3b gradient */
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8 {
+	background: linear-gradient(90deg, var(--ctp-elevated) 40%, transparent 100%);
+	color: var(--ctp-fg-dim);
+}
+
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8:is(:hover, ._2zGph-MSF37bUmk_Qlu_XG, ._1dcGFHhye9BeEOg7CkFNQG) {
+	background: var(--ctp-elevated-hover);
+}
+
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8:is(:hover, .Selected, ._1dcGFHhye9BeEOg7CkFNQG) .SectionHeaderContent {
+	color: var(--ctp-fg);
+}
+
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8._1dcGFHhye9BeEOg7CkFNQG {
+	border-color: var(--ctp-border-strong);
+}
+
+.SectionHeaderContent.SectionHeaderContent:hover .SectionName {
+	color: var(--ctp-fg);
+}
+
+.SectionHeaderContent.SectionHeaderContent svg {
+	fill: var(--ctp-fg-dim);
+}
+
+/* Game rows. Installed games stand out from the rest, as in stock Steam —
+ * were #f1f7ff, and #a3aab9 when not installed */
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ:is(.Installed, .InstalledRemotely),
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Selected.Installed {
+	color: var(--ctp-fg);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Uninstalled {
+	color: var(--ctp-fg-dim);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj),
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Uninstalled:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Were #26b7ff and #adff2f */
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ:is(._1LVQp3h_vGOZ8TuDUEge0k, .Synchronizing, .CloudError, .CloudOutOfDate),
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Selected._1LVQp3h_vGOZ8TuDUEge0k,
+.Selected.Selected ._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k,
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ .GameListEntryContainer .DownloadProgress {
+	color: var(--ctp-brand);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK,
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK .DownloadProgress,
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK .GameListEntryContainer .DownloadProgress {
+	color: var(--ctp-ready);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ .GameListEntryContainer .DownloadDash {
+	color: var(--ctp-fg-dim);
+}
+
+/* Selected — was #3e4e69, and #586f96 when hovered */
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8.Selected,
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Selected,
+.Selected.Selected ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ {
+	background: color-mix(in srgb, var(--ctp-brand) 22%, var(--ctp-bg-alt));
+	box-shadow: none;
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Selected:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj),
+.Selected.Selected ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
+	background: color-mix(in srgb, var(--ctp-brand) 32%, var(--ctp-bg-alt));
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Selected :hover,
+.Selected.Selected ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ :hover {
+	background-color: transparent;
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Selected.Uninstalled,
+.Selected.Selected ._2-O4ZG0KrnSrzISHBKctFQ.Uninstalled {
+	color: var(--ctp-fg-muted);
+}
+
+._3km84Vscc0uS91f0RN_30C._3km84Vscc0uS91f0RN_30C,
+._3km84Vscc0uS91f0RN_30C._3km84Vscc0uS91f0RN_30C:hover,
+._3km84Vscc0uS91f0RN_30C._3km84Vscc0uS91f0RN_30C._2-O4ZG0KrnSrzISHBKctFQ,
+._3km84Vscc0uS91f0RN_30C._3km84Vscc0uS91f0RN_30C._2-O4ZG0KrnSrzISHBKctFQ:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
+	background-color: var(--ctp-elevated-hover);
+	border-color: var(--ctp-border-strong);
+}
+
+/* Icons beside a name */
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ .GameListEntryContainer svg:not(.SVGIcon_FriendIcon) circle:not(.SVGIcon_ProgressCircle *) {
+	fill: transparent;
+	stroke: var(--ctp-fg-dim);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ .GameListEntryContainer svg:not(.SVGIcon_FriendIcon),
+.AppIconDownloading.AppIconDownloading svg.DownloadProgressSVG.DownloadProgressSVG.DownloadProgressSVG {
+	color: var(--ctp-fg-muted);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ .GameListEntryContainer svg:not(.SVGIcon_FriendIcon) :is(polyline, path),
+.AppIconDownloading.AppIconDownloading svg.DownloadProgressSVG.DownloadProgressSVG.DownloadProgressSVG :is(polyline, path) {
+	stroke: var(--ctp-fg-dim);
+}
+
+.AppIconDownloading.AppIconDownloading svg.DownloadProgressSVG.DownloadProgressSVG.DownloadProgressSVG circle {
+	stroke: var(--ctp-brand);
+}
+
+._1S99netBtVq7_Y4oV_JLAO._1S99netBtVq7_Y4oV_JLAO svg :is(circle, path),
+.ToolsIcon.ToolsIcon path {
+	fill: var(--ctp-fg-dim);
+}
+
+/* Were #a1f410, and #09b9ff for a game that will stream from another PC */
+.FriendIsPlaying.FriendIsPlaying svg :is(circle, path) {
+	fill: var(--ctp-ready);
+}
+
+.GameWillStream.GameWillStream svg :is(circle, path) {
+	fill: var(--ctp-brand);
+}
+
+.FriendStatusHover.FriendStatusHover {
+	background-color: var(--ctp-elevated);
+	box-shadow: 0 0 12px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+/* Where a dragged game can be dropped, in the list, on the home page and among
+ * the collections — were #1e90ff on #003b75 */
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8:is(._2iS5rrpqHApjSzVZBrJuab, ._3zHMJ5G47DFRWd_Mld_lU2),
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ:is(._3WdXWyhLHLmRV1y0koSG9I, ._1m8McNxY74W6zXfUn8Bq81),
+.Collection.Collection:is(.-D43EUFy_hOQ6W8fjUSV3, ._2AN97sM1rwSxFm4tZqB4JK),
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6:is(._3BuvsawgurSVH2VrlfyD49, .dTH3e7ytjojWGC4otYUq2),
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8:is(._2iS5rrpqHApjSzVZBrJuab, ._3zHMJ5G47DFRWd_Mld_lU2)._1u3dMjGnp9Hs5DrFMRFHtH,
+:is(._1HgDLE-DG3HVYV4bVvKdAJ._1HgDLE-DG3HVYV4bVvKdAJ, ._3oXyqYCk5syor0ZiuqyboQ) .Showcase {
+	border-color: var(--ctp-brand);
+}
+
+._2sYIghGVXJr6tsQVvcryy8._2sYIghGVXJr6tsQVvcryy8._3zHMJ5G47DFRWd_Mld_lU2,
+._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._1m8McNxY74W6zXfUn8Bq81,
+.Collection.Collection._2AN97sM1rwSxFm4tZqB4JK,
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6.dTH3e7ytjojWGC4otYUq2,
+._3oXyqYCk5syor0ZiuqyboQ._3oXyqYCk5syor0ZiuqyboQ .Showcase {
+	background: color-mix(in srgb, var(--ctp-brand) 25%, var(--ctp-bg));
+}
+
+:is(._3BFcmjAaMyP6GTPwc0VyWi._3BFcmjAaMyP6GTPwc0VyWi, ._1iWOJQlrzyvbZvZo_x2KA3) :is(._3PAPBHNnHiNjIQiBr7Ya3t, ._1ooO9DHGhCq2NBtRluVKX3) {
+	background-color: var(--ctp-elevated) !important;
+	color: var(--ctp-fg);
+}
+
+/* Collections page — was a gradient of #313d53 into #101314 */
+.u1xD3KJEgksF_J_5TLZzO.u1xD3KJEgksF_J_5TLZzO,
+._2sNr7PFYcJZWNkEMCDVVPR._2sNr7PFYcJZWNkEMCDVVPR {
+	background: var(--ctp-bg);
+}
+
+.CollectionSummary.CollectionSummary {
+	color: var(--ctp-brand);
+}
+
+.u1xD3KJEgksF_J_5TLZzO.u1xD3KJEgksF_J_5TLZzO ._2Th-vimU76KOpmdy45yu52 {
+	color: var(--ctp-fg-muted);
+}
+
+.u1xD3KJEgksF_J_5TLZzO.u1xD3KJEgksF_J_5TLZzO ._2Th-vimU76KOpmdy45yu52 ._2wbrxC_eBJa8BqRcsMJhlb,
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX ._1grg9gmk1v5ri4iOuDymaz {
+	background: linear-gradient(90deg, var(--ctp-border), transparent);
+}
+
+.X8C932wI78Biu5tTOooXW.X8C932wI78Biu5tTOooXW {
+	color: var(--ctp-fg);
+}
+
+/* A tile — was #313d53, and #6278a3 when hovered */
+.Collection.Collection {
+	background: var(--ctp-elevated);
+}
+
+.Collection.Collection:is(:hover, :focus) {
+	background: var(--ctp-elevated-hover);
+}
+
+/* The name was #fff with a shadow. Steam blends the artwork with the tile's own
+ * color, so on Latte the name would be white on a pale tint. It gets a backing
+ * of its own, which works over any artwork. */
+.Collection.Collection .CollectionLabel,
+.Collection.Collection:is(:hover, :focus) .CollectionLabel {
+	background: color-mix(in srgb, var(--ctp-bg) 80%, transparent);
+	border-radius: var(--ctp-radius-sm);
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+.Collection.Collection .CollectionLabel .CollectionLabelCount {
+	color: var(--ctp-fg-dim);
+}
+
+.Collection.Collection.NewCollection {
+	background: none;
+	border-color: var(--ctp-border);
+}
+
+.Collection.Collection:is(:hover, :focus).NewCollection {
+	border-color: var(--ctp-brand);
+}
+
+.Collection.Collection.NewCollection .CollectionLabel,
+.Collection.Collection:is(:hover, :focus).NewCollection .CollectionLabel {
+	background: none;
+}
+
+.Collection.Collection .BigPlus,
+.Collection.Collection:is(:hover, :focus).NewCollection .BigPlus {
+	color: var(--ctp-fg-muted);
+}
+
+.Collection.Collection .NavTimer svg circle {
+	stroke: var(--ctp-brand);
+}
+
+/* Heading of one collection — were #d3d3d3 and #696969 */
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6,
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX .DynamicCollectionLabelAndButton .DynamicCollectionLabel,
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX .DynamicCollectionLabelAndButton:hover .DynamicCollectionLabel {
+	color: var(--ctp-fg);
+}
+
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX ._3Xgxj6vaGiKSEal2iaSrYl {
+	color: var(--ctp-fg-dim);
+}
+
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX .DynamicCollectionLabelAndButton:hover {
+	background-color: var(--ctp-elevated);
+}
+
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX .DialogInput_Wrapper .DialogTextInputBase,
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX .DialogInput_Wrapper .DialogTextInputBase:hover {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* Was #55aaff */
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX .DynamicCollectionLabelAndButton .DynamicCollectionLabel svg {
+	fill: var(--ctp-brand);
+}
+
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._12pDikfkuNH_o3MHKU1skz svg {
+	color: var(--ctp-fg-dim);
+	fill: var(--ctp-fg-dim);
+}
+
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._12pDikfkuNH_o3MHKU1skz svg:hover,
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX .DynamicCollectionLabelAndButton:hover ._12pDikfkuNH_o3MHKU1skz svg {
+	color: var(--ctp-fg);
+	fill: var(--ctp-fg);
+}
+
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 .DynamicCollectionSubHeader .RightSideButtons .FreezeButton {
+	background-color: var(--ctp-elevated);
+}
+
+._2q70uOe6xM3-c5XIVfBLe6._2q70uOe6xM3-c5XIVfBLe6 .DynamicCollectionSubHeader .RightSideButtons .FreezeButton:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Choosing between a plain and a dynamic collection — was a #47bfff button */
+.TwoOptionsContainer.TwoOptionsContainer,
+.DynamicDescContainer.DynamicDescContainer {
+	background-color: var(--ctp-card);
+}
+
+.TwoOptionsContainer.TwoOptionsContainer ._3vDq3loNLE6O8iHtj6rOfX .ActionLabel {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.TwoOptionsContainer.TwoOptionsContainer ._3vDq3loNLE6O8iHtj6rOfX .ActionLabel:focus {
+	border-color: var(--ctp-fg);
+}
+
+.TwoOptionsContainer.TwoOptionsContainer ._3vDq3loNLE6O8iHtj6rOfX._3Jmn39gWVcTTHWXW-ydfWy .ActionLabel {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled);
+	filter: none;
+}
+
+/* Collection picker — were #c5cbd8 on #25272d */
+._3pSPluBgf0NeR1kkCLWMhR._3pSPluBgf0NeR1kkCLWMhR {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR._3pSPluBgf0NeR1kkCLWMhR:hover,
+._3pSPluBgf0NeR1kkCLWMhR._3pSPluBgf0NeR1kkCLWMhR.BEV02P-kgMM- {
+	background-color: var(--ctp-elevated-hover);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR._3pSPluBgf0NeR1kkCLWMhR:hover ._3O48LaKWcabKx07xdrt1TH,
+.BEV02P-kgMM-.BEV02P-kgMM- ._3O48LaKWcabKx07xdrt1TH {
+	color: var(--ctp-fg);
+}
+
+.CollectionIcon.CollectionIcon .CollectionIconBox {
+	background: var(--ctp-fg-dim);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR._3pSPluBgf0NeR1kkCLWMhR:is(:hover, .BEV02P-kgMM-) .CollectionIconBox {
+	background-color: var(--ctp-fg);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR._3pSPluBgf0NeR1kkCLWMhR ._1ooROmAgkhoBH_o65yl9dJ svg :is(rect, line) {
+	stroke: var(--ctp-fg-dim);
+}
+
+/* Line between the list and the page — was #17191b, #333741 when hovered and
+ * #5c606d while dragged */
+:is(._276E6ijBpjMA2_iTxNhhjc._276E6ijBpjMA2_iTxNhhjc, ._2sl_ld4h49_4MhwbZsqG5Y) {
+	background-color: var(--ctp-border);
+}
+
+:is(._276E6ijBpjMA2_iTxNhhjc._276E6ijBpjMA2_iTxNhhjc._2g5K_hJWc7jVo81zuejhk2, ._2sl_ld4h49_4MhwbZsqG5Y._1fn9cBVE8vtlKR4cGUNx2a):hover,
+:is(._2ZP8eOoQ1-pME4-pF91qSt._2ZP8eOoQ1-pME4-pF91qSt ._276E6ijBpjMA2_iTxNhhjc, ._37s6gm02-LeQnuxiAIuliR ._2sl_ld4h49_4MhwbZsqG5Y) {
+	background-color: var(--ctp-border-strong);
+}
+
+/* Where a game is dropped to take it out of a collection — was #a71e0b on
+ * #332727, and #582929 with a game over it */
+._1rdB72srqUsfYI63F3UmGn._1rdB72srqUsfYI63F3UmGn {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg));
+	border-color: var(--ctp-danger);
+	color: var(--ctp-fg-dim);
+}
+
+._1rdB72srqUsfYI63F3UmGn._1rdB72srqUsfYI63F3UmGn._3m8OWhk-mDnSSyNNCpYjJa {
+	background-color: color-mix(in srgb, var(--ctp-danger) 35%, var(--ctp-bg));
+	border-color: var(--ctp-danger);
+}
+
+._1rdB72srqUsfYI63F3UmGn._1rdB72srqUsfYI63F3UmGn .oYmrg9XTjJb3y4bAgWbnE :is(._1cn0X9mbJqBDSQL1BXrXPe, ._3Wdcnn441kMnbBhOOz7uba) {
+	color: var(--ctp-fg);
+}
