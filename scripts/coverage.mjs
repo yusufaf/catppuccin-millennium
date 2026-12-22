@@ -44,7 +44,9 @@ const SURFACES = {
 	'Game page: activity and panels': ['AppActivityDay', 'ActivityFeedContainer', 'ActivityCommentThreadMinimized', 'CommunityContentContainer', 'RightAchievementSection', 'BadgeSection', 'FriendsSectionSubHeading', 'ScreenshotsSection', 'DLCSection', 'LinksSection', 'WorkshopContainer', 'WriteReviewContainer', 'AppDetailsSection', 'MajorEventContainer', 'SpotlightDLC', 'GamePlaySummaryContainer', 'Rollup', 'AdditionalItem'],
 	'Achievements': ['AchievementList', 'AchievementsTable', 'AchievementTooltip', 'RareAchievementIconGlowContainer', 'CompletionBackgroundContainer'],
 	'News viewer': ['EventDetailsPageContainer', 'AppPartnerEventsPage', 'PartnerEventFont', 'TemplateMediaTitle'],
-	'Friends and chat': ['statusAndName', 'PendingVoiceChats', 'ChatTabTransitionGroup', 'chatEntryControls', 'ChatMessageSteamStore', 'RecentChatsList', 'IncomingInvites', 'ChatNoticeCtn', 'mentionDialog', 'MessageReactions', 'EmoticonSelector', 'ItemList+Picker'],
+	/* RecentChatsList, PendingVoiceChats and IncomingInvites are left out: their
+	 * markup is built for a controller, not for the friends windows. */
+	'Friends and chat': ['statusAndName', 'ChatTabTransitionGroup', 'chatEntryControls', 'ChatMessageSteamStore', 'ChatNoticeCtn', 'mentionDialog', 'MessageReactions', 'EmoticonSelector', 'ItemList+Picker'],
 	'Hover cards and tooltips': ['AppDetailsHover', 'TextToolTip', 'miniProfile', 'GameHoverCapsuleCtn', 'AvatarStatus+AvatarHolder'],
 	'Recordings and screenshots': ['MediaBox', 'StickyHeader+TopListTitle', 'BackgroundRecordingListItem', 'PlaybackControls', 'GameRecordingPlayer', 'TimelineGrid', 'PhaseListContainer', 'ThumbnailContents', 'ShareSheet'],
 	'Soundtrack player': ['SoundtrackPanel', 'MusicPlayerDialog'],
@@ -53,9 +55,15 @@ const SURFACES = {
 	'Sign-in': ['QRCodeContainer', 'ConfirmCredntialsNag', 'LoginBackground', 'CachedUsers', 'LoginQR', 'LoginStaticBackground'],
 };
 
+/* Surfaces that Steam mostly styles through plain names, which are in no class
+ * module. Only classes that no module owns are matched against these. */
+const PLAIN = {
+	'Friends and chat': /chat|friend|voice|msg|invite|mention|emoticon|persona|clan|speaker|BBCode|OpenGraph|groupName/i,
+};
+
 /* Rules for Big Picture and VR, which the theme leaves alone. The parser also
  * drops Steam's high contrast rules. */
-const OTHER_UI = /GamepadMode|SteamDeck|QuickAccess|BasicUI|gamepadui|VRDashboard/i;
+const OTHER_UI = /GamepadMode|SteamDeck|QuickAccess(?!Friend|Chat|Clan)|BasicUI|gamepadui|VRDashboard/i;
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(|(?<![\w-])(?:white|black)(?![\w-])/i;
 const CLASS = /\.(-?[A-Za-z_][\w-]*)/g;
 
@@ -271,9 +279,10 @@ const seen = new Set();
 for (const { selector, body } of steamRules) {
 	if (OTHER_UI.test(selector) || !COLOR.test(body) || seen.has(selector + body)) continue;
 	seen.add(selector + body);
-	const surface = classesIn(selector).map((c) => surfaceOf.get(c)).find(Boolean);
+	const owner = classesIn(selector).map((c) => moduleOf.get(c)).find(Boolean);
+	const surface = classesIn(selector).map((c) => surfaceOf.get(c)).find(Boolean)
+		?? (owner ? undefined : Object.keys(PLAIN).find((s) => classesIn(selector).some((c) => PLAIN[s].test(c))));
 	if (!surface) {
-		const owner = classesIn(selector).map((c) => moduleOf.get(c)).find(Boolean);
 		if (owner) unlisted.set(owner, (unlisted.get(owner) ?? 0) + 1);
 		continue;
 	}
