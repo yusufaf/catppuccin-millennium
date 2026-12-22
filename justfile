@@ -6,6 +6,11 @@ build:
     whiskers templates/flavors.tera
     whiskers templates/accents.tera
 
+# List selectors the installed Steam client no longer has, and coverage per surface.
+# Pass e.g. `--surface downloads` to see what is left on one surface.
+coverage *args:
+    node scripts/coverage.mjs {{args}}
+
 # Fail if any file outside src/flavors|src/accents defines a palette variable,
 # or hardcodes a color outside the documented fallbacks in src/core/tokens.css.
 check:
