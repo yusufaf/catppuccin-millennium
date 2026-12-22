@@ -55,23 +55,47 @@ the scans are still the better method and this section should be revisited.
 
 ### Working without CDP: Steam ships its CSS on disk
 
-Steam's real stylesheets live in `<Steam>/steamui/css/`, chiefly a ~4.7 MB
-`chunk~2dcc5aaf7.css` plus `library.css`. They contain every class name the
-client uses **and the colour each one sets**, which is a better source for
-building a durable class→colour map than scraping the DOM ever was. What it
-cannot give you: which classes are actually present in a given window, and any
-live contrast measurement. Those now depend on the user's screenshots.
+Steam's real stylesheets live in `<Steam>/steamui/css/`. They contain every class
+name the client uses **and the colour each one sets**, which is a better source
+for building a durable class→colour map than scraping the DOM ever was. What
+they cannot give you: which classes are actually present in a given window, and
+any live contrast measurement. Those now depend on the user's screenshots.
 
-The files are minified onto a handful of enormous lines, so ripgrep alone is
-useless — you need something that walks brace depth to recover whole rules.
-Note that Steam's bundle genuinely repeats identical rules (one was emitted 11
-times), so dedupe before reading, and filter out the `GamepadMode` /
-`SteamDeck` / `QuickAccess-Menu` variants, which are Big Picture.
+The files are minified and their names change between builds, so don't hardcode
+one. `scripts/coverage.mjs` parses all of them:
 
-Useful check that replaces "does this selector exist": extract every class from
-a rule file and grep each against the bundle. All 58 in `src/client/friends.css`
-were confirmed this way, as were every hashed class in `src/core/text.css` —
-the Chrome 146 update did **not** regenerate Steam's hashed names.
+```bash
+just coverage                       # dead selectors, and coverage per surface
+just coverage --surface downloads   # the untouched rules, with readable names
+```
+
+It skips the Big Picture variants. Coverage only ranks work: a covered rule can
+still look wrong, and some uncovered ones never show on the desktop client.
+
+### Steam renamed its generated classes in late 2026
+
+The build in use since December 2026 (1797451042) dropped the old 22-character
+hashes such as `_3x1HklzyDs4TEjACrRO2tB` for 12-character ones such as
+`jsz9DAW75D8-`. Every hashed selector in this theme is an old one. They still
+work because Millennium 3.7+ rewrites theme CSS as it serves it, using a table
+that also knows Steam's readable names (`DownloadsPage`, `ToggleRail`).
+
+So when writing a selector for a client window:
+
+1. Use the readable name if it belongs to one class, or if its parent makes it
+   unambiguous. Names like `.Container` or `.Title` expand to dozens.
+2. Otherwise use the old long hash.
+3. Never use a new short hash on its own. Nothing translates it back for older
+   clients. The one exception is a class Millennium's table is missing, written
+   as `:is(old, new)`. `just coverage` reports those.
+
+A readable name that Steam has dropped fails silently, and so does a rule aimed
+at the wrong component with a similar name. Run `just coverage` after every Steam
+update and before every PR.
+
+The names of the old hashes are listed in
+[ricewind012/steam-ui-unobfuscated](https://github.com/ricewind012/steam-ui-unobfuscated),
+which helps when Millennium's table has a gap.
 
 ### CDP driver
 
