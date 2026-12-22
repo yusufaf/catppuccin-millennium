@@ -11,6 +11,12 @@
 @import "src/core/text.css";
 @import "src/client/shell.css";
 @import "src/client/library.css";
+@import "src/client/settings.css";
+@import "src/client/notifications.css";
+@import "src/client/downloads.css";
+@import "src/client/storage.css";
+@import "src/client/properties.css";
+@import "src/client/dialogs.css";
 /* Chat can be docked into the main window rather than opened as its own
  * window, so the friends rules have to reach here too. Every selector in
  * that file is scoped to a friends or chat class, so nothing else moves. */

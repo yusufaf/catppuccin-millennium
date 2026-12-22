@@ -1,0 +1,223 @@
+/*
+ * Game properties, the launch option picker, and the workshop dialogs.
+ *
+ * Steam scopes most of these under .AppProperties .DialogBody, so names that
+ * are only used here are doubled to clear it.
+ */
+
+/* Which way to start a game — was a gradient over #25282e */
+.LaunchOptionDialog.LaunchOptionDialog {
+	background: var(--ctp-bg);
+	color: var(--ctp-fg);
+}
+
+.LaunchOptionDialog.LaunchOptionDialog :is(.AppNameHeader, .OptionList .ListHeader, .DialogToggle_Label):is(.AppNameHeader, .ListHeader, .DialogToggle_Label) {
+	color: var(--ctp-fg);
+}
+
+.LaunchOptionDialog.LaunchOptionDialog .OptionList .ListContainer {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.LaunchOptionDialog.LaunchOptionDialog .OptionList .ListContainer .ListItem {
+	background: var(--ctp-elevated);
+}
+
+.LaunchOptionDialog.LaunchOptionDialog .OptionList .ListContainer .ListItem:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+.LaunchOptionDialog.LaunchOptionDialog .OptionList .SeeProperties {
+	color: var(--ctp-fg-muted);
+}
+
+.LaunchOptionDialog.LaunchOptionDialog .ButtonContainer .CancelButton {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.LaunchOptionDialog.LaunchOptionDialog .ButtonContainer .CancelButton:is(:hover, :active) {
+	background: var(--ctp-elevated-hover);
+}
+
+/* Was #1a9fff, and #00bbff when hovered */
+.LaunchOptionDialog.LaunchOptionDialog .ButtonContainer .PlayButton,
+.LaunchOptionDialog.LaunchOptionDialog .ButtonContainer .PlayButton:is(:hover, :active) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* Heading of the launch menu. The hash is MenuHeader, which others share —
+ * was #0e141b */
+._9V51OKhejv-kJBArBvJqS._9V51OKhejv-kJBArBvJqS {
+	background: var(--ctp-bg-deep);
+}
+
+._9V51OKhejv-kJBArBvJqS._9V51OKhejv-kJBArBvJqS .MenuSecondary {
+	color: var(--ctp-fg-muted);
+}
+
+/* Text on the pages — was #dfe3e6, #b8bcbf, #969696 and #8b929a */
+.BetaLabel.BetaLabel,
+.DialogBody .BetaName.BetaName.BetaName,
+.DialogBody .SteamInputStatus.SteamInputStatus.SteamInputStatus.SteamInputStatus,
+.DialogBody .SteamInputLink.SteamInputLink.SteamInputLink:hover {
+	color: var(--ctp-fg);
+}
+
+.AdvancedDescription.AdvancedDescription,
+.BuildInfo.BuildInfo,
+.DefaultOptionText.DefaultOptionText,
+.PrivacyDLCSection.PrivacyDLCSection .PrivacyDLCDescription,
+.AppProperties.AppProperties .DialogBody .SecondaryText,
+.AppProperties.AppProperties .DialogBody ._3zuICQ63IRympzZ6qgs-5O {
+	color: var(--ctp-fg-muted);
+}
+
+/* Was #1a9fff */
+.AppProperties.AppProperties .DialogBody .BlueHighlight {
+	color: var(--ctp-link);
+}
+
+.AppProperties.AppProperties .LocalFilesLink a {
+	color: var(--ctp-link);
+}
+
+.AppProperties.AppProperties .LocalFilesLink a:hover {
+	color: var(--ctp-fg);
+}
+
+.AppProperties.AppProperties .DialogBody ._3f8daUmkww5jZslEnTnEaV {
+	color: var(--ctp-danger);
+}
+
+.AppProperties.AppProperties .DialogBody .SectionTopLine {
+	border-top-color: var(--ctp-border);
+}
+
+/* Was #ffc82c */
+.OfflineWarning.OfflineWarning {
+	color: var(--ctp-danger);
+}
+
+/* Was #3b3f48 at 50%, and #464d58 when hovered */
+.AppProperties.AppProperties.AppProperties.AppProperties .SettingsDialogButton,
+.AppProperties.AppProperties .Checkbox {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.AppProperties.AppProperties.AppProperties.AppProperties .SettingsDialogButton:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.AppProperties.AppProperties .Checkbox.Disabled {
+	color: var(--ctp-fg-disabled);
+}
+
+/* Steam Input status */
+.AppProperties.AppProperties .DialogBody .SteamInputStatusGrid {
+	background-color: var(--ctp-card);
+}
+
+/* Was #3a7fd5 */
+.SteamInputStatusGrid.SteamInputStatusGrid.SteamInputStatusGrid.SteamInputStatusGrid.SteamInputStatusGrid .ControllerPip.ControllerConnected {
+	background-color: var(--ctp-brand);
+}
+
+/* Tables: DLC, betas and workshop items — rows were #23262e and #2c303a,
+ * framed in #0e141b, under #3d4450 headings */
+.AppProperties.AppProperties .DialogBody :is(.DlcGrid, .BetasTable, .WorkshopItemRowsScroll):is(.DlcGrid, .BetasTable, .WorkshopItemRowsScroll) {
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.AppProperties.AppProperties .DialogBody .DlcGrid,
+.AppProperties.AppProperties .DialogBody .BetasTable .BetaRow.OddRow,
+.AppProperties.AppProperties .DialogBody .WorkshopItemsRowsScrollable .WorkshopItemRow {
+	background: var(--ctp-bg-alt);
+}
+
+.AppProperties.AppProperties .DialogBody .BetasTable .BetaRow.EvenRow {
+	background-color: var(--ctp-card);
+}
+
+.AppProperties.AppProperties .DialogBody .BetasTable .BetaRow:is(.OddRow, .EvenRow) {
+	color: var(--ctp-fg-muted);
+}
+
+.AppProperties.AppProperties .DialogBody .DlcGrid .DlcHeader,
+.AppProperties.AppProperties .DialogBody .BetaHeaderRow,
+.AppProperties.AppProperties .DialogBody .WorkshopItemsRowsScrollable .WorkshopItemRow .WorkshopHeader {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.AppProperties.AppProperties .DialogBody .DlcGrid .DlcHeader:hover {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.AppProperties.AppProperties .DialogBody .DlcGrid .HideImages {
+	color: var(--ctp-fg-muted);
+}
+
+.AppProperties.AppProperties .DialogBody .DlcGrid .HideImages:hover {
+	color: var(--ctp-fg);
+}
+
+/* Sort arrows, drawn with borders — were #969696 */
+.AppProperties.AppProperties .DialogBody .DlcGrid .DlcHeader .TriangleUp {
+	border-bottom-color: var(--ctp-fg-muted);
+}
+
+.AppProperties.AppProperties .DialogBody .DlcGrid .DlcHeader .TriangleDown {
+	border-top-color: var(--ctp-fg-muted);
+}
+
+/* Mark beside the beta in use — was #1c9fff */
+.AppProperties.AppProperties .DialogBody .BetasTable .BetaRow.Selected .BetaRadioButton {
+	border-inline-start-color: var(--ctp-brand);
+}
+
+.AppProperties.AppProperties .DialogBody .WorkshopItemsRowsScrollable .WorkshopItemRow .Details {
+	color: var(--ctp-fg);
+}
+
+.AppProperties.AppProperties .DialogBody .WorkshopItemsRowsScrollable .WorkshopItemRow .Details :is(.SubscriptionTime, .UpdateTime, .FileSize, .WorkshopItemDependencies, .WorkshopItemTagsContainer, .WorkshopItemAuthorSnapshotsContainer) {
+	color: var(--ctp-fg-muted);
+}
+
+.AppProperties.AppProperties .DialogBody .WorkshopItemsRowsScrollable .WorkshopItemRow .Details .WorkshopItemAuthorSnapshotsContainer .WorkshopItemAuthorSnapshot {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* The version in use — was #236c39 */
+.AppProperties.AppProperties .DialogBody .WorkshopItemsRowsScrollable .WorkshopItemRow .Details .WorkshopItemAuthorSnapshotsContainer .WorkshopItemAuthorSnapshot.UsedAuthorSnapshot {
+	background-color: var(--ctp-success);
+	color: var(--ctp-brand-fg);
+}
+
+.AppProperties.AppProperties .DialogBody .WorkshopItemsRowsScrollable .WorkshopItemRow .Details .WorkshopItemAuthorSnapshotsContainer .WorkshopItemAuthorSnapshot .PatchNotesLink:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.WorkshopCollections.WorkshopCollections .WorkshopCollection.WorkshopCollection {
+	background: var(--ctp-card);
+	color: var(--ctp-fg);
+}
+
+.WorkshopCollections.WorkshopCollections .WorkshopCollection.WorkshopCollection:hover {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.PrivacyDLCRow.PrivacyDLCRow .DLCTitleArea .NameText,
+.PrivacyDLCRow.PrivacyDLCRow .DLCTitleArea .NameText:hover {
+	color: var(--ctp-fg);
+}

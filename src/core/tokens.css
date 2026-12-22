@@ -55,6 +55,20 @@
 	 * state needs a hue of its own. */
 	--ctp-presence-broadcast: var(--ctp-lavender, #b4befe);
 
+	/* What a drive is filled with. Told apart by color alone, so like presence
+	 * these are fixed hues that the accent cannot collide with. */
+	--ctp-usage-games: var(--ctp-blue, #89b4fa);
+	--ctp-usage-dlc: var(--ctp-mauve, #cba6f7);
+	--ctp-usage-workshop: var(--ctp-green, #a6e3a1);
+	--ctp-usage-updates: var(--ctp-red, #f38ba8);
+	--ctp-usage-shaders: var(--ctp-pink, #f5c2e7);
+	--ctp-usage-media: var(--ctp-teal, #94e2d5);
+	--ctp-usage-other: var(--ctp-yellow, #f9e2af);
+
+	/* Behind a warning. A tint rather than the full color, because no single text
+	 * color is readable on yellow in both light and dark flavors. */
+	--ctp-warning-bg: color-mix(in srgb, var(--ctp-warning) 25%, var(--ctp-bg));
+
 	/* Shape — kept as tokens so a slider condition can drive them later */
 	--ctp-radius-sm: 4px;
 	--ctp-radius: 8px;

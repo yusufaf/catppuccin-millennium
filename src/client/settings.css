@@ -1,0 +1,91 @@
+/*
+ * What the settings window adds to the shared controls. Setting rows, switches
+ * and dropdowns come from src/core/, and the page list from shell.css.
+ */
+
+/* Behind the pages — were #171d25 and #0e141b */
+.PagedSettingsDialog.PagedSettingsDialog,
+.PagedSettingsDialog_PageContent.PagedSettingsDialog_PageContent.PagedSettingsDialog_PageContent {
+	background: var(--ctp-bg);
+}
+
+/* Collapse buttons for the page list, shown when the window is narrow — were
+ * #3d4450, and #fff on #464d58 */
+.HidePageListButton.HidePageListButton,
+.ReturnToPageListButton.ReturnToPageListButton {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-muted);
+}
+
+.HidePageListButton.HidePageListButton:hover,
+.ReturnToPageListButton.ReturnToPageListButton:hover {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.SettingsDialogButton.SettingsDialogButton.SettingsDialogButton {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Large buttons on the account page — were #23262e, and #3b3f48 at 50% */
+.FatButton.FatButton.FatButton.DialogButton,
+.SettingsDialogFatButton.SettingsDialogFatButton.SettingsDialogFatButton {
+	background-color: var(--ctp-card);
+}
+
+.FatButton.FatButton.FatButton.DialogButton:hover,
+.SettingsDialogFatButton.SettingsDialogFatButton.SettingsDialogFatButton:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.FatButton.FatButton.FatButton :is(svg, .Label) {
+	color: var(--ctp-fg);
+}
+
+.FatButton.FatButton.FatButton .Details {
+	color: var(--ctp-fg-muted);
+}
+
+.FatButton.FatButton.FatButton.FatButton.Disabled :is(svg, .Label, .Details) {
+	color: var(--ctp-fg-disabled);
+}
+
+/* Friends page — were #fff and #8b929a */
+.FriendsDescription.FriendsDescription.FriendsDescription.FriendsDescription {
+	color: var(--ctp-fg-dim);
+}
+
+/* Notifications page: the "show toast" and "play sound" headings were #fff */
+.NotificationSectionHeader.NotificationSectionHeader .Toggles {
+	color: var(--ctp-fg-dim);
+}
+
+.NotificationGroup.NotificationGroup {
+	border-bottom-color: var(--ctp-border);
+}
+
+/* Was #3b3f48 at 50%, opening onto #23262e */
+.NotificationGroupExpanded.NotificationGroupExpanded {
+	background-color: var(--ctp-card);
+}
+
+.NotificationPrefDetails.NotificationPrefDetails {
+	background-color: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+.NotificationDescription.NotificationDescription {
+	color: var(--ctp-fg);
+}
+
+/* Hairline between groups of settings. The hash is Separator, a name nine other
+ * parts of Steam share — was #fff at 10% */
+._3sUwukdeKdKRTojXu4I3ga._3sUwukdeKdKRTojXu4I3ga {
+	background: var(--ctp-border);
+}
+
+/* Voice page: level meter behind the microphone test — was #3d4450 */
+.MicrophoneTest.MicrophoneTest .VolumeBar {
+	background: var(--ctp-elevated-hover);
+}

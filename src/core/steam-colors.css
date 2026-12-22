@@ -42,18 +42,6 @@
 	color: var(--ctp-brand-fg);
 }
 
-/* Header action button, rgb(25, 153, 255) */
-._2Szzh5sKyGgnLUR870zbDE._1oEwirQksXfZ-3RWWslbAR {
-	background-color: var(--ctp-brand);
-	color: var(--ctp-brand-fg);
-}
-
-/* Header action button in its "live"/success state, rgb(92, 126, 16) */
-._2Szzh5sKyGgnLUR870zbDE._3L1c8C0o_xXzPy26aoLBFd {
-	background-color: var(--ctp-success);
-	color: var(--ctp-brand-fg);
-}
-
 /* Spinner and progress strokes, rgba(202, 228, 251, 0.5) */
 ._3SFRZYIb9Y2q7YsVtB3YKb._3SFRZYIb9Y2q7YsVtB3YKb {
 	stroke: color-mix(in srgb, var(--ctp-brand) 60%, transparent);

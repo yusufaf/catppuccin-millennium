@@ -1,0 +1,187 @@
+/*
+ * Small dialogs that sit on top of the client: activate a product, add a
+ * non-Steam game, backups, system report and the server browser.
+ *
+ * Buttons, fields and text shared by every dialog are in src/core/.
+ */
+
+/* Round option buttons. The dot is an inset ring, so the middle is the
+ * background — were #0e141b, then #fff inside a #1a9fff ring. Hashes because
+ * the pickers in settings use the name RadioButton for something else. */
+._2SNqCkeOL0u8yOzul4tJuI._2SNqCkeOL0u8yOzul4tJuI._2SNqCkeOL0u8yOzul4tJuI {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: inset 0 0 0 1px var(--ctp-border-strong);
+}
+
+.Active ._2SNqCkeOL0u8yOzul4tJuI._2SNqCkeOL0u8yOzul4tJuI._2SNqCkeOL0u8yOzul4tJuI {
+	background-color: var(--ctp-brand-fg);
+	box-shadow: inset 0 0 0 6px var(--ctp-brand);
+}
+
+/* Which cloud save is newer — was #59bf40 */
+.CloudConflictModalContent.CloudConflictModalContent .DialogChoiceDescription .Newer {
+	color: var(--ctp-success);
+}
+
+/* Backups */
+.BackupAppsLocation.BackupAppsLocation {
+	background-color: var(--ctp-card);
+}
+
+.BackupAppsIndicator.BackupAppsIndicator {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Was #1a9fff */
+.BackupAppsBar.BackupAppsBar {
+	background-color: var(--ctp-brand);
+}
+
+/* The hash is Checkmark in the backup dialog — was #59bf40 */
+.AdaZjNmjZyFjebARyeD3d.AdaZjNmjZyFjebARyeD3d {
+	color: var(--ctp-success);
+}
+
+.Exclamation.Exclamation {
+	color: var(--ctp-danger);
+}
+
+/* Reports made of plain text — were #dcdedf on #23262e */
+.DialogBody .DialogBodyText.DialogBodyText :is(.SystemReportContainer, .SteamRuntimeSystemInfoContainer):is(.SystemReportContainer, .SteamRuntimeSystemInfoContainer) .TextContainer.TextContainer {
+	background: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+.DialogBody .DialogBodyText.DialogBodyText :is(.SystemReportContainer, .SteamRuntimeSystemInfoContainer):is(.SystemReportContainer, .SteamRuntimeSystemInfoContainer) .TextContainer.TextContainer .Text {
+	color: var(--ctp-fg);
+}
+
+/* Activate a product — boxes were #0e141b framed in #23262e */
+.ActivateProductHeading.ActivateProductHeading,
+.ProductActivationInfoContainer.ProductActivationInfoContainer .InfoExampleHeader,
+.ProductActivationInfoContainerDesktop.ProductActivationInfoContainerDesktop .InfoExampleHeader,
+.CodeInput.CodeInput {
+	color: var(--ctp-fg);
+}
+
+.ProductActivationInfoContainer.ProductActivationInfoContainer .InfoExample,
+.ProductActivationInfoContainerDesktop.ProductActivationInfoContainerDesktop .InfoExample {
+	color: var(--ctp-fg-dim);
+}
+
+.SSAPopupContainer.SSAPopupContainer .SSAContainer,
+.ProductActivationInfoContainer.ProductActivationInfoContainer,
+.ActivateResultContainer.ActivateResultContainer {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+}
+
+/* Were #1a9fff */
+.ProductName.ProductName,
+._8Uz6LLW9xjRoUVI56xELt._8Uz6LLW9xjRoUVI56xELt {
+	color: var(--ctp-brand);
+}
+
+.InfoIconContainer.InfoIconContainer.InfoIconContainer:is(:hover, .gpfocus),
+.gpfocus .InfoIconContainer.InfoIconContainer.InfoIconContainer {
+	background: var(--ctp-elevated-hover);
+}
+
+.InfoIconContainer.InfoIconContainer.InfoIconContainer:hover ._8Uz6LLW9xjRoUVI56xELt {
+	color: var(--ctp-fg);
+}
+
+/* Close button in a dialog heading. The hash is CloseButtonContainer. */
+._2CKq4dAZDTlb7svd2NHxi6._2CKq4dAZDTlb7svd2NHxi6._2CKq4dAZDTlb7svd2NHxi6 {
+	color: var(--ctp-fg-muted);
+}
+
+._2CKq4dAZDTlb7svd2NHxi6._2CKq4dAZDTlb7svd2NHxi6._2CKq4dAZDTlb7svd2NHxi6:is(:hover, .gpfocus),
+.gpfocus ._2CKq4dAZDTlb7svd2NHxi6._2CKq4dAZDTlb7svd2NHxi6._2CKq4dAZDTlb7svd2NHxi6 {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Was #000 on orange */
+.LanguageBetaTag.LanguageBetaTag {
+	background-color: var(--ctp-warning-bg);
+	color: var(--ctp-fg);
+}
+
+/* Add a non-Steam game */
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .Header {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+}
+
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .Header :is(.AppName, .ExePath):hover {
+	color: var(--ctp-fg);
+}
+
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .GameList,
+.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .GameRow:hover {
+	background-color: var(--ctp-elevated);
+}
+
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .GameRow .AppName {
+	color: var(--ctp-fg);
+}
+
+/* Was #dcdedf at half opacity, which Steam sets separately */
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .GameRow .ExePath {
+	color: var(--ctp-fg-dim);
+	opacity: 1;
+}
+
+/* Server browser */
+.ServerBrowserDialog.ServerBrowserDialog .DialogButton.DialogButton svg {
+	color: inherit;
+}
+
+/* Tabs and filters that are switched on — were #67707b */
+.ServerBrowserDialog.ServerBrowserDialog.ServerBrowserDialog .DialogBody :is(.SwitchTabButton, .ToggleShowFilterDetailsButton).Selected.Selected {
+	background: var(--ctp-elevated-active);
+	color: var(--ctp-fg);
+}
+
+/* Was #1a9fff */
+.ServerBrowserDialog.ServerBrowserDialog.ServerBrowserDialog .DialogBody .SearchButton.SearchButton:is(.SearchActive, .NewSearchButton),
+.ServerBrowserDialog.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ConnectButton.ConnectButton:not(.Disabled) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList :is(.ServerListHeaderCtr, .ColumnResizer, .SelectColumnsButton) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-muted);
+}
+
+.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList .SelectColumnsButton:hover {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList .ColumnResizer span {
+	border-inline-start-color: var(--ctp-border-strong);
+}
+
+.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList :is(.ServerListHeaderSort:hover, .ServerListHeaderCell.CurrentSortCol) {
+	color: var(--ctp-fg);
+}
+
+.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList .ServerRow:hover {
+	background: var(--ctp-elevated);
+}
+
+/* Was a fade of #1aa0ff into #23262e */
+.ServerBrowserDialog.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList .SelectedRow,
+.ServerBrowserDialog.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList .SelectedRow:hover {
+	background: color-mix(in srgb, var(--ctp-brand) 25%, var(--ctp-bg-alt));
+	color: var(--ctp-fg);
+}

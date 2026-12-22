@@ -33,9 +33,20 @@
 	font-weight: 600;
 }
 
-.DialogButton.DialogButton.Primary:hover {
+/* Steam draws these as a gradient of #47bfff into #1a44c2, over any color */
+.DialogButton.DialogButton.DialogButton.DialogButton.DialogButton.Primary {
+	background-image: none;
+}
+
+.DialogButton.DialogButton.DialogButton.Primary:is(:hover, .gpfocus) {
 	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
 	filter: brightness(1.1);
+}
+
+.DialogButton.DialogButton.Primary:is(.Disabled, :disabled) {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled);
 }
 
 /* Destructive actions */
@@ -187,6 +198,34 @@ html .DialogDropDown:where(:hover:not(.Disabled)) {
 
 .Toggle.Toggle .ToggleSwitch.Off {
 	background-color: var(--ctp-divider);
+}
+
+/* A row of options where one is picked, as in the display size setting. Was
+ * #b8bcbf on #2a2e36, with the picked one #fff on a #1a9fff gradient. */
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg-muted);
+	text-shadow: none;
+}
+
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton:not(.Disabled):hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton.RadioButton.Active {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton.RadioButton.Active.Disabled {
+	background: var(--ctp-elevated-active);
+	color: var(--ctp-fg);
+}
+
+/* Hairline between two options — was #3d4450 */
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton:not(.Active) + .RadioButton:not(.Active)::before {
+	background-color: var(--ctp-border);
 }
 
 /* Sliders. Steam reads the filled part from this variable — was #1a9fff on a
