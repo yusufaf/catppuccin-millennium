@@ -440,7 +440,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 	box-shadow: none;
 }
 
-.voicestatusIcon.voicestatusIcon:is(.voiceStatusMic, .voiceStatusOutput) {
+.voicestatusIcon.voicestatusIcon.voicestatusIcon:is(.voiceStatusMic, .voiceStatusOutput) {
 	color: var(--ctp-danger);
 }
 
@@ -498,7 +498,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 /* Text chat of a voice channel, floating over the member list — was #2e2f35
  * under a #5f6974 title */
 .VoiceRoomChatHistory.VoiceRoomChatHistory,
-.VoiceRoomChatHistory.VoiceRoomChatHistory:is(.chatWindow-anim-appear-active, .chatWindow-anim-enter-active, .chatWindow-anim-exit) {
+.VoiceRoomChatHistory.VoiceRoomChatHistory.VoiceRoomChatHistory:is(.chatWindow-anim-appear-active, .chatWindow-anim-enter-active, .chatWindow-anim-exit) {
 	background-color: color-mix(in srgb, var(--ctp-bg-deep) 55%, transparent);
 }
 

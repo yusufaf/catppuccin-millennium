@@ -802,12 +802,12 @@ span.mention.mention.me {
 	stroke: var(--ctp-fg);
 }
 
-.chatSubmitButton.chatSubmitButton:not(.disabled):is(:focus, :hover) .SVGIcon_VoiceRoom {
+.chatSubmitButton.chatSubmitButton.chatSubmitButton:not(.disabled):is(:focus, :hover) .SVGIcon_VoiceRoom {
 	fill: transparent;
 	stroke: var(--ctp-ready);
 }
 
-.chatSubmitButton.chatSubmitButton:not(.disabled):is(:focus, :hover) .SVGIcon_VoiceRoom .AudioLines {
+.chatSubmitButton.chatSubmitButton.chatSubmitButton:not(.disabled):is(:focus, :hover) .SVGIcon_VoiceRoom .AudioLines {
 	fill: var(--ctp-ready);
 }
 
