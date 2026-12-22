@@ -235,3 +235,18 @@
 .SecondaryMessage.SecondaryMessage {
 	color: var(--ctp-fg);
 }
+
+/* Banner across the client — was #fff on #1a9fff, or on #c15755 for an error */
+.Alert.Alert {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.Alert.Alert.Error {
+	background-color: var(--ctp-danger);
+}
+
+.Alert.Alert .AlertButton,
+.Alert.Alert .AlertButton:not(.Disabled):hover {
+	color: inherit;
+}

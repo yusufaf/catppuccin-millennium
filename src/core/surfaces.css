@@ -9,8 +9,29 @@
 
 .DialogContent.DialogContent,
 .DialogContent_InnerWidth.DialogContent_InnerWidth {
-	background-color: var(--ctp-bg);
+	background: var(--ctp-bg);
 	color: var(--ctp-fg);
+}
+
+/* Line along the top of a dialog — was #00ccff into #3366ff */
+.ModalPosition_TopBar.ModalPosition_TopBar {
+	background: var(--ctp-brand);
+}
+
+.Destructive.Destructive .ModalPosition_TopBar.ModalPosition_TopBar {
+	background: var(--ctp-danger);
+}
+
+.ModalPosition_Content.ModalPosition_Content {
+	color: var(--ctp-fg-dim);
+}
+
+.ModalPosition_Dismiss.ModalPosition_Dismiss .closeButton {
+	--dialog-dismiss-icon-stroke: var(--ctp-fg-dim);
+}
+
+.ModalPosition_Dismiss.ModalPosition_Dismiss .closeButton:hover {
+	--dialog-dismiss-icon-stroke: var(--ctp-fg);
 }
 
 .DialogBody.DialogBody {
@@ -47,4 +68,19 @@
 /* Separators Steam draws as thin panels or hairlines */
 .DialogControlsSection.DialogControlsSection + .DialogControlsSection.DialogControlsSection {
 	border-top-color: var(--ctp-border);
+}
+
+/* Rules and rows inside dialogs — were gradients of #393e47 and #383d45 */
+.DialogHBar.DialogHBar {
+	background: var(--ctp-border);
+}
+
+._DialogRow._DialogRow._DialogRowBackground,
+.DialogSpanningTable.DialogSpanningTable:is(.BannedUsersTable, .InvitedUsersTable) tr.hoverRow,
+.DialogSpanningTable.DialogSpanningTable.InviteLinksTable tbody tr {
+	background: var(--ctp-card);
+}
+
+.DialogSpanningTable.DialogSpanningTable.DialogSpanningTable tr.hoverRow:hover {
+	background: var(--ctp-elevated);
 }

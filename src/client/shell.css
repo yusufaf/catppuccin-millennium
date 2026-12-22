@@ -160,6 +160,12 @@
 	color: var(--ctp-brand);
 }
 
+/* While in a game — was #c2ffb3 on #5c7e10 at 50% */
+.AccountMenu.AccountMenu.AccountMenu.ingame {
+	background-color: color-mix(in srgb, var(--ctp-success) 25%, var(--ctp-elevated));
+	color: var(--ctp-fg);
+}
+
 .AccountMenu.AccountMenu .WalletBalance {
 	color: var(--ctp-fg-muted);
 }
@@ -283,6 +289,32 @@
 
 .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem .PageListItem_Icon {
 	color: inherit;
+}
+
+/* Entries in the titlebar's own menus, on top of the shared menu styles. Hashes
+ * are MenuItem, Item and Separator — were #dcdedf, #3d4450 on #dcdedf, #67707b */
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn {
+	color: var(--ctp-fg);
+}
+
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_ {
+	border-bottom-color: var(--ctp-border-strong);
+}
+
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn:is(.disabled, .Disabled) {
+	color: var(--ctp-fg-disabled);
+}
+
+/* The settings page just clicked — was #fff on a fade of #1a9fff */
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem:focus {
+	background: var(--ctp-elevated);
+	border-inline-start-color: var(--ctp-brand);
+	color: var(--ctp-fg);
 }
 
 /* Tooltips */

@@ -68,6 +68,8 @@
 	/* Behind a warning. A tint rather than the full color, because no single text
 	 * color is readable on yellow in both light and dark flavors. */
 	--ctp-warning-bg: color-mix(in srgb, var(--ctp-warning) 25%, var(--ctp-bg));
+	/* Warning text on the page, pulled toward the text color for Latte */
+	--ctp-warning-fg: color-mix(in srgb, var(--ctp-warning) 45%, var(--ctp-fg));
 
 	/* Shape — kept as tokens so a slider condition can drive them later */
 	--ctp-radius-sm: 4px;

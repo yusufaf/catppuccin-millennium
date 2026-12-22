@@ -31,7 +31,7 @@ const SURFACES = {
 	'Context and dropdown menus': ['ContextMenuPopup', 'DialogDropDownMenu_Item', 'MenuWrapper'],
 	'Main and account menus, titlebar': ['SuperNavMenu', 'RootMenuBar', 'AccountMenuPopup', 'TitleBarControls'],
 	'Toasts and notification tray': ['StandardTemplateContainer', 'DesktopToastPopup', 'PatchNotesLink'],
-	'Downloads': ['DownloadsPage', 'BottomBarContainer', 'BandwidthInputWrapper'],
+	'Downloads': ['DownloadsPage', 'GraphAndStats', 'BottomBarContainer', 'BandwidthInputWrapper'],
 	'Storage manager': ['ContentManagement', 'CreateShortcuts'],
 	'Small dialogs': ['ActivateProductDialog', 'AddNonSteamGameDialog', 'BackupAppsDialog', 'ServerBrowserDialog', 'MoveAppsDialog', 'CloudConflictModalContent', 'SystemReportDialog', 'LicensesDialog'],
 	'Library sidebar and search': ['ViewFiltersBar', 'AdvancedSearchPane', 'GameListHomeAndSearch', 'ShowingSearch', 'CloudOutOfDate', 'SectionHeaderContent'],

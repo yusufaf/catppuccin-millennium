@@ -139,6 +139,15 @@
 	opacity: 1;
 }
 
+/* The hash is DialogBodyText here — was #b8bcbf */
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .Xdr35d96Gm9KXkUcxmFnK {
+	color: var(--ctp-fg-dim);
+}
+
+.AddNonSteamGameDialogContent.AddNonSteamGameDialogContent .GameRow .DialogCheckbox.DialogCheckbox {
+	border-color: var(--ctp-border-strong);
+}
+
 /* Server browser */
 .ServerBrowserDialog.ServerBrowserDialog .DialogButton.DialogButton svg {
 	color: inherit;
@@ -184,4 +193,92 @@
 .ServerBrowserDialog.ServerBrowserDialog.ServerBrowserDialog .DialogBody .ServerTabPane .ServerList .SelectedRow:hover {
 	background: color-mix(in srgb, var(--ctp-brand) 25%, var(--ctp-bg-alt));
 	color: var(--ctp-fg);
+}
+
+/* Players on a server. Hashes are DescriptionText, StatusText and AvatarAndName
+ * — were #b8bcbf and #dcdedf */
+.PlayersDialog.PlayersDialog ._2YQGbvgjzxYmACl2lUK0mG {
+	color: var(--ctp-fg-dim);
+}
+
+.PlayersDialog.PlayersDialog :is(._1Z8gkDy_OHZvAsWnkIu7MN:not(.Blocked), ._1N2zM_9rkWAnULKER9yxLN) {
+	color: var(--ctp-fg);
+}
+
+.PlayersDialog.PlayersDialog ._1Z8gkDy_OHZvAsWnkIu7MN.Blocked {
+	color: var(--ctp-danger);
+}
+
+.PlayersList.PlayersList {
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.PlayersListBody.PlayersListBody {
+	background: var(--ctp-bg-alt);
+}
+
+.PlayersListHeaderCtr.PlayersListHeaderCtr,
+.PlayersListHeaderRow.PlayersListHeaderRow .ColumnResizer {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border-strong);
+}
+
+.PlayersListHeaderRow.PlayersListHeaderRow :is(.PlayersListHeaderColumn:hover, .PlayersListHeaderCell.CurrentSortCol) {
+	color: var(--ctp-fg);
+}
+
+/* Hardware survey — boxes were #23262e framed in #0e141b */
+.HardwareSurveyDialog.HardwareSurveyDialog ._2TaU1qJcGZu77jX5M0E6V4,
+.HardwareSurveyDialog.HardwareSurveyDialog.Desktop .HardwareSurveySections h3 {
+	color: var(--ctp-fg);
+}
+
+.HardwareSurveyDialog.HardwareSurveyDialog.Desktop .HardwareSurveySections {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.HardwareSurveyDialog.HardwareSurveyDialog.Desktop .HardwareSurveySections .HardwareSurveySection {
+	color: var(--ctp-fg-muted);
+}
+
+/* Acting on several games at once. Hashes are Title, ActionButton and
+ * CancelButton — box was #2a2e38, buttons #1a9fff and #3d4450 */
+.MultiSelectActionDialogContainer.MultiSelectActionDialogContainer,
+.MultiSelectActionDialogContainer.MultiSelectActionDialogContainer .DialogCarrot {
+	background: var(--ctp-elevated);
+}
+
+.MultiSelectActionDialogContainer.MultiSelectActionDialogContainer .YZrEIVJMwK_1XhBbqQ3fg {
+	color: var(--ctp-fg);
+}
+
+.MultiSelectActionDialogContainer.MultiSelectActionDialogContainer .SkippedItemText {
+	color: var(--ctp-warning-fg);
+}
+
+.MultiSelectActionDialogContainer.MultiSelectActionDialogContainer .ButtonRow ._1vrXP23Jvmwoj70Yk81cnc {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.MultiSelectActionDialogContainer.MultiSelectActionDialogContainer .ButtonRow .rYp_PTAXV9D7Jc5c756Re {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Notice over the library after an update — was a gradient over #25282e */
+.ExplanationDialog.ExplanationDialog {
+	background: var(--ctp-bg);
+	border-color: var(--ctp-border);
+}
+
+.ExplanationDialog.ExplanationDialog .ExplanationTitle {
+	color: var(--ctp-fg);
+}
+
+.ExplanationDialog.ExplanationDialog .ExplanationBody {
+	color: var(--ctp-fg-dim);
 }

@@ -85,7 +85,61 @@
 	background: var(--ctp-border);
 }
 
-/* Voice page: level meter behind the microphone test — was #3d4450 */
-.MicrophoneTest.MicrophoneTest .VolumeBar {
+/* Buttons on the notifications page — text was #1a9fff on #3b3f48 at 50% */
+.NotificationSection.NotificationSection button.DialogButton.DialogButton {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-brand);
+}
+
+.NotificationSection.NotificationSection button.DialogButton.DialogButton:hover {
 	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Connection state — were #59bf40, #ffc82c and #ad66bb. The hash is
+ * NetworkWarning on this page. */
+.StatusConnected.StatusConnected {
+	color: var(--ctp-success);
+}
+
+.StatusDisconnected.StatusDisconnected,
+._2qSRIwP8JPNTWgs2NKCe2u._2qSRIwP8JPNTWgs2NKCe2u {
+	color: var(--ctp-warning-fg);
+}
+
+.StatusOfflineMode.StatusOfflineMode {
+	color: var(--ctp-fg-dim);
+}
+
+/* An open support alert — was #de3618 at 15%, its button #8a220f */
+._3AB0rTPFr7ZY33tvnKJDm4._3AB0rTPFr7ZY33tvnKJDm4 {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg));
+}
+
+._3AB0rTPFr7ZY33tvnKJDm4._3AB0rTPFr7ZY33tvnKJDm4 .DialogButton.DialogButton._DialogLayout.Secondary {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+._3AB0rTPFr7ZY33tvnKJDm4._3AB0rTPFr7ZY33tvnKJDm4 .DialogButton.DialogButton._DialogLayout.Secondary svg {
+	color: var(--ctp-danger);
+}
+
+.RewardsDisclaimer.RewardsDisclaimer {
+	color: var(--ctp-fg-muted);
+}
+
+/* Preview of the overlay's tabs — was #171d25 */
+.OverlayTabSetting.OverlayTabSetting {
+	background-color: var(--ctp-bg-alt);
+}
+
+/* Voice page: level meter for the microphone test — was #3d4450 */
+.MicrophoneTest.MicrophoneTest .VolumeBar.VolumeBar {
+	background: var(--ctp-elevated-hover);
+}
+
+/* Link to a help page. The hash is LearnMore — was #dcdedf */
+a._1ApAAvLebqhw20EWJ8lPQD._1ApAAvLebqhw20EWJ8lPQD {
+	color: var(--ctp-link);
 }

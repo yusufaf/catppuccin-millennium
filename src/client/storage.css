@@ -30,7 +30,8 @@
 }
 
 .InstallFolder.InstallFolder .FolderInfo svg,
-.InstallDropdownOption.InstallDropdownOption .DriveName svg {
+._2Kd9iR6ekFY-._2Kd9iR6ekFY- .FolderInfo svg,
+.InstallDropdownOption.InstallDropdownOption.InstallDropdownOption .DriveName.DriveName svg {
 	color: var(--ctp-warning);
 }
 
@@ -157,6 +158,37 @@
 .AppsGrid.AppsGrid .AppBodyLeft .AppInfo .SpecialSectionText:hover,
 .AppsGrid.AppsGrid .AppBodyRight .AppSize:hover {
 	color: var(--ctp-fg);
+}
+
+/* The box beside each game — was #3d4450, then #67707b and #fff */
+.AppsGrid.AppsGrid .DialogCheckbox.DialogCheckbox.DialogCheckbox {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* What the list is sorted by — was #fff, on #3d4450 when hovered */
+.AppsGrid.AppsGrid .SortingDropDownControlButton.SortingDropDownControlButton {
+	color: var(--ctp-fg-muted);
+}
+
+.AppsGrid.AppsGrid .SortingDropDownControlButton.SortingDropDownControlButton:is(:hover, :active, :focus) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Move and uninstall. The hash is ActionButton — were #67707b on #3b3f48 at
+ * 50%, and #fff on #3c4858 once something is picked */
+.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.DialogButton {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg-disabled);
+}
+
+.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.DialogButton.ActionButtonActive {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.DialogButton.ActionButtonActive:hover {
+	background-color: var(--ctp-elevated-hover);
 }
 
 /* Was #3d4450, and #67707b when hovered */
