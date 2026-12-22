@@ -1,0 +1,426 @@
+/*
+ * The downloads page, and the status bar along the bottom of the main window.
+ * Hashes stand in for SectionTitle, Section, PatchNotes and TopBar, names that
+ * other parts of Steam share. Three short hashes have no other name at all:
+ * SEwV3YKvrP0- is a connected PC, _8H5XC8-ywT8- a disabled page, and
+ * jikz7sYbM-k- the play button of a finished download.
+ */
+
+/* Was a gradient of #3d4450 into #23262e */
+.DownloadsPage.DownloadsPage {
+	background: var(--ctp-bg);
+}
+
+/* Section headings and their hairlines — were #fff, #8b929a and #67707b at 30% */
+.qq2xItSXjpCsNrcxyPJtO.qq2xItSXjpCsNrcxyPJtO,
+.qq2xItSXjpCsNrcxyPJtO.qq2xItSXjpCsNrcxyPJtO .TitleAndCount .Title,
+.SectionJumpBar.SectionJumpBar .TitleAndCount .Title {
+	color: var(--ctp-fg);
+}
+
+.qq2xItSXjpCsNrcxyPJtO.qq2xItSXjpCsNrcxyPJtO .Count {
+	color: var(--ctp-fg-dim);
+}
+
+.qq2xItSXjpCsNrcxyPJtO.qq2xItSXjpCsNrcxyPJtO .Rule,
+.SectionDivider.SectionDivider {
+	background-color: var(--ctp-border);
+}
+
+/* Bar that jumps to a section out of view — was #3c4858 */
+.SectionJumpBar.SectionJumpBar {
+	background-color: var(--ctp-elevated);
+	border-top-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+.SectionJumpBar.SectionJumpBar .View {
+	color: var(--ctp-brand);
+}
+
+/* Rows. The running download sits lower than the rest — was #0e141b */
+.SectionItem.SectionItem.Active,
+._3Mbhnlk1Go2j8yCdjthzc7._3Mbhnlk1Go2j8yCdjthzc7.Active.Empty,
+._3Mbhnlk1Go2j8yCdjthzc7._3Mbhnlk1Go2j8yCdjthzc7.Active.Empty .RightSection {
+	background-color: var(--ctp-bg-alt);
+}
+
+/* Was #3d4450 */
+.SectionItem.SectionItem:is(:hover, .Dragging),
+.SectionItemWrapper.SectionItemWrapper.gpfocus:not(.Autofocused) .SectionItem.SectionItem.Active {
+	background-color: var(--ctp-elevated);
+}
+
+.SectionItem.SectionItem .Name,
+.SectionItemStatus.SectionItemStatus :is(.Progress, .StartTime) {
+	color: var(--ctp-fg);
+}
+
+/* Details beside a name — were #8b929a and #67707b */
+.SectionItem.SectionItem :is(.DragHandle, .Name .ContentType, .DownloadTimeRemaining):is(.DragHandle, .ContentType, .DownloadTimeRemaining),
+.DownloadSectionActiveItem.DownloadSectionActiveItem .DownloadTimeRemaining.DownloadTimeRemaining.DownloadTimeRemaining,
+.SectionItemStatus.SectionItemStatus,
+.SectionItemStatus.SectionItemStatus .State .InProgress,
+.ProgressDetails.ProgressDetails,
+.ProgressDetails.ProgressDetails .Value,
+.ContentTypes.ContentTypes,
+.ContentType.ContentType,
+.AutoUpdateHours.AutoUpdateHours,
+.AutoUpdateSettings.AutoUpdateSettings,
+.Throttle.Throttle,
+.Throttle.Throttle .ThrottleValue,
+.Throttle.Throttle.NoThrottleLink:hover .ThrottleValue {
+	color: var(--ctp-fg-dim);
+}
+
+.ProgressDetails.ProgressDetails .Value.InProgress,
+.ContentTypes.ContentTypes.Expanded,
+.ContentType.ContentType.Highlight,
+.AutoUpdateHours.AutoUpdateHours .UpdateHours,
+.AutoUpdateSettings.AutoUpdateSettings:hover {
+	color: var(--ctp-fg);
+}
+
+/* Was #59bf40 */
+.ContentType.ContentType .Icon.Check {
+	color: var(--ctp-success);
+}
+
+.ContentTypeTooltip.ContentTypeTooltip {
+	background-color: var(--ctp-bg-deep);
+}
+
+.SectionItemStatus.SectionItemStatus .State.Error {
+	color: var(--ctp-danger);
+}
+
+/* Links — were #1a9fff, and #99d4ff when hovered */
+._3kXEpnxa2qb5znYMSbKT0p._3kXEpnxa2qb5znYMSbKT0p._3kXEpnxa2qb5znYMSbKT0p,
+.Throttle.Throttle:not(.NoThrottleLink):hover .ThrottleValue.ThrottleValue,
+.AutoUpdateHours.AutoUpdateHours.IsViewingLocalClient:is(:hover, :active) .UpdateHours,
+.AutoUpdateHours.AutoUpdateHours.IsViewingLocalClient:hover.NoHours {
+	color: var(--ctp-link);
+}
+
+._3kXEpnxa2qb5znYMSbKT0p._3kXEpnxa2qb5znYMSbKT0p._3kXEpnxa2qb5znYMSbKT0p:hover {
+	color: var(--ctp-fg);
+}
+
+/* Progress bars. Network and disk are told apart by color — were #1a9fff at 50%
+ * and #59bf40, over #3d4450 */
+.SectionItemStatus.SectionItemStatus .ProgressBar.ProgressBar {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.SectionItemStatus.SectionItemStatus .ProgressBar.ProgressBar div {
+	background-color: var(--ctp-brand);
+}
+
+.SectionItemStatus.SectionItemStatus .ProgressBar.ProgressBar.Network div {
+	background-color: color-mix(in srgb, var(--ctp-brand) 50%, var(--ctp-elevated-hover));
+}
+
+.SectionItemStatus.SectionItemStatus .ProgressBar.ProgressBar.Disk div {
+	background-color: var(--ctp-success);
+}
+
+.SectionItemStatus.SectionItemStatus .ProgressBar.ProgressBar.NotActive {
+	--downloads-paused-fill: var(--ctp-divider);
+}
+
+.SectionItem.SectionItem:hover .ProgressBar.ProgressBar.ProgressBar {
+	background-color: var(--ctp-elevated-active);
+}
+
+.ActiveItemProgressBar.ActiveItemProgressBar :is(.Icon, ._3a973VY2X3US_cZqA9ZgNF) {
+	color: var(--ctp-fg);
+}
+
+/* Pause and resume — was #fff on the shared button color */
+.PauseResumeButton.PauseResumeButton.PauseResumeButton.PauseResumeButton.PauseResumeButton {
+	color: var(--ctp-fg);
+}
+
+/* Buttons in a row. The hash is Button — were #fff on #3d4450, lighter as the
+ * row and then the button is hovered */
+.SectionItem.SectionItem ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi.DialogButton {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.SectionItem.SectionItem:hover ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi.DialogButton {
+	background: var(--ctp-elevated-hover);
+}
+
+.SectionItem.SectionItem:hover ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:hover {
+	background: var(--ctp-elevated-active);
+}
+
+/* Pause or resume, on the running download — was #0056d6 into #1a9fff */
+.SectionItem.SectionItem.Active ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled:not(.RemoveFromQueue) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.SectionItem.SectionItem.Active ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled:not(.RemoveFromQueue):hover {
+	filter: brightness(1.1);
+}
+
+/* Were #3d4450, and #67707b when hovered. The hash is Button in the header. */
+.RemoveAllButton.RemoveAllButton.RemoveAllButton.RemoveAllButton.RemoveAllButton.DialogButton,
+._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC.DialogButton {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.RemoveAllButton.RemoveAllButton.RemoveAllButton.RemoveAllButton.RemoveAllButton.DialogButton:hover,
+._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC._3Tfp8-wTAttW3WVa_X9JVC.DialogButton:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+/* Play button of a finished download while its row is focused — was #59bf40 */
+.SectionItemWrapper.SectionItemWrapper.gpfocus .SectionItem .jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-,
+.SectionItemWrapper.SectionItemWrapper.gpfocus .SectionItem .jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k- .ButtonText {
+	background: var(--ctp-success);
+	color: var(--ctp-brand-fg);
+}
+
+.SectionItemWrapper.SectionItemWrapper.gpfocus .SectionItem .jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-.jikz7sYbM-k-::after {
+	background: none;
+}
+
+.SectionItemWrapper.SectionItemWrapper.gpfocus .SectionItem .DialogButton.DialogButton.DialogButton svg {
+	color: inherit;
+}
+
+/* Reordering the queue — was a #1e90ff outline over a blue gradient */
+.SectionList.SectionList.SectionList.SectionList.DropOption {
+	border-color: var(--ctp-brand);
+}
+
+.SectionList.SectionList.SectionList.SectionList.DropOption.DragOver {
+	background: color-mix(in srgb, var(--ctp-brand) 20%, var(--ctp-bg));
+	border-color: var(--ctp-brand);
+}
+
+.DownloadSectionActiveItem.DownloadSectionActiveItem:hover .HoverRing,
+._3Mbhnlk1Go2j8yCdjthzc7._3Mbhnlk1Go2j8yCdjthzc7.Active.gpfocuswithin .SectionList.SectionList {
+	border-color: var(--ctp-elevated-hover);
+}
+
+.DropOption.DropOption .DownloadSectionActiveItem .HoverRing {
+	border-color: var(--ctp-brand);
+}
+
+/* The running download shows the game's own artwork behind it, so its text and
+ * shading are left as Steam draws them. */
+.DownloadSectionActiveItem.DownloadSectionActiveItem .GameIconAndName .DownloadGameIcon {
+	border-color: var(--ctp-border);
+}
+
+/* Header: usage figures and their legend. Hashes stand in for Status, Stat,
+ * Network and Disk — were #fff, #8b929a and #b8bcbf */
+.StatsPanel.StatsPanel ._3BdWqJYvZfTohY-twD2i6Q,
+.Figure.Figure.Figure,
+.LanPeer.LanPeer .LanPeerHostName {
+	color: var(--ctp-fg);
+}
+
+._5TdA4FjU9OYsTIaHzloD._5TdA4FjU9OYsTIaHzloD,
+.LegendText.LegendText.LegendText,
+.LanPeer.LanPeer {
+	color: var(--ctp-fg-dim);
+}
+
+.LanPeer.LanPeer:hover .LanPeerHostName {
+	color: var(--ctp-brand);
+}
+
+/* Same two colors as the progress bars — were #1a9fff and #59bf40 */
+:is(.LegendRow, .DownloadGraphLegend):is(.LegendRow, .DownloadGraphLegend) ._33jqEbo2sBXJZ08w9BkdEM svg {
+	color: var(--ctp-brand);
+}
+
+:is(.LegendRow, .DownloadGraphLegend):is(.LegendRow, .DownloadGraphLegend) ._1QHr4A7EN2DgQfJIdu3rTh {
+	background-color: var(--ctp-success);
+}
+
+.GraphBarWrapper.GraphBarWrapper.GraphBarWrapper,
+.GraphBarDownload.GraphBarDownload.GraphBarDownload {
+	color: color-mix(in srgb, var(--ctp-brand) 50%, transparent);
+}
+
+/* Sending to another PC. Grey, so no accent can match it — was #5340a6 */
+.GraphBarUpload.GraphBarUpload.GraphBarUpload {
+	color: color-mix(in srgb, var(--ctp-fg-dim) 80%, transparent);
+}
+
+.GraphBarWrapper.GraphBarWrapper.GraphBarWrapper:hover .GraphBar.GraphBar {
+	color: color-mix(in srgb, var(--ctp-fg) 50%, transparent);
+}
+
+.GraphBarWrapper.GraphBarWrapper.GraphBarWrapper:hover .DiskPoint.DiskPoint {
+	color: var(--ctp-fg);
+}
+
+.GraphLine.GraphLine.GraphLine {
+	stroke: var(--ctp-success);
+}
+
+/* Fades the graph and the artwork into the header. The hash is Gradient — were
+ * #0e141b, and #0056d6 over the artwork */
+._1BxZDLT8KveuJzn-1q4NTP._1BxZDLT8KveuJzn-1q4NTP .RfMM3QjbVZCURuo5YTHWD {
+	background-image: linear-gradient(90deg, var(--ctp-bg-alt) 35%, transparent 55%);
+}
+
+.HeroAndLogo.HeroAndLogo .HeroContainer .HeroGradient {
+	background: linear-gradient(90deg, transparent 15%, var(--ctp-bg-alt) 90%);
+}
+
+/* Glow while nothing is downloading — was #0056d6 into #1a9fff */
+.HeroAndLogo.HeroAndLogo.Empty {
+	background: var(--ctp-brand);
+}
+
+/* Line along the top — was #00ccff into #3366ff */
+.SEmVpmXrYVl3OxL1sDFTg.SEmVpmXrYVl3OxL1sDFTg {
+	background: var(--ctp-brand);
+}
+
+/* Downloading from another PC on the network — was #1a9fff */
+.LocalNetworkTransferBar.LocalNetworkTransferBar,
+.LocalNetworkTransferBar.LocalNetworkTransferBar :is(.LocalNetworkTransferText, .LocalNetworkTransferHostName, .LocalNetworkTransferStop) {
+	color: var(--ctp-brand-fg);
+}
+
+.LocalNetworkTransferBar.LocalNetworkTransferBar {
+	background: var(--ctp-brand);
+}
+
+/* Picking which PC to manage — was a gradient of #47bfff into #1a44c2, green
+ * once connected */
+.DownloadsPage.DownloadsPage.DownloadsPage .RemoteClientDownloadsSelector .RemoteClientDropDownContainer.RemoteClientDropDownContainer {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.DownloadsPage.DownloadsPage.DownloadsPage .RemoteClientDownloadsSelector.SEwV3YKvrP0- .RemoteClientDropDownContainer.RemoteClientDropDownContainer {
+	background: var(--ctp-success);
+}
+
+._8H5XC8-ywT8- > .DownloadsPage.DownloadsPage.DownloadsPage .RemoteClientDownloadsSelector .RemoteClientDropDownContainer.RemoteClientDropDownContainer {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled);
+}
+
+.DownloadsPage.DownloadsPage.DownloadsPage .RemoteClientDownloadsSelector .RemoteClientDropDownContainer.RemoteClientDropDownContainer.RemoteClientDropDownContainer::after {
+	background: none;
+}
+
+.DownloadsPage.DownloadsPage.DownloadsPage .RemoteClientDownloadsSelector .RemoteClientDropDownContainer.RemoteClientDropDownContainer.RemoteClientDropDownContainer :is(svg, .ButtonText) {
+	color: inherit;
+	fill: currentcolor;
+}
+
+.RemoteClientDropDownArrow.RemoteClientDropDownArrow svg {
+	fill: currentcolor;
+}
+
+.DownloadsPage.DownloadsPage .RemoteClientManagementBackground {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.ManagingRemoteClientName.ManagingRemoteClientName {
+	color: var(--ctp-link);
+}
+
+.ManagingRemoteClientName.ManagingRemoteClientName.SEwV3YKvrP0- {
+	color: var(--ctp-success);
+}
+
+/* Download settings: update schedule and the per-game exceptions */
+.AppUpdateOverrideManagement.AppUpdateOverrideManagement,
+.AppUpdateOverrideManagement.AppUpdateOverrideManagement :is(.Title, .CurrentSetting),
+.BandwidthInputField.BandwidthInputField {
+	color: var(--ctp-fg);
+}
+
+.AppUpdateOverrideManagement.AppUpdateOverrideManagement .Description,
+.DownloadBody.DownloadBody .LastGamePlayed {
+	color: var(--ctp-fg-muted);
+}
+
+.AppsGrid.AppsGrid .AppsListCtn {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.AppsGrid.AppsGrid :is(.AppRow, .AppName) {
+	color: var(--ctp-fg);
+}
+
+.AppsGrid.AppsGrid .AppSeparator {
+	background-color: var(--ctp-border);
+}
+
+.DownloadBody.DownloadBody .ExceptionButton.ExceptionButton {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.DownloadBody.DownloadBody .ExceptionButton.ExceptionButton:hover {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* Was #ff5500 */
+.ServiceRepairWarning.ServiceRepairWarning {
+	color: var(--ctp-danger);
+}
+
+/* Status bar — text was #fff at 80%, icons #67707b, line of progress #1a9fff
+ * over #000 */
+.DownloadStatusContent.DownloadStatusContent,
+.DownloadStatusContent.DownloadStatusContent:hover .ProgressBarWrapper .StatusLine.StatusLine {
+	color: var(--ctp-fg);
+}
+
+.DownloadStatusContent.DownloadStatusContent :is(.Status, .Icon),
+:is(.AddGameButton, .FriendsButton) .Icon.Icon {
+	color: var(--ctp-fg-muted);
+}
+
+.FriendsButton.FriendsButton.Disabled .Icon {
+	stroke: var(--ctp-fg-disabled);
+}
+
+.ProgressBarWrapper.ProgressBarWrapper .StatusLine {
+	color: var(--ctp-brand);
+}
+
+.ProgressBarWrapper.ProgressBarWrapper .ProgressBar {
+	--color-progress-bar-foreground: var(--ctp-brand);
+	--color-progress-bar-background: var(--ctp-elevated-hover);
+}
+
+.AddGameMenu.AddGameMenu .ContextMenuItemDisabled {
+	color: var(--ctp-fg-disabled);
+}
+
+/* Labels and icons along the bar. Hashes are Text and Icon — were #8b929a, and
+ * #fff when hovered */
+.DownloadStatusContent.DownloadStatusContent .Queue,
+:is(.AddGameButton, .FriendsButton):is(.AddGameButton, .FriendsButton) ._3OhUxFVlQYr9W5ThxstR8k {
+	color: var(--ctp-fg-muted);
+}
+
+.DownloadStatusContent.DownloadStatusContent:hover :is(.Queue, ._1KrJ3sFAqPBN9mfpaNTU5F),
+:is(.AddGameButton, .FriendsButton):is(.AddGameButton, .FriendsButton):hover:not(.Disabled) :is(._3OhUxFVlQYr9W5ThxstR8k, ._1KrJ3sFAqPBN9mfpaNTU5F) {
+	color: var(--ctp-fg);
+}
+
+.FriendsButton.FriendsButton.FriendsButton.Disabled ._3OhUxFVlQYr9W5ThxstR8k {
+	color: var(--ctp-fg-disabled);
+}

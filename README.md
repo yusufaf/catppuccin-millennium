@@ -61,10 +61,10 @@ links, focus and primary actions.
 | Dialogs, buttons, inputs, checkboxes, switches | basics themed |
 | Friends list and chat | first pass, needs verification |
 | Library home, collections, game page | partial |
-| Settings, main menus, downloads, game properties | partial |
+| Settings, downloads, storage manager, game properties | themed |
+| Main and context menus, notification toasts and tray, small dialogs | themed, needs verification |
 | Store & Community, older pages | first pass, needs verification |
 | Store & Community, newer pages (cart, charts, market, workshop) | not started |
-| Context menus, notification toasts, storage manager | not started |
 | Recordings, soundtrack player, overlay, controller layouts, sign-in | not started, planned after 1.0 |
 | Big Picture Mode | not started (tokens only) |
 
@@ -108,7 +108,7 @@ friends.custom.css       entrypoint: friends list and chat
 webkit.css               entrypoint: store and community web views
 bigpicture.custom.css    entrypoint: Big Picture (tokens only for now)
 src/core/                tokens, base, surfaces, controls, fields, menus, popovers, text, Steam variables
-src/client/              shell, library, friends
+src/client/              shell, library, friends, settings, notifications, downloads, storage, properties, dialogs
 src/webkit/              store and community
 ```
 

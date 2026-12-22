@@ -30,6 +30,211 @@
 	color: var(--ctp-brand-fg);
 }
 
+/* Menu names in the titlebar, and the dropdowns under Store, Library and so on
+ * — were #8b929a, and #3d4450 behind the dropdowns */
+.RootMenuButton.RootMenuButton {
+	color: var(--ctp-fg-muted);
+}
+
+.RootMenuButton.RootMenuButton:hover:not(.Disabled) {
+	color: var(--ctp-fg);
+}
+
+.RootMenuButton.RootMenuButton.RootMenuButton.Disabled {
+	color: var(--ctp-fg-disabled);
+}
+
+.MenuPopup.MenuPopup.MenuPopup {
+	background: var(--ctp-elevated);
+}
+
+/* Back and forward — were #67707b, and #3d4450 when there is nowhere to go.
+ * The hash is Arrow, a name eight other parts of Steam share. */
+._25lBLzuVeYAUG279up4xP8._25lBLzuVeYAUG279up4xP8 {
+	color: var(--ctp-fg-muted);
+}
+
+._25lBLzuVeYAUG279up4xP8._25lBLzuVeYAUG279up4xP8.Enabled:hover {
+	color: var(--ctp-fg);
+}
+
+._25lBLzuVeYAUG279up4xP8._25lBLzuVeYAUG279up4xP8.Disabled {
+	color: var(--ctp-border);
+}
+
+/* Small buttons on the right of the titlebar — were #67707b at 20%, and
+ * #3d4450 when hovered */
+.AnnouncementsButton.AnnouncementsButton:not(.Active),
+.NotificationsButton.NotificationsButton:is(.WasNew, .NoNew),
+.SoundtrackControls.SoundtrackControls:not(.Playing),
+.ParentalToggleButton.ParentalToggleButton,
+.KioskModeToggleButton.KioskModeToggleButton,
+.AccountMenu.AccountMenu {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-muted);
+}
+
+.AnnouncementsButton.AnnouncementsButton:not(.Active):hover,
+.NotificationsButton.NotificationsButton.NotificationsButton:is(.WasNew, .NoNew):not(.Disabled):hover,
+.SoundtrackControls.SoundtrackControls:not(.Playing):hover,
+.ParentalToggleButton.ParentalToggleButton:hover,
+.KioskModeToggleButton.KioskModeToggleButton:hover,
+.AccountMenu.AccountMenu:hover,
+.VRToggle.VRToggle:hover,
+.GamepadUIToggle.GamepadUIToggle:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.VRToggle.VRToggle,
+.GamepadUIToggle.GamepadUIToggle,
+.NotificationsButton.NotificationsButton.NotificationsButton.Disabled {
+	color: var(--ctp-fg-muted);
+}
+
+.NotificationsButton.NotificationsButton.NotificationsButton.Disabled {
+	background-color: transparent;
+}
+
+/* Every icon takes its button's text color — was #8b929a, or #fff on a color.
+ * Repeated to outrank Steam's hover rules, which go through five classes. */
+._34bQcTHo5QKzuujoEyU1tm._34bQcTHo5QKzuujoEyU1tm._34bQcTHo5QKzuujoEyU1tm._34bQcTHo5QKzuujoEyU1tm._34bQcTHo5QKzuujoEyU1tm._34bQcTHo5QKzuujoEyU1tm {
+	color: inherit;
+}
+
+/* New announcements — was #1999ff */
+.AnnouncementsButton.AnnouncementsButton.Active,
+.AnnouncementsButton.AnnouncementsButton.Active:hover {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* New notifications, VR running and parental controls on — were #5c7e10 */
+.NotificationsButton.NotificationsButton.HasNew,
+.NotificationsButton.NotificationsButton.HasNew:not(.Disabled):hover,
+.VRToggle.VRToggle.Running,
+.VRToggle.VRToggle.Running:hover,
+.ParentalToggleButton.ParentalToggleButton.Locked,
+.KioskModeToggleButton.KioskModeToggleButton.Locked,
+.ParentalToggleButton.ParentalToggleButton.Locked:hover,
+.KioskModeToggleButton.KioskModeToggleButton.Locked:hover {
+	background-color: var(--ctp-success);
+	color: var(--ctp-brand-fg);
+}
+
+/* Music playing — was #ad66bb */
+.SoundtrackControls.SoundtrackControls.Playing,
+.SoundtrackControls.SoundtrackControls.Playing:hover {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* Something is wrong — were #de3618, #c91613 and #9a3130 */
+.LowDiskWarning.LowDiskWarning,
+.TransportErrorButton.TransportErrorButton,
+.SupportAlertsButton.SupportAlertsButton,
+.SupportAlertsButton.SupportAlertsButton:hover,
+.OSEndOfLifeAlertsButton.OSEndOfLifeAlertsButton,
+.OSEndOfLifeAlertsButton.OSEndOfLifeAlertsButton:hover,
+.KioskModeToggleButton.KioskModeToggleButton.KioskModeToggleButton:not(.Locked),
+.KioskModeToggleButton.KioskModeToggleButton.KioskModeToggleButton:not(.Locked):hover {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+/* Was #bb9d2f */
+.SupportAlertsButton.SupportAlertsButton.AckOnlyAlerts,
+.SupportAlertsButton.SupportAlertsButton.AckOnlyAlerts:hover {
+	background-color: var(--ctp-warning-bg);
+	color: var(--ctp-fg);
+}
+
+:is(.AnnouncementsButton.Active, .NotificationsButton.HasNew, .VRToggle.Running, .SoundtrackControls.Playing, .SupportAlertsButton, .OSEndOfLifeAlertsButton, .KioskModeToggleButton):hover {
+	filter: brightness(1.1);
+}
+
+/* Your own name and wallet — were #4cb4ff and #788a92. The accent rather than
+ * the online color, because this is not telling two people apart. */
+.AccountMenu.AccountMenu.online,
+.AccountMenuPopup.AccountMenuPopup .AccountName,
+.AccountMenuPopup.AccountMenuPopup .WalletBalance {
+	color: var(--ctp-brand);
+}
+
+/* While in a game — was #c2ffb3 on #5c7e10 at 50% */
+.AccountMenu.AccountMenu.AccountMenu.ingame {
+	background-color: color-mix(in srgb, var(--ctp-success) 25%, var(--ctp-elevated));
+	color: var(--ctp-fg);
+}
+
+.AccountMenu.AccountMenu .WalletBalance {
+	color: var(--ctp-fg-muted);
+}
+
+/* Notification tray frame. The rows are in notifications.css — was a gradient
+ * over #25282e */
+.NotificationsMenu.NotificationsMenu {
+	background: var(--ctp-bg);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+.EmptyNotificationsCtn.EmptyNotificationsCtn .EmptyNotificationsBody {
+	color: var(--ctp-fg-muted);
+}
+
+.NotificationHeader.NotificationHeader .AllNotificationsButton {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.NotificationHeader.NotificationHeader .AllNotificationsButton:hover,
+.NotificationMenuItem.NotificationMenuItem:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+/* Address bar over the store and community pages — was #67707b, with #23262e
+ * behind whatever is hovered */
+.BrowserWrapper.BrowserWrapper .URLBar :is(.StatusIcon, .URLBarText .URL) {
+	color: var(--ctp-fg-dim);
+}
+
+.BrowserWrapper.BrowserWrapper .URLBar :is(.ReloadButton, .URLBarText):hover {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.BrowserWrapper.BrowserWrapper .URLBar .URLBarText:hover :is(.URL, .StatusIcon) {
+	color: var(--ctp-fg);
+}
+
+.BrowserWrapper.BrowserWrapper.BrowserWrapper .URLBar :is(svg.CertError, .URLBarText .URL.CertError) {
+	color: var(--ctp-danger);
+}
+
+/* Edge of every window, and the line along the top of the focused one. The hash
+ * is Wrapper — were #000, and #1aa0ff at 33% */
+._1ENHEsrSLcTRtPQFl1F-wL._1ENHEsrSLcTRtPQFl1F-wL {
+	border-color: var(--ctp-border);
+}
+
+._1ENHEsrSLcTRtPQFl1F-wL._1ENHEsrSLcTRtPQFl1F-wL.ForceOpaqueBackground {
+	background-color: var(--ctp-bg);
+}
+
+.FocusBar.FocusBar.Focused {
+	background: linear-gradient(90deg, transparent 10%, var(--ctp-brand) 50%, transparent 90%);
+}
+
+/* Shown while the client starts — was #0e141b */
+.InitContainer.InitContainer {
+	background: var(--ctp-bg);
+}
+
+.AppStatus.AppStatus :is(.AppName, .Error) {
+	color: var(--ctp-fg);
+}
+
 /* Page list on the left of settings and properties — was #2a2d34. The plain
  * PageListColumn class is the controller configurator's version of it. */
 .PagedSettingsDialog_PageListColumn.PagedSettingsDialog_PageListColumn,
@@ -84,6 +289,32 @@
 
 .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem .PageListItem_Icon {
 	color: inherit;
+}
+
+/* Entries in the titlebar's own menus, on top of the shared menu styles. Hashes
+ * are MenuItem, Item and Separator — were #dcdedf, #3d4450 on #dcdedf, #67707b */
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn {
+	color: var(--ctp-fg);
+}
+
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_ {
+	border-bottom-color: var(--ctp-border-strong);
+}
+
+._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn._2jXHP0742MyApMUVUM8IFn:is(.disabled, .Disabled) {
+	color: var(--ctp-fg-disabled);
+}
+
+/* The settings page just clicked — was #fff on a fade of #1a9fff */
+.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem:focus {
+	background: var(--ctp-elevated);
+	border-inline-start-color: var(--ctp-brand);
+	color: var(--ctp-fg);
 }
 
 /* Tooltips */

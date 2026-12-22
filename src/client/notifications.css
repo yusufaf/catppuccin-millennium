@@ -1,0 +1,253 @@
+/*
+ * Notifications: the rows in the tray, and the toasts that pop up.
+ *
+ * Steam ships this component three times with the same names and colors. The
+ * readable names cover all three, so every rule starts from a template class
+ * only notifications use. Names like Icon and Title are never used alone.
+ */
+
+/* Rows in the tray — were #23262e at 50% when read, #323640 when unread */
+.StandardTemplateDesktop.StandardTemplateDesktop,
+.AllNotificationsTemplate.AllNotificationsTemplate {
+	background: transparent;
+}
+
+.StandardTemplateDesktop.StandardTemplateDesktop:hover,
+.AllNotificationsTemplate.AllNotificationsTemplate:hover {
+	background: var(--ctp-elevated);
+}
+
+.StandardTemplateDesktop.StandardTemplateDesktop.StandardTemplateDesktop.Unread,
+.AllNotificationsTemplate.AllNotificationsTemplate.AllNotificationsTemplate.Unread {
+	background: var(--ctp-card);
+	border-color: var(--ctp-border);
+}
+
+.StandardTemplateDesktop.StandardTemplateDesktop.StandardTemplateDesktop.Unread:hover,
+.AllNotificationsTemplate.AllNotificationsTemplate.AllNotificationsTemplate.Unread:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+/* Pinned rows, such as a pending trade — were #3d4450 */
+.PinnedTemplateDesktop.PinnedTemplateDesktop,
+.PinnedTemplateWeb.PinnedTemplateWeb {
+	background: var(--ctp-elevated);
+}
+
+.PinnedTemplateDesktop.PinnedTemplateDesktop:hover,
+.PinnedTemplateWeb.PinnedTemplateWeb:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+/* The Big Picture rows share this file and show in the overlay — were
+ * #23262e and #3d4450 */
+.StandardTemplate.StandardTemplate:hover,
+.PinnedTemplate.PinnedTemplate:hover {
+	background-color: var(--ctp-elevated);
+}
+
+.StandardTemplate.StandardTemplate.gpfocus,
+.PinnedTemplate.PinnedTemplate.gpfocus {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* The message itself — was #fff, #dcdedf or #b8bcbf */
+.StandardTemplateContainer.StandardTemplateContainer :is(.StandardNotificationDescription, .PinnedBody),
+:is(.StandardTemplate, .StandardTemplateDesktop, .PinnedTemplate, .PinnedTemplateDesktop, .PinnedTemplateWeb, .AllNotificationsTemplate, .DesktopToastTemplate) :is(.StandardNotificationDescription, .PinnedBody):is(.StandardNotificationDescription, .PinnedBody),
+.AllNotificationsTemplate.AllNotificationsTemplate.Unread.StandardNotificationDescription.StandardNotificationDescription {
+	color: var(--ctp-fg);
+}
+
+/* What kind of notification it is, and the details under it — were #8b929a and
+ * #67707b */
+:is(.StandardTemplate, .StandardTemplateDesktop, .PinnedTemplate, .PinnedTemplateDesktop, .PinnedTemplateWeb, .AllNotificationsTemplate, .DesktopToastTemplate) :is(.Title, .StandardNotificationSubText):is(.Title, .StandardNotificationSubText) {
+	color: var(--ctp-fg-muted);
+}
+
+/* Was #3d4450 to #8b929a, which is already hard to read on the dark flavors */
+:is(.StandardTemplate, .StandardTemplateDesktop, .PinnedTemplate, .PinnedTemplateDesktop, .PinnedTemplateWeb, .AllNotificationsTemplate, .DesktopToastTemplate) .Timestamp.Timestamp.Timestamp,
+._3q7nNrnxIUlXvIZkxi5mom._3q7nNrnxIUlXvIZkxi5mom,
+.TimestampDesktop.TimestampDesktop {
+	color: var(--ctp-fg-dim);
+}
+
+/* Was #8b929a */
+:is(.StandardTemplate, .StandardTemplateDesktop, .PinnedTemplate, .PinnedTemplateDesktop, .PinnedTemplateWeb, .AllNotificationsTemplate, .DesktopToastTemplate) .Icon.Icon,
+.AllNotificationsTemplate.AllNotificationsTemplate .Icon.Icon svg {
+	color: var(--ctp-fg-dim);
+	fill: var(--ctp-fg-dim);
+}
+
+/* Unread count — was #fff on #1a9fff */
+:is(.StandardTemplate, .StandardTemplateDesktop, .PinnedTemplate, .PinnedTemplateDesktop, .PinnedTemplateWeb, .AllNotificationsTemplate, .DesktopToastTemplate) .Count.Count {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* Toasts. The gradient fades in on hover — were #23262e into #0e141b, then
+ * #1f2a39 into #1aa0ff */
+.DesktopToastPopup.DesktopToastPopup {
+	background: var(--ctp-bg);
+}
+
+.DesktopToastPopup.DesktopToastPopup::before {
+	background: var(--ctp-elevated);
+}
+
+.DesktopToastPopup.DesktopToastPopup:hover .DesktopToastBackground.DesktopToastBackground {
+	color: var(--ctp-brand);
+}
+
+/* Friend toasts. Each state keeps its own hue — were #e3ffc2, #91c257 and
+ * #6dcff6 */
+.DesktopToastTemplate.DesktopToastTemplate :is(.IngameTitle, .FriendInGameAppColor),
+.FriendGame.FriendGame,
+.FriendInGameAppColor.FriendInGameAppColor {
+	color: var(--ctp-success);
+}
+
+.DesktopToastTemplate.DesktopToastTemplate .OnlineTitle,
+.FriendOnlineColor.FriendOnlineColor {
+	color: var(--ctp-info);
+}
+
+.DesktopToastTemplate.DesktopToastTemplate .GroupMessageUserName,
+.FriendName.FriendName,
+.AchievementTextSection.AchievementTextSection .Name {
+	color: var(--ctp-fg);
+}
+
+.DesktopToastTemplate.DesktopToastTemplate .GroupMessageBody,
+.AchievementTextSection.AchievementTextSection .Desc,
+.MessageBody.MessageBody :is(.Sender, .Dash, .Body),
+.MessageBody.MessageBody {
+	color: var(--ctp-fg-muted);
+}
+
+/* Bar beside an avatar — was #236c39 around #4cb4ff or #67707b */
+.AvatarStatus.AvatarStatus.online {
+	background-color: var(--ctp-info);
+}
+
+.AvatarStatus.AvatarStatus.offline {
+	background-color: var(--ctp-fg-dim);
+}
+
+/* Dot on a new row — was #57a11c */
+.NewIndicator.NewIndicator svg {
+	color: var(--ctp-success);
+}
+
+.FriendIndicator.FriendIndicator.FriendIndicator {
+	color: var(--ctp-fg);
+}
+
+/* Outline that cuts the friend mark out of the row behind it — was #1b2838 */
+.FriendIndicator.FriendIndicator.FriendIndicator .Outline {
+	stroke: var(--ctp-bg);
+	fill: var(--ctp-bg);
+}
+
+.AllNotificationsCommentPlus.AllNotificationsCommentPlus {
+	color: var(--ctp-fg);
+}
+
+/* Short messages, such as a finished download — were #fff */
+.DownloadCompleteText.DownloadCompleteText,
+.SystemUpdateText.SystemUpdateText,
+.FriendInviteRollupText.FriendInviteRollupText,
+.CloudSyncFailureText.CloudSyncFailureText,
+.CloudSyncConflictText.CloudSyncConflictText,
+.GameRecordingDuration.GameRecordingDuration {
+	color: var(--ctp-fg);
+}
+
+.gpfocus .DownloadCompleteText.DownloadCompleteText,
+.gpfocus .SystemUpdateText.SystemUpdateText,
+.gpfocus .FriendInviteRollupText.FriendInviteRollupText,
+.gpfocus .CloudSyncFailureText.CloudSyncFailureText,
+.gpfocus .CloudSyncConflictText.CloudSyncConflictText {
+	color: var(--ctp-fg);
+}
+
+/* Was #d2b76a */
+.GameRecordingLogo.GameRecordingLogo svg {
+	color: var(--ctp-warning);
+}
+
+/* Dismiss button — was #8b929a, and #8a220f when hovered */
+._3M-7E5Nj8iNX_jL5pAQDy_._3M-7E5Nj8iNX_jL5pAQDy_ {
+	--steamnotification-hidebutton-icon-stroke: var(--ctp-fg-dim);
+}
+
+._3M-7E5Nj8iNX_jL5pAQDy_._3M-7E5Nj8iNX_jL5pAQDy_ :hover {
+	--steamnotification-hidebutton-icon-stroke: var(--ctp-danger);
+}
+
+/* Was #ffc82c */
+.Yellow.Yellow {
+	color: var(--ctp-warning);
+}
+
+/* Was #fff on #0e141b */
+.BatteryTemperature.BatteryTemperature {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Low disk space and battery — were #000 on #ffc82c */
+.LowDiskSpace.LowDiskSpace,
+.LowBattery.LowBattery,
+.DesktopLowBattery.DesktopLowBattery,
+.BatteryTemperature.BatteryTemperature.Warning {
+	background-color: var(--ctp-warning-bg);
+	color: var(--ctp-fg);
+}
+
+.BatteryTemperature.BatteryTemperature.Warning .Title {
+	color: var(--ctp-fg);
+}
+
+/* Was #fff on #de3618 */
+.LowBattery.LowBattery.LowBattery.ReallyLow,
+.DesktopLowBattery.DesktopLowBattery.DesktopLowBattery.ReallyLow {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+/* Progress of a Steam update — were #fff, and #000 at 20% behind #3d4450 */
+.UpdateDownloadProgress.UpdateDownloadProgress :is(.DownloadingLabel, .Percentage, .BytesDownloaded):is(.DownloadingLabel, .Percentage, .BytesDownloaded):is(.DownloadingLabel, .Percentage, .BytesDownloaded) {
+	color: var(--ctp-fg);
+}
+
+.UpdateDownloadProgress.UpdateDownloadProgress :is(.TimeRemaining, .ByteProgress):is(.TimeRemaining, .ByteProgress) {
+	color: var(--ctp-fg-muted);
+}
+
+._2RAT2vf55Z8zHPpqSHkaW6._2RAT2vf55Z8zHPpqSHkaW6 .ProgressTrack {
+	background-color: var(--ctp-elevated);
+}
+
+._2RAT2vf55Z8zHPpqSHkaW6._2RAT2vf55Z8zHPpqSHkaW6 .Progress {
+	background-color: var(--ctp-brand);
+}
+
+.OptInUpdateIcon.OptInUpdateIcon,
+.SecondaryMessage.SecondaryMessage {
+	color: var(--ctp-fg);
+}
+
+/* Banner across the client — was #fff on #1a9fff, or on #c15755 for an error */
+.Alert.Alert {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.Alert.Alert.Error {
+	background-color: var(--ctp-danger);
+}
+
+.Alert.Alert .AlertButton,
+.Alert.Alert .AlertButton:not(.Disabled):hover {
+	color: inherit;
+}

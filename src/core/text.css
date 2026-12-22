@@ -75,3 +75,78 @@
 ._5YTBr7WwIfzVU_3nUtAph ._1vO6BoiVslZgs1kqDGdUs8._1vO6BoiVslZgs1kqDGdUs8 {
 	color: var(--ctp-fg-dim);
 }
+
+/* Links in a dialog — were #6dcff6 and #acb2b8. One element selector above
+ * Steam's own rule and no more, so links drawn as buttons keep their color. */
+html .DialogBody a,
+html .DialogBodyText p a {
+	color: var(--ctp-link);
+}
+
+html .DialogBody a:hover,
+html .DialogBodyText p a:hover {
+	color: var(--ctp-fg);
+}
+
+/* Lesser dialog text — was #6e7985 and #7e7e7e */
+.DialogHeaderSubtitle.DialogHeaderSubtitle,
+.DialogLabelExplainer.DialogLabelExplainer {
+	color: var(--ctp-fg-dim);
+}
+
+.DialogLabelStrong.DialogLabelStrong.DialogLabelStrong,
+.DialogLabelStrong.DialogLabelStrong .DialogLabel.DialogLabel {
+	color: var(--ctp-fg);
+}
+
+/* Were #4297f8 and #52b8e0 */
+.DialogHighlight.DialogHighlight,
+.DialogBodyNotificationBar.DialogBodyNotificationBar {
+	color: var(--ctp-link);
+}
+
+.DialogBodyNotificationBar.DialogBodyNotificationBar .SVGIcon_Lock .topLock {
+	fill: currentcolor;
+}
+
+.DialogBodyNotificationBar.DialogBodyNotificationBar .SVGIcon_Lock .baseLock {
+	stroke: currentcolor;
+}
+
+/* Missing or wrong input — were #c15755 and #b96363 at 60% */
+.DialogInputRequirementLabel.DialogInputRequirementLabel,
+.DialogRequirementLabel.DialogRequirementLabel,
+.DialogLabel.DialogLabel.DialogLabel.Required {
+	color: var(--ctp-danger);
+}
+
+/* Messages under a field or in a box — text was #c44848, #b8860b and #556b2f,
+ * and #fff on the last two when filled */
+:is(.ErrorStyles, .ErrorStylesWithIcon):is(.ErrorStyles, .ErrorStylesWithIcon),
+:is(.ErrorStyles, .ErrorStylesWithIcon):is(.ErrorStyles, .ErrorStylesWithIcon) > div {
+	color: var(--ctp-danger);
+}
+
+:is(.WarningStyles, .WarningStylesWithIcon):is(.WarningStyles, .WarningStylesWithIcon) {
+	color: var(--ctp-warning-fg);
+}
+
+:is(.InfoStyles, .InfoStylesWithIcon):is(.InfoStyles, .InfoStylesWithIcon) {
+	color: var(--ctp-fg-dim);
+}
+
+.ErrorStylesBackground.ErrorStylesBackground.ErrorStylesBackground,
+.ErrorStylesWithIcon.ErrorStylesWithIcon.ErrorStylesWithIcon.ErrorFloatBelow {
+	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg));
+}
+
+.WarningStylesBackground.WarningStylesBackground.WarningStylesBackground,
+.WarningStylesWithIcon.WarningStylesWithIcon.WarningStylesWithIcon.WarningFloatBelow {
+	background-color: var(--ctp-warning-bg);
+	color: var(--ctp-fg);
+}
+
+.InfoStylesBackground.InfoStylesBackground.InfoStylesBackground {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg);
+}

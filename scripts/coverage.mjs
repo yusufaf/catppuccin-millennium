@@ -4,6 +4,7 @@
  *
  *   node scripts/coverage.mjs                      dead selectors + coverage per surface
  *   node scripts/coverage.mjs --surface downloads  list the untouched rules of one surface
+ *   node scripts/coverage.mjs --unlisted           components that no surface below claims
  *
  * --steam <dir>   Steam install, if it is not in the default place (or STEAM_DIR)
  * --table <file>  a table from Millennium's src/class_maps/, instead of the one
@@ -26,18 +27,20 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* Names that identify a surface's class modules. "A+B" needs both in one module. */
 const SURFACES = {
 	'Settings and properties shell': ['PagedSettingsDialog_PageListItem', 'SettingsDialogSubHeader', 'NotificationSectionHeader'],
+	'Settings: account, friends and recording': ['FatButton', 'CurrentUserProfileBackground', 'RecordingModeOption'],
 	'Game properties': ['AppProperties', 'LaunchOptionDialog', 'HotKeyField'],
 	'Switches and sliders': ['ToggleRail', 'SliderControlPanelGroup'],
+	'Pickers, older buttons and spinners': ['CenteredPill', 'GreenButton', 'LoadingWrapper', 'ErrorStyles'],
 	'Context and dropdown menus': ['ContextMenuPopup', 'DialogDropDownMenu_Item', 'MenuWrapper'],
 	'Main and account menus, titlebar': ['SuperNavMenu', 'RootMenuBar', 'AccountMenuPopup', 'TitleBarControls'],
 	'Toasts and notification tray': ['StandardTemplateContainer', 'DesktopToastPopup', 'PatchNotesLink'],
-	'Downloads': ['DownloadsPage', 'BottomBarContainer', 'BandwidthInputWrapper'],
+	'Downloads': ['DownloadsPage', 'GraphAndStats', 'BottomBarContainer', 'BandwidthInputWrapper'],
 	'Storage manager': ['ContentManagement', 'CreateShortcuts'],
-	'Small dialogs': ['ActivateProductDialog', 'AddNonSteamGameDialog', 'BackupAppsDialog', 'ServerBrowserDialog', 'MoveAppsDialog', 'CloudConflictModalContent', 'SystemReportDialog', 'LicensesDialog'],
+	'Small dialogs': ['ActivateProductDialog', 'AddNonSteamGameDialog', 'BackupAppsDialog', 'ServerBrowserDialog', 'MoveAppsDialog', 'CloudConflictModalContent', 'SystemReportDialog', 'LicensesDialog', 'PlayersDialog', 'HardwareSurveyDialog', 'MultiSelectActionDialogContainer', 'ExplanationDialog'],
 	'Library sidebar and search': ['ViewFiltersBar', 'AdvancedSearchPane', 'GameListHomeAndSearch', 'ShowingSearch', 'CloudOutOfDate', 'SectionHeaderContent'],
 	'Library home': ['LibraryHome', 'EventRowCarousel', 'LibraryHomeFriends', 'BasicHomeUpdates', 'LibraryHomeMajorUpdates', 'RecentlyCompletedCarousel', 'InCollection+FeaturedCapsule', 'AppPortraitHover', 'ShowcaseGrid', 'LibraryImageBackgroundGlow'],
 	'Collections': ['DynamicCollectionLabel', 'CollectionBar', 'CollectionSummary', 'NewCollection+CollectionLabel'],
-	'Game page: play bar': ['PlayBar+StatusAndStats', 'PlayButtonContainer', 'GraphAndStats', 'HeaderFeatures'],
+	'Game page: play bar': ['PlayBar+StatusAndStats', 'PlayButtonContainer', 'HeaderFeatures'],
 	'Game page: activity and panels': ['AppActivityDay', 'ActivityFeedContainer', 'ActivityCommentThreadMinimized', 'CommunityContentContainer', 'RightAchievementSection', 'BadgeSection', 'FriendsSection', 'ScreenshotsSection', 'DLCSection', 'LinksSection', 'WorkshopContainer', 'WriteReviewContainer'],
 	'Achievements': ['AchievementList', 'AchievementsTable', 'AchievementTooltip', 'RareAchievementIconGlowContainer', 'CompletionBackgroundContainer'],
 	'News viewer': ['EventDetailsPageContainer', 'AppPartnerEventsPage', 'PartnerEventFont', 'TemplateMediaTitle'],
@@ -258,13 +261,22 @@ for (const [surface, anchors] of Object.entries(SURFACES)) {
 	}
 }
 
+/* Components that no surface claims, so a gap in the list above is visible. */
+const moduleOf = new Map();
+for (const m of modules) for (const c of m.classes) if (!moduleOf.has(c)) moduleOf.set(c, m);
+const unlisted = new Map();
+
 const totals = new Map(Object.keys(SURFACES).map((s) => [s, { all: 0, hit: 0, open: [] }]));
 const seen = new Set();
 for (const { selector, body } of steamRules) {
 	if (OTHER_UI.test(selector) || !COLOR.test(body) || seen.has(selector + body)) continue;
 	seen.add(selector + body);
 	const surface = classesIn(selector).map((c) => surfaceOf.get(c)).find(Boolean);
-	if (!surface) continue;
+	if (!surface) {
+		const owner = classesIn(selector).map((c) => moduleOf.get(c)).find(Boolean);
+		if (owner) unlisted.set(owner, (unlisted.get(owner) ?? 0) + 1);
+		continue;
+	}
 	const total = totals.get(surface);
 	total.all++;
 	const hit = splitTop(selector, /,/).some((s) => classesIn(splitTop(s, /[\s>+~]/).at(-1) ?? '').some((c) => themed.has(c)));
@@ -275,6 +287,10 @@ for (const { selector, body } of steamRules) {
 const filter = option('surface')?.toLowerCase();
 if (!modules.length) {
 	console.log('Coverage per surface needs an installed Millennium, so only dead selectors were checked.');
+} else if (process.argv.includes('--unlisted')) {
+	for (const [m, count] of [...unlisted].sort((a, b) => b[1] - a[1])) {
+		console.log(`${String(count).padStart(4)}  ${[...m.names].slice(0, 6).join(', ')}`);
+	}
 } else if (filter) {
 	const matches = [...totals].filter(([s]) => s.toLowerCase().includes(filter));
 	if (!matches.length) fail(`no surface matches "${filter}". Known: ${Object.keys(SURFACES).join(', ')}`);
@@ -284,6 +300,8 @@ if (!modules.length) {
 	for (const [surface, { all, hit }] of [...totals].sort((a, b) => a[1].hit / a[1].all - b[1].hit / b[1].all)) {
 		console.log(`${`${Math.round((100 * hit) / all)}%`.padStart(4)}  ${`${hit}/${all}`.padEnd(8)} ${surface}`);
 	}
+	const rules = [...unlisted.values()].reduce((a, b) => a + b, 0);
+	console.log(`\n${rules} color rules in ${unlisted.size} components belong to no surface yet (--unlisted lists them).`);
 }
 
 console.log(dead.length ? `\nDead selectors (${dead.length}):\n${dead.map((d) => `  ${d}`).join('\n')}` : '\nNo dead selectors.');

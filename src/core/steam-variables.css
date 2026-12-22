@@ -46,6 +46,9 @@
 	--color-blue-12: color-mix(in srgb, var(--ctp-brand) 30%, var(--ctp-fg));
 	--color-accent-contrast: var(--ctp-brand-fg);
 
+	/* Progress bars colored from script — falls back to #1a9fff */
+	--gpColor-Blue: var(--ctp-brand);
+
 	--color-text-light-title: var(--ctp-fg);
 	--color-text-light-subtitle: var(--ctp-fg-muted);
 	--color-text-light-body: var(--ctp-fg-dim);

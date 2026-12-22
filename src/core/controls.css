@@ -33,9 +33,20 @@
 	font-weight: 600;
 }
 
-.DialogButton.DialogButton.Primary:hover {
+/* Steam draws these as a gradient of #47bfff into #1a44c2, over any color */
+.DialogButton.DialogButton.DialogButton.DialogButton.DialogButton.Primary {
+	background-image: none;
+}
+
+.DialogButton.DialogButton.DialogButton.Primary:is(:hover, .gpfocus):where(:not(.Disabled, :disabled)) {
 	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
 	filter: brightness(1.1);
+}
+
+.DialogButton.DialogButton.Primary:is(.Disabled, :disabled) {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled);
 }
 
 /* Destructive actions */
@@ -92,8 +103,26 @@ textarea:focus {
 	color: var(--ctp-fg);
 }
 
-::placeholder {
+::placeholder,
+.DialogInputPlaceholder.DialogInputPlaceholder::placeholder {
 	color: var(--ctp-fg-placeholder);
+}
+
+/* Fields that cannot be edited — were #888 at 70% */
+.DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:is(:disabled, :read-only) {
+	color: var(--ctp-fg-dim);
+}
+
+.DialogListBuilderInput.DialogListBuilderInput .DialogListBuilderInput_Input.DialogListBuilderInput_Input {
+	color: var(--ctp-fg);
+}
+
+.DialogInput_ClearAction.DialogInput_ClearAction {
+	--dialog-clearaction-icon-stroke: var(--ctp-fg-dim);
+}
+
+.DialogInput_ClearAction.DialogInput_ClearAction:hover {
+	--dialog-clearaction-icon-stroke: var(--ctp-fg);
 }
 
 /* Dropdown button, and the box Steam draws round list builders — was #dfe3e6
@@ -132,6 +161,16 @@ html .DialogDropDown:where(:hover:not(.Disabled)) {
 .inviteLinkContainer .DialogDropDown.DialogDropDown.DialogDropDown:hover {
 	background-color: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
+}
+
+/* Dropdown entries with a title and a description. They follow the box they
+ * are in, so a focused entry keeps its contrast — were #dcdedf and #8b929a */
+.DropDownLabelTitle.DropDownLabelTitle.DropDownLabelTitle {
+	color: inherit;
+}
+
+:is(.DropDownLabelDescription, .DropDownLabelUpperDescription):is(.DropDownLabelDescription, .DropDownLabelUpperDescription) {
+	color: var(--ctp-fg-dim);
 }
 
 /* Was #189cff */
@@ -187,6 +226,136 @@ html .DialogDropDown:where(:hover:not(.Disabled)) {
 
 .Toggle.Toggle .ToggleSwitch.Off {
 	background-color: var(--ctp-divider);
+}
+
+/* Frame around the options below — was #2a2e36 */
+.Shared_Radio_Group.Shared_Radio_Group:not(.CenteredPill) {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg-muted);
+}
+
+.Shared_Radio_Group.Shared_Radio_Group.CenteredPill .RadioButton.RadioButton.RadioButton {
+	border-color: var(--ctp-border);
+}
+
+/* A row of options where one is picked, as in the display size setting. Was
+ * #b8bcbf on #2a2e36, with the picked one #fff on a #1a9fff gradient. */
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg-muted);
+	text-shadow: none;
+}
+
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton:not(.Disabled):hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton.RadioButton.Active {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton.RadioButton.RadioButton.Active.Disabled {
+	background: var(--ctp-elevated-active);
+	color: var(--ctp-fg);
+}
+
+/* Hairline between two options — was #3d4450 */
+.Shared_Radio_Group.Shared_Radio_Group .RadioButton:not(.Active) + .RadioButton:not(.Active)::before {
+	background-color: var(--ctp-border);
+}
+
+/* Two-way On and Off control — was #3a3f48, with #2d73ff or #5f6875 when picked */
+.DialogToggleField_Control.DialogToggleField_Control {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-muted);
+}
+
+.DialogToggleField:not(.Disabled) .DialogToggleField_Option.DialogToggleField_Option:hover:not(.Active) {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.DialogToggleField_Option.DialogToggleField_Option.Active {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.DialogToggleField_Option.DialogToggleField_Option.Off.Active {
+	background: var(--ctp-elevated-active);
+	color: var(--ctp-fg);
+}
+
+/* Round checkbox — was #24262b, with a dot of #00ccff into #2d73ff */
+.DialogRoundCheckboxField_Control.DialogRoundCheckboxField_Control,
+.DialogRoundCheckboxField_Container.DialogRoundCheckboxField_Container:hover .DialogRoundCheckboxField_OuterCircle {
+	background-color: var(--ctp-bg-deep);
+}
+
+.DialogRoundCheckboxField_Control.DialogRoundCheckboxField_Control .DialogRoundCheckboxField_InnerCircle {
+	background: var(--ctp-brand);
+	box-shadow: none;
+}
+
+/* Progress bars. The hash is ProgressBar, a name six parts of Steam share —
+ * were #3d4450, and #202226 filled with #00ccff into #2d73ff */
+._1-nHjRywUoX7Mpyc6JOPaQ._1-nHjRywUoX7Mpyc6JOPaQ {
+	background: var(--ctp-elevated-hover);
+}
+
+.DialogProgressBar_ProgressBarContainer.DialogProgressBar_ProgressBarContainer {
+	background: var(--ctp-bg-deep);
+	border-color: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+.DialogProgressBar_Value.DialogProgressBar_Value {
+	background: var(--ctp-brand);
+}
+
+/* Older filled buttons, colored on an inner span — were gradients of #75b022,
+ * #47bfff and #32363f */
+.GreenButton.GreenButton:not(:disabled) > span {
+	background: var(--ctp-success);
+	color: var(--ctp-brand-fg);
+}
+
+.BlueButton.BlueButton:not(:disabled) > span {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.GreyButton.GreyButton:not(:disabled) > span {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.GreyButton.GreyButton:not(:disabled):hover > span {
+	background: var(--ctp-elevated-hover);
+}
+
+:is(.GreenButton, .BlueButton, .GreyButton):is(.GreenButton, .BlueButton, .GreyButton):disabled > span {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled);
+}
+
+/* Loading spinner — strokes were #67c1f5, #3b8bb9 and #4375fd, text #3d85c8 */
+.LoadingWrapper.LoadingWrapper .SVGIcon_Throbber :is(path, circle, .circlePulse, .roundOuter) {
+	stroke: var(--ctp-brand);
+}
+
+.LoadingWrapper.LoadingWrapper .SVGIcon_Throbber .bottomCircle path {
+	fill: var(--ctp-brand);
+}
+
+.LoadingWrapper.LoadingWrapper .ThrobberText,
+.ThrobberText.ThrobberText {
+	color: var(--ctp-fg-dim);
+}
+
+.throbber.throbber > div {
+	background-color: var(--ctp-brand);
 }
 
 /* Sliders. Steam reads the filled part from this variable — was #1a9fff on a

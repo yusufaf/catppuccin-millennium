@@ -69,6 +69,7 @@ one. `scripts/coverage.mjs` parses all of them:
 ```bash
 just coverage                       # dead selectors, and coverage per surface
 just coverage --surface downloads   # the untouched rules, with readable names
+just coverage --unlisted            # components no surface claims yet
 ```
 
 It skips the Big Picture variants. Coverage only ranks work: a covered rule can

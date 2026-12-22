@@ -88,3 +88,21 @@ html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
 .DialogDropDownMenu_Separator.DialogDropDownMenu_Separator {
 	background-color: var(--ctp-border-strong);
 }
+
+/* Sort order list. Steam sets its background with !important, which only
+ * another !important can replace — was #3d4450 */
+.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer > div {
+	background: var(--ctp-elevated) !important;
+	border-color: var(--ctp-border-strong);
+	color: var(--ctp-fg);
+}
+
+/* Were #dcdedf, and #3d4450 on #dcdedf when focused */
+.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer .SortingDropDownItems {
+	color: var(--ctp-fg);
+}
+
+.SortingDropDownContainer.SortingDropDownContainer.SortingDropDownContainer .SortingDropDownItems:is(:hover, :focus) {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}

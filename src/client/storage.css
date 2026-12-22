@@ -1,0 +1,268 @@
+/*
+ * The storage manager, in settings and in its own window, and the dialog that
+ * asks where to install a game.
+ *
+ * Two classes here have no readable name and no older hash that Millennium
+ * translates, so the short ones are all there is: _2Kd9iR6ekFY- is the drive
+ * being shown, _2olNNGXt5b4- a link in the details of a game.
+ */
+
+.ContentManagement.ContentManagement {
+	color: var(--ctp-fg);
+}
+
+/* Was a gradient of #23262e into #0e141b */
+.ContentManagement.ContentManagement:not(.InPagedSettings) {
+	background: var(--ctp-bg);
+}
+
+/* Drives — were #b8bcbf, #8b929a and #67707b, with #ffc82c folder icons */
+.InstallFolder.InstallFolder,
+.InstallDropdownOption.InstallDropdownOption,
+.DriveSize.DriveSize,
+.LibraryContent.LibraryContent .DriveUsage .DriveName {
+	color: var(--ctp-fg-dim);
+}
+
+.DriveName.DriveName,
+._3SvU2WCe4qWPL9aVvxB8i_._3SvU2WCe4qWPL9aVvxB8i_ {
+	color: var(--ctp-fg-muted);
+}
+
+.InstallFolder.InstallFolder .FolderInfo svg,
+._2Kd9iR6ekFY-._2Kd9iR6ekFY- .FolderInfo svg,
+.InstallDropdownOption.InstallDropdownOption.InstallDropdownOption .DriveName.DriveName svg {
+	color: var(--ctp-warning);
+}
+
+.InstallFolder.InstallFolder:is(:hover, :focus) {
+	--library-installfolder-hover-icon-color: var(--ctp-fg);
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.InstallFolder.InstallFolder:is(:hover, :focus) :is(.DriveName, .DriveSize),
+.InstallDropdownOption.InstallDropdownOption.IsSelectedDropdownOption :is(.DriveName, .DriveSize, svg) {
+	color: var(--ctp-fg);
+}
+
+._2Kd9iR6ekFY-._2Kd9iR6ekFY-._2Kd9iR6ekFY- {
+	background-color: var(--ctp-elevated);
+}
+
+._2Kd9iR6ekFY-._2Kd9iR6ekFY-._2Kd9iR6ekFY- :is(.DriveName, .DriveSize) {
+	color: var(--ctp-fg);
+}
+
+.AddFolder.AddFolder.AddFolder svg {
+	color: var(--ctp-fg-dim);
+}
+
+.AddFolder.AddFolder.AddFolder:hover {
+	background-color: transparent;
+}
+
+.AddFolder.AddFolder.AddFolder:hover svg {
+	color: var(--ctp-fg);
+}
+
+/* Was #fff on #f08080 */
+.ErrorMessage.ErrorMessage {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+/* Usage bar. Stripes show while sizes are being worked out — were #363d48 and
+ * #3d4450 */
+.DriveUsageIndicator.DriveUsageIndicator {
+	background: repeating-linear-gradient(315deg, var(--ctp-elevated), var(--ctp-elevated) 10px, var(--ctp-elevated-hover) 10px 20px);
+}
+
+/* Was #1a9fff */
+.DriveUsageGames.DriveUsageGames {
+	background-color: var(--ctp-usage-games);
+}
+
+/* Was #5340a6 */
+.DriveUsageDLC.DriveUsageDLC {
+	background-color: var(--ctp-usage-dlc);
+}
+
+/* Was #59bf40 */
+.DriveUsageWorkshop.DriveUsageWorkshop {
+	background-color: var(--ctp-usage-workshop);
+}
+
+/* Was #ef806c */
+.DriveUsageUpdates.DriveUsageUpdates {
+	background-color: var(--ctp-usage-updates);
+}
+
+/* Was #ad66bb */
+.DriveUsageShader.DriveUsageShader {
+	background-color: var(--ctp-usage-shaders);
+}
+
+/* Was #236c39 */
+.DriveUsageMedia.DriveUsageMedia {
+	background-color: var(--ctp-usage-media);
+}
+
+/* Was #ffc82c */
+.DriveUsageOther.DriveUsageOther,
+.DriveUsageOtherDot.DriveUsageOtherDot {
+	background: var(--ctp-usage-other);
+}
+
+/* Was #3d4450 */
+.DriveUsageFreeSpace.DriveUsageFreeSpace {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.DriveUsageText.DriveUsageText {
+	color: var(--ctp-fg);
+}
+
+.DriveUsageNumber.DriveUsageNumber,
+.OtherInfo.OtherInfo svg {
+	color: var(--ctp-fg-muted);
+}
+
+.OtherToolTip.OtherToolTip .OtherToolTipHeader {
+	color: var(--ctp-fg);
+}
+
+/* Game list — was #fff over #67707b hairlines */
+.AppsGrid.AppsGrid :is(.AppHeader, .AppBody, .AppSize, .AppBodyLeft .AppName, .AppBodyLeft .AppInfo .AppInfoItem):is(.AppHeader, .AppBody, .AppSize, .AppName, .AppInfoItem) {
+	color: var(--ctp-fg);
+}
+
+.AppsGrid.AppsGrid .AppHeader .Rule {
+	background-color: var(--ctp-border);
+}
+
+.AppsGrid.AppsGrid .AppHeader .AppHeaderValue,
+.AppsGrid.AppsGrid .AppBodyLeft .AppInfo :is(.AppUsageText, .AppUsageValue, .SpecialSectionText) {
+	color: var(--ctp-fg-dim);
+}
+
+.AppsGrid.AppsGrid .AppBodyLeft .AppInfo.AppInfo svg {
+	color: var(--library-contentmanagement-applink-icon-color, var(--ctp-fg-dim));
+}
+
+.AppsGrid.AppsGrid .AppBody:hover {
+	background-color: var(--ctp-elevated);
+}
+
+.AppsGrid.AppsGrid .AppBodyLeft .AppInfo ._2olNNGXt5b4-:hover {
+	--library-contentmanagement-applink-icon-color: var(--ctp-fg);
+}
+
+.AppsGrid.AppsGrid .AppBodyLeft .AppInfo ._2olNNGXt5b4-:hover :is(.AppUsageText, .AppUsageValue),
+.AppsGrid.AppsGrid .AppBodyLeft .AppInfo .SpecialSectionText:hover,
+.AppsGrid.AppsGrid .AppBodyRight .AppSize:hover {
+	color: var(--ctp-fg);
+}
+
+/* The box beside each game — was #3d4450, then #67707b and #fff */
+.AppsGrid.AppsGrid .DialogCheckbox.DialogCheckbox.DialogCheckbox {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: inset 0 0 0 1px var(--ctp-border-strong);
+}
+
+.AppsGrid.AppsGrid .AppBody:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.AppsGrid.AppsGrid .AppBody:focus .DialogCheckbox.DialogCheckbox.DialogCheckbox,
+.AppsGrid.AppsGrid .DialogCheckbox.DialogCheckbox.DialogCheckbox:focus {
+	background-color: var(--ctp-elevated-hover);
+	box-shadow: inset 0 0 0 2px var(--ctp-focus);
+}
+
+/* What the list is sorted by — was #fff, on #3d4450 when hovered */
+.AppsGrid.AppsGrid .SortingDropDownControlButton.SortingDropDownControlButton {
+	color: var(--ctp-fg-muted);
+}
+
+.AppsGrid.AppsGrid .SortingDropDownControlButton.SortingDropDownControlButton:is(:hover, :active, :focus) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Move and uninstall. The hash is ActionButton — were #67707b on #3b3f48 at
+ * 50%, and #fff on #3c4858 once something is picked */
+.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.DialogButton {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg-disabled);
+}
+
+.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.DialogButton.ActionButtonActive {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.O_nD7TklmaIZ80TPx3rjt.DialogButton.ActionButtonActive:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* Was #3d4450, and #67707b when hovered */
+.DriveSettingsButton.DriveSettingsButton.DriveSettingsButton {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.DriveSettingsButton.DriveSettingsButton.DriveSettingsButton:is(:hover, :focus) {
+	background: var(--ctp-elevated-hover);
+}
+
+.AppActionSelected.AppActionSelected,
+.StorageDriveInfo.StorageDriveInfo .MessageContainer {
+	color: var(--ctp-fg);
+}
+
+.StorageDriveInfo.StorageDriveInfo .MessageContainer .HowTo {
+	color: var(--ctp-fg-muted);
+}
+
+/* Install dialog — hairlines were #67707b at 30% */
+.FolderSelector.FolderSelector .Header.Header,
+.InstallRequestModal.InstallRequestModal .DialogToggle_Label.DialogToggle_Label {
+	color: var(--ctp-fg);
+}
+
+.AppsToInstall.AppsToInstall,
+.AppsToInstall.AppsToInstall .AppToInstall {
+	border-color: var(--ctp-border);
+}
+
+.AppToInstall.AppToInstall .AppName {
+	color: var(--ctp-fg-muted);
+}
+
+/* Folder choices — were #3d4450, #67707b hovered and #1a9fff when picked */
+.FolderOption.FolderOption.FolderOption {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.FolderOption.FolderOption.FolderOption:hover,
+.FolderOption.FolderOption.FolderOption.Focused {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+.FolderOption.FolderOption.FolderOption.FolderOption.Active {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.FolderOption.FolderOption.FolderOption .FolderName.NoSpace {
+	color: var(--ctp-fg-dim);
+}
+
+/* Were #ffc82c. Plain text on Latte's light page, so not the yellow itself. */
+.FolderOption.FolderOption.FolderOption .FolderFlag.Warning,
+.NoticeInstallFolder.NoticeInstallFolder {
+	color: var(--ctp-danger);
+}

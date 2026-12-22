@@ -15,15 +15,21 @@
 /* Navigation tabs. Steam only colours the *active* one, leaving the rest in
  * plain text, so the accent has to stay off the inactive tabs or the active
  * state stops being readable. */
-._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ {
+.SuperNavMenu.SuperNavMenu ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ {
 	/* muted rather than dim: dim only reaches ~3.7:1 against Latte's crust */
 	color: var(--ctp-fg-muted);
 	border-color: transparent;
 }
 
+/* Was #fff, which Latte cannot show. Kept level with the active rule below, so
+ * the open tab stays in the accent while hovered. */
+.SuperNavMenu.SuperNavMenu:hover:where(:not(.Disabled)) ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ {
+	color: var(--ctp-fg);
+}
+
 /* The *active* navigation tab is styled through a state class on the parent,
  * which outranks the rule above. Both halves are doubled to clear it. */
-._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ {
+._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ {
 	color: var(--ctp-brand);
 	border-color: var(--ctp-brand);
 }
@@ -31,26 +37,14 @@
 /* The active tab's 3px underline is a ::after pseudo-element, rgb(26,159,255).
  * Invisible to a DOM scan, and Steam styles it through the parent's active
  * class, so the selector has to be scoped there and doubled on both halves. */
-._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ::after,
-._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ::after {
+._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ::after,
+.SuperNavMenu.SuperNavMenu ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ::after {
 	background-color: var(--ctp-brand);
 }
 
 /* Shelf "new" badge, rgb(26, 159, 255) */
 .N8aJrSpxQ6II4CY_aFdYI.N8aJrSpxQ6II4CY_aFdYI {
 	background-color: var(--ctp-brand);
-	color: var(--ctp-brand-fg);
-}
-
-/* Header action button, rgb(25, 153, 255) */
-._2Szzh5sKyGgnLUR870zbDE._1oEwirQksXfZ-3RWWslbAR {
-	background-color: var(--ctp-brand);
-	color: var(--ctp-brand-fg);
-}
-
-/* Header action button in its "live"/success state, rgb(92, 126, 16) */
-._2Szzh5sKyGgnLUR870zbDE._3L1c8C0o_xXzPy26aoLBFd {
-	background-color: var(--ctp-success);
 	color: var(--ctp-brand-fg);
 }
 
