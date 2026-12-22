@@ -394,6 +394,12 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 	color: var(--ctp-brand-fg);
 }
 
+/* The picture again, blurred behind the text of a major update. Steam darkens
+ * it to 60%, which hides dark text on Latte, so it is only a faint tint here. */
+.PartnerEventLargeImage_Image.PartnerEventLargeImage_Image._3cX_vEKsN9S9EmR0O5w1Ol {
+	filter: blur(32px) opacity(0.15);
+}
+
 .LeftSideMajorUpdateBar.LeftSideMajorUpdateBar {
 	background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--ctp-brand) 25%, transparent) 18px, var(--ctp-brand) 18px 22px);
 }
