@@ -33,7 +33,7 @@
 .friendlistListContainer.friendlistListContainer {
 	background: radial-gradient(
 		ellipse farthest-corner at 50% 30%,
-		var(--ctp-elevated) 0%,
+		color-mix(in srgb, var(--ctp-elevated) 35%, var(--ctp-bg)) 0%,
 		var(--ctp-bg) 55%,
 		var(--ctp-bg-alt) 100%
 	);
@@ -78,20 +78,19 @@
 	border-bottom-color: var(--ctp-border);
 }
 
-.statusHeaderGlow.statusHeaderGlow stop:first-child {
-	stop-color: color-mix(in srgb, var(--ctp-info) 30%, transparent);
+/* The end keeps its hue and only loses opacity: an SVG gradient that ends in
+ * transparent passes through grey, which shows on Latte. */
+.statusHeaderGlow.statusHeaderGlow stop:is(:first-child, :last-child) {
+	stop-color: var(--ctp-info);
+	stop-opacity: 0.3;
 }
 
-.statusHeaderGlow.statusHeaderGlow stop:last-child {
-	stop-color: transparent;
+.currentUserContainer.currentUserContainer.ingame .statusHeaderGlow stop:is(:first-child, :last-child) {
+	stop-color: var(--ctp-success);
 }
 
-.currentUserContainer.currentUserContainer.ingame .statusHeaderGlow stop:first-child {
-	stop-color: color-mix(in srgb, var(--ctp-success) 30%, transparent);
-}
-
-.currentUserContainer.currentUserContainer.ingame .statusHeaderGlow stop:last-child {
-	stop-color: transparent;
+.statusHeaderGlow.statusHeaderGlow stop:last-child:last-child {
+	stop-opacity: 0;
 }
 
 /* Notes under the entries of the status menu — were #707379 */
