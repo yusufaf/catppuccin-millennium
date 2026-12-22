@@ -457,6 +457,29 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 	fill: var(--ctp-danger);
 }
 
+/* How loud one person is, in their menu — was #dcdcdc */
+.InlineVolume.InlineVolume .VolumeIcon:hover {
+	--friends-inline-volume-icon-color: var(--ctp-fg);
+}
+
+.InlineVolume.InlineVolume .VolumeIcon svg .AudioLines {
+	fill: var(--friends-inline-volume-icon-color, var(--ctp-fg-muted));
+}
+
+.InlineVolume.InlineVolume.Muted .VolumeIcon .SoundX line {
+	stroke: var(--ctp-danger);
+}
+
+.InlineVolume.InlineVolume.Muted :is(.DialogSlider_Grabber, .DialogSlider_Value),
+.InlineVolume.InlineVolume.Muted .DialogSlider_Container:hover .DialogSlider_Grabber {
+	background: var(--ctp-fg-disabled);
+}
+
+/* Rings around someone who is calling */
+.SonarCircle.SonarCircle {
+	border-color: var(--ctp-success);
+}
+
 /* Joining a call from a friend's menu — was #7af55b fading out */
 .contextVoiceInvite.contextVoiceInvite,
 .contextVoiceInvite.contextVoiceInvite:hover {
@@ -521,6 +544,14 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 ._DialogSection._DialogSection.pushToTalkSection :is(.pushToKeyAssignContainer, .pushtoTalkKeyAssignContainer),
 .VoiceSettings.VoiceSettings .advancedSettings {
 	background-color: var(--ctp-bg-alt);
+}
+
+._DialogSection._DialogSection.pushToTalkSection .PPTSoundOption {
+	background-color: var(--ctp-bg-alt);
+}
+
+._DialogSection._DialogSection.pushToTalkSection .PPTSoundOption:hover {
+	color: var(--ctp-fg);
 }
 
 .CloseActiveVoiceWindowConfirmation.CloseActiveVoiceWindowConfirmation .SVGIcon_VoiceRoom .ExitDoor {

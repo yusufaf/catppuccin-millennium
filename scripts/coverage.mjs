@@ -58,7 +58,7 @@ const SURFACES = {
 /* Surfaces that Steam mostly styles through plain names, which are in no class
  * module. Only classes that no module owns are matched against these. */
 const PLAIN = {
-	'Friends and chat': /chat|friend|voice|msg|invite|mention|emoticon|persona|clan|speaker|BBCode|OpenGraph|groupName/i,
+	'Friends and chat': /chat|friend|voice|msg|invite|mention|emoticon|persona|clan|speaker|BBCode|OpenGraph|groupName|socialListTab|activeTab|TabSearch|contextMenuGame|statMembers|SteamPlayerGroup|changeLog|suggestOption|timeDivision|InlineVolume/i,
 };
 
 /* Rules for Big Picture and VR, which the theme leaves alone. The parser also

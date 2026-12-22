@@ -39,10 +39,8 @@
 	);
 }
 
-/* The FRIENDS bar carrying the search and add-friend icons — was #434953.
- * This is .socialSearchContainer, NOT .friendsListSectionTitle below; they
- * look like one component but are separate elements, which is why theming the
- * latter alone left this bar stock Steam grey. */
+/* Around the search field while it is open — was #434953. The bar it opens in is
+ * .socialListTab, further down. */
 .socialSearchContainer.socialSearchContainer {
 	background-color: var(--ctp-bg-alt);
 }
@@ -179,6 +177,27 @@
 	fill: var(--ctp-brand-fg);
 }
 
+/* The FRIENDS bar — was #b7ccd5 on #434953 */
+.socialListTab.socialListTab.activeTab {
+	background-color: var(--ctp-bg-alt);
+	box-shadow: none;
+	color: var(--ctp-fg-muted);
+}
+
+.TabSearchButton.TabSearchButton .ColorSelector {
+	fill: var(--ctp-fg-muted);
+	stroke: var(--ctp-fg-muted);
+}
+
+.TabSearchButton.TabSearchButton:hover {
+	background-color: color-mix(in srgb, var(--ctp-elevated) 50%, transparent);
+}
+
+.TabSearchButton.TabSearchButton:hover .ColorSelector {
+	fill: var(--ctp-fg);
+	stroke: var(--ctp-fg);
+}
+
 /* Search — was #262930, and #2c3036 while typing */
 .friendSearchInput.friendSearchInput[type='text'] {
 	background-color: var(--ctp-bg-deep);
@@ -243,6 +262,24 @@
 
 .changeLogPage.changeLogPage .changeLogItem:before {
 	color: var(--ctp-brand);
+}
+
+/* Shading where the list scrolls under the bars — was #000 at 40% */
+.FriendListInsetShadowTop.FriendListInsetShadowTop {
+	background: linear-gradient(color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent), transparent);
+}
+
+.FriendListInsetShadowBottom.FriendListInsetShadowBottom {
+	background: linear-gradient(transparent, color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent));
+}
+
+.insetShadow.insetShadow {
+	background: none;
+}
+
+.betaFeedbackAnchor.betaFeedbackAnchor,
+.betaFeedbackAnchor.betaFeedbackAnchor:hover {
+	color: var(--ctp-link);
 }
 
 .friendListFooter.friendListFooter,
@@ -403,6 +440,15 @@
 	stroke: var(--ctp-ready);
 }
 
+/* Do not disturb — was #cf7f67 and #a0545a */
+:is(.ingame.ingame, .online, .offline) .SVGIcon_DoNotDisturb :is(circle, line) {
+	stroke: var(--ctp-danger);
+}
+
+.recentName.recentName {
+	color: var(--ctp-fg-muted);
+}
+
 /* Bar beside the avatar — was #6dcff6, #a1f410 and #9c8fd4 */
 .online.online ._3xUpb5DWXPFNcHHIcv-9pe {
 	background: var(--ctp-info);
@@ -448,6 +494,10 @@
 
 .friendGroup.friendGroup .groupName .groupIcon .SVGIcon_Group {
 	stroke: var(--ctp-fg-dim);
+}
+
+.ExpandPlusMinus.ExpandPlusMinus {
+	color: var(--ctp-fg-dim);
 }
 
 .groupName.groupName:hover {
@@ -873,6 +923,15 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 	color: var(--ctp-fg);
 }
 
+.expanded.expanded .detailsView {
+	background-color: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+.statCircle.statCircle {
+	background-color: var(--ctp-fg-dim);
+}
+
 /* Members online and in a game — were #6dcff6 and #a1f410 */
 .statMembersInGame.statMembersInGame {
 	color: var(--ctp-ready);
@@ -1085,7 +1144,44 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 	color: var(--ctp-fg-dim);
 }
 
+.notSelectable.notSelectable {
+	color: var(--ctp-danger);
+}
+
 /* A friend's menu: the game they are in, and notes about them */
+.contextMenuCheckMark.contextMenuCheckMark {
+	background-color: var(--ctp-brand);
+}
+
+.contextMenuItemHR.contextMenuItemHR {
+	background-color: var(--ctp-border);
+	color: var(--ctp-fg-dim);
+}
+
+.contextMenuUnselectable.contextMenuUnselectable:hover {
+	color: var(--ctp-fg-dim);
+}
+
+.contextMenuGameName.contextMenuGameName {
+	color: var(--ctp-fg);
+}
+
+.contextMenuGameOptions.contextMenuGameOptions.contextMenuPartyBeacon {
+	color: var(--ctp-ready);
+}
+
+.contextMenuGameOptions.contextMenuGameOptions .SVGIcon_Play {
+	border-color: var(--ctp-border-strong);
+}
+
+.contextMenuGameOptions.contextMenuGameOptions .SVGIcon_Play .playTriangle {
+	fill: var(--ctp-fg-dim);
+}
+
+.contextMenuGameOptions.contextMenuGameOptions:hover .SVGIcon_Play .playTriangle {
+	fill: var(--ctp-fg);
+}
+
 .contextMenuUnselectable.contextMenuUnselectable.disabled,
 :is(.contextMenuUnselectable.contextMenuUnselectable, .contextMenuGameTitle, .contextMenuBroadcast, .contextMenuGameOptions) {
 	background-color: var(--ctp-bg-alt);
