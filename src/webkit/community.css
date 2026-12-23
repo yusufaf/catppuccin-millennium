@@ -71,6 +71,21 @@ html:root .forum_topic_reply_count > img {
 	mix-blend-mode: difference;
 }
 
+/* Menus and dialogs — were #417a9b and #66c0f4; raised surfaces keep the text
+ * inside them readable */
+html:root :is(.hover_box, div.filterselect_options, .modal_box):not(#ctp) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+html:root .guide_home_category_selection:hover :is(.guide_home_category_name, .guide_home_category_count):not(#ctp) {
+	color: var(--ctp-brand-fg);
+}
+
+html:root div#footer.compact .footer_content #footerText a:hover {
+	color: var(--ctp-fg);
+}
+
 /* was #000000, #171a21 */
 .apphub_HeaderBottom.apphub_HeaderBottom,
 .apphub_SectionFilter.apphub_SectionFilter,

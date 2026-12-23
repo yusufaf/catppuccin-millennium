@@ -96,6 +96,25 @@ html:root .B2hj-u2WH-0-[data-accent-color='green']:not(#ctp) {
 	color: var(--ctp-brand-fg);
 }
 
+html:root :is(.KoUJweWUwjY-:hover .XAGO1LWGig0-, .vlV-ugrnJq4-:hover .dbXwRg0gpXw-):not(#ctp) {
+	color: var(--ctp-brand-fg);
+}
+
+/* Tabs of a sale page under the pointer — were rgb(206, 220, 144), set per sale */
+html:root .lCddIzY8s9c-:hover .IfKYdvlkwj4-:not(#ctp) {
+	color: var(--ctp-brand) !important;
+}
+
+/* was #9dc473 */
+html:root .cgwmRarnhq0-:not(#ctp) {
+	color: var(--ctp-ready);
+}
+
+/* Link buttons fill with the accent under the pointer */
+html:root .LLan086m3yE-.j8iZOirRLc8-:hover:not(#ctp) {
+	color: var(--ctp-brand-fg);
+}
+
 /* was #000000, #0f1924, #1b2129 */
 .FsYxDNcAXaI-.FsYxDNcAXaI-,
 .GMZfIVrEZB0-.GMZfIVrEZB0-,

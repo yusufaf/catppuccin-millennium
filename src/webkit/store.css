@@ -34,13 +34,34 @@ html:root .home_gift_card_link.home_gift_card_link {
 	color: var(--ctp-brand-fg);
 }
 
-html:root .wordmark .metacritic {
-	color: var(--ctp-fg);
-}
-
 html:root .package_contents_capsules_ctn.package_contents_capsules_ctn,
 html:root .search_results_filtered_warning > div {
 	background: var(--ctp-bg-deep);
+}
+
+/* Dropdown list — was #417a9b; a raised surface keeps its links readable */
+html:root .dropcontainer ul:not(#ctp) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* A checked filter keeps its accent fill under the pointer */
+html:root .tab_filter_control_row.checked:not(.disabled):hover:not(#ctp) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+html:root .game_area_dlc_row.odd:hover .game_area_dlc_price:not(#ctp) {
+	color: var(--ctp-brand-fg);
+}
+
+/* The icon is blended by difference (page.css), so the fill is white too */
+html:root .settings_tab:hover:not(#ctp) {
+	background-color: color-mix(in srgb, white 15%, transparent);
+}
+
+html:root .wordmark .metacritic:not(#ctp) {
+	color: var(--ctp-fg);
 }
 
 /* was #000000 */
