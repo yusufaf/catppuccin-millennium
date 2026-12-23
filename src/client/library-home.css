@@ -221,7 +221,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 .PartnerEventRowCapsule_Container.PartnerEventRowCapsule_Container._278jFDApipeB4kFsi44_F5:hover {
 	--news-row-summary-bg: color-mix(in srgb, var(--ctp-bg) 85%, transparent);
 	--news-row-summary-text-color: var(--ctp-fg);
-	--news-row-summary-type-color: var(--ctp-brand);
+	--news-row-summary-type-color: var(--ctp-brand-text);
 }
 
 ._7KUZpami6A8IsaXHbKg6Q._7KUZpami6A8IsaXHbKg6Q svg polygon {

@@ -1784,7 +1784,7 @@ button.DialogButton.DialogButton.createNewRoleButton svg {
 
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer:hover {
 	background-color: color-mix(in srgb, var(--ctp-presence-broadcast) 35%, transparent);
-	border-color: var(--ctp-presence-broadcast-fg);
+	border-color: var(--ctp-presence-broadcast);
 }
 
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .broadcastDetails {
@@ -1806,7 +1806,7 @@ button.DialogButton.DialogButton.createNewRoleButton svg {
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .thumbnail,
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer:hover .thumbnail {
 	background-color: var(--ctp-elevated);
-	border-color: var(--ctp-presence-broadcast-fg);
+	border-color: var(--ctp-presence-broadcast);
 }
 
 .watchPartyDialog.watchPartyDialog .watchOptionRow {
@@ -1850,7 +1850,7 @@ button.DialogButton.DialogButton.createNewRoleButton svg {
 }
 
 .ToggleBroadcastChat.ToggleBroadcastChat {
-	background-color: var(--ctp-presence-broadcast-fg);
+	background-color: var(--ctp-presence-broadcast);
 	color: var(--ctp-brand-fg);
 }
 

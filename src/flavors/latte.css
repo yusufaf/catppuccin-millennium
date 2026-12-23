@@ -30,5 +30,5 @@
     /* Lightest that text may be, as OKLCH lightness. 1 leaves every color as it is. */
     --ctp-text-lightness: 0.45;
     /* How far the names of away friends fade. Steam uses 0.5. */
-    --ctp-away-opacity: 0.85;
+    --ctp-away-opacity: 0.9;
 }

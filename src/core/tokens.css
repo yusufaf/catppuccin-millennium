@@ -30,13 +30,13 @@
 
 	/* Text. Latte's softer greys and hues are too light to read at text size, so
 	 * text gets a lightness limit from the flavor that keeps it at 4.5:1 or more on
-	 * every surface up to --ctp-elevated. Chroma drops along with it, because
+	 * every surface up to --ctp-elevated, and a placeholder on every field. Chroma drops along with it, because
 	 * orange clips to red otherwise. Dark flavors have no limit. */
 	--ctp-fg: var(--ctp-text, #cdd6f4);
 	--ctp-fg-muted: oklch(from var(--ctp-subtext1, #bac2de) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
 	--ctp-fg-dim: oklch(from var(--ctp-subtext0, #a6adc8) min(l, calc(var(--ctp-text-lightness, 1) + 0.015)) calc(c * min(1, calc(var(--ctp-text-lightness, 1) + 0.015) / l)) h);
 	--ctp-fg-disabled: var(--ctp-overlay1, #7f849c);
-	--ctp-fg-placeholder: oklch(from var(--ctp-overlay0, #6c7086) min(l, calc(var(--ctp-text-lightness, 1) + 0.07)) calc(c * min(1, calc(var(--ctp-text-lightness, 1) + 0.07) / l)) h);
+	--ctp-fg-placeholder: oklch(from var(--ctp-overlay0, #6c7086) min(l, calc(var(--ctp-text-lightness, 1) + 0.04)) calc(c * min(1, calc(var(--ctp-text-lightness, 1) + 0.04) / l)) h);
 
 	/* Brand / interaction */
 	--ctp-brand: var(--ctp-accent, var(--ctp-mauve, #cba6f7));

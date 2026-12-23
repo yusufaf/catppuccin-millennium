@@ -989,7 +989,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 /* Status line, watching a broadcast — was #c9bdf7, a fourth hue Steam uses to
  * keep this apart from plain "online" */
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.watchingbroadcast ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu {
-	color: var(--ctp-presence-broadcast-fg);
+	color: var(--ctp-presence-broadcast-text);
 }
 
 /* Avatar status ring — was #6dcff6 online, #bff02b in-game */
