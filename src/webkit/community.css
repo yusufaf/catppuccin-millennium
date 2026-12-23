@@ -99,7 +99,7 @@ html:root .profile_header_actions :is(.btn_profile_action, .btn_profile_action >
 
 /* Inventory: rarity colors come from each game and are picked for a dark
  * panel, so those lines keep a dark strip behind them */
-html:root .Bj8vGJI7AGo- .ZRy341OHOcI-[style*='color']:not(#ctp) {
+html:root .inventory_page_right .Bj8vGJI7AGo- .ZRy341OHOcI-:is([style*='; color:'], [style^='color:']):not(#ctp) {
 	background: color-mix(in srgb, black 80%, transparent);
 }
 
