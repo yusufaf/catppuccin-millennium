@@ -20,7 +20,7 @@
 
 /* Which cloud save is newer — was #59bf40 */
 .CloudConflictModalContent.CloudConflictModalContent .DialogChoiceDescription .Newer {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 /* Backups */
@@ -39,11 +39,11 @@
 
 /* The hash is Checkmark in the backup dialog — was #59bf40 */
 .AdaZjNmjZyFjebARyeD3d.AdaZjNmjZyFjebARyeD3d {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 .Exclamation.Exclamation {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Reports made of plain text — were #dcdedf on #23262e */
@@ -79,7 +79,7 @@
 /* Were #1a9fff */
 .ProductName.ProductName,
 ._8Uz6LLW9xjRoUVI56xELt._8Uz6LLW9xjRoUVI56xELt {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .InfoIconContainer.InfoIconContainer.InfoIconContainer:is(:hover, .gpfocus),
@@ -206,7 +206,7 @@
 }
 
 .PlayersDialog.PlayersDialog ._1Z8gkDy_OHZvAsWnkIu7MN.Blocked {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .PlayersList.PlayersList {

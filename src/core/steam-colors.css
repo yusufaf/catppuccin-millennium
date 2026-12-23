@@ -30,7 +30,7 @@
 /* The *active* navigation tab is styled through a state class on the parent,
  * which outranks the rule above. Both halves are doubled to clear it. */
 ._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 	border-color: var(--ctp-brand);
 }
 

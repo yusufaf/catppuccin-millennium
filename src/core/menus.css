@@ -52,7 +52,7 @@ html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
 
 /* Checked items — were #6dcff6 */
 ._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 ._1n7Wloe5jZ6fSuvV18NNWI._1n7Wloe5jZ6fSuvV18NNWI .contextMenuCheckMark {

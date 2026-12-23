@@ -42,7 +42,7 @@
 	--color-blue-8: var(--ctp-brand);
 	--color-blue-9: color-mix(in srgb, var(--ctp-brand) 92%, var(--ctp-fg));
 	--color-blue-10: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
-	--color-blue-11: color-mix(in srgb, var(--ctp-brand) 75%, var(--ctp-fg));
+	--color-blue-11: color-mix(in srgb, var(--ctp-brand-text) 75%, var(--ctp-fg));
 	--color-blue-12: color-mix(in srgb, var(--ctp-brand) 30%, var(--ctp-fg));
 	--color-accent-contrast: var(--ctp-brand-fg);
 

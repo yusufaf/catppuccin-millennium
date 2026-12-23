@@ -35,7 +35,7 @@
 }
 
 .SectionJumpBar.SectionJumpBar .View {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* Rows. The running download sits lower than the rest — was #0e141b */
@@ -83,7 +83,7 @@
 
 /* Was #59bf40 */
 .ContentType.ContentType .Icon.Check {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 .ContentTypeTooltip.ContentTypeTooltip {
@@ -91,7 +91,7 @@
 }
 
 .SectionItemStatus.SectionItemStatus .State.Error {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Links — were #1a9fff, and #99d4ff when hovered */
@@ -99,7 +99,7 @@
 .Throttle.Throttle:not(.NoThrottleLink):hover .ThrottleValue.ThrottleValue,
 .AutoUpdateHours.AutoUpdateHours.IsViewingLocalClient:is(:hover, :active) .UpdateHours,
 .AutoUpdateHours.AutoUpdateHours.IsViewingLocalClient:hover.NoHours {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 ._3kXEpnxa2qb5znYMSbKT0p._3kXEpnxa2qb5znYMSbKT0p._3kXEpnxa2qb5znYMSbKT0p:hover {
@@ -233,12 +233,12 @@
 }
 
 .LanPeer.LanPeer:hover .LanPeerHostName {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* Same two colors as the progress bars — were #1a9fff and #59bf40 */
 :is(.LegendRow, .DownloadGraphLegend):is(.LegendRow, .DownloadGraphLegend) ._33jqEbo2sBXJZ08w9BkdEM svg {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 :is(.LegendRow, .DownloadGraphLegend):is(.LegendRow, .DownloadGraphLegend) ._1QHr4A7EN2DgQfJIdu3rTh {
@@ -332,11 +332,11 @@
 }
 
 .ManagingRemoteClientName.ManagingRemoteClientName {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .ManagingRemoteClientName.ManagingRemoteClientName.SEwV3YKvrP0- {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 /* Download settings: update schedule and the per-game exceptions */
@@ -377,7 +377,7 @@
 
 /* Was #ff5500 */
 .ServiceRepairWarning.ServiceRepairWarning {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Status bar — text was #fff at 80%, icons #67707b, line of progress #1a9fff
@@ -397,7 +397,7 @@
 }
 
 .ProgressBarWrapper.ProgressBarWrapper .StatusLine {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .ProgressBarWrapper.ProgressBarWrapper .ProgressBar {

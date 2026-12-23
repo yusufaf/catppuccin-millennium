@@ -28,19 +28,22 @@
 	--ctp-border-strong: var(--ctp-surface2, #585b70);
 	--ctp-divider: var(--ctp-overlay0, #6c7086);
 
-	/* Text */
+	/* Text. Latte's softer greys and hues are too light to read at text size, so
+	 * text gets a lightness limit from the flavor that keeps it at 4.5:1 or more on
+	 * every surface up to --ctp-elevated. Chroma drops along with it, because
+	 * orange clips to red otherwise. Dark flavors have no limit. */
 	--ctp-fg: var(--ctp-text, #cdd6f4);
-	--ctp-fg-muted: var(--ctp-subtext1, #bac2de);
-	--ctp-fg-dim: var(--ctp-subtext0, #a6adc8);
+	--ctp-fg-muted: oklch(from var(--ctp-subtext1, #bac2de) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-fg-dim: oklch(from var(--ctp-subtext0, #a6adc8) min(l, calc(var(--ctp-text-lightness, 1) + 0.015)) calc(c * min(1, calc(var(--ctp-text-lightness, 1) + 0.015) / l)) h);
 	--ctp-fg-disabled: var(--ctp-overlay1, #7f849c);
-	--ctp-fg-placeholder: var(--ctp-overlay0, #6c7086);
+	--ctp-fg-placeholder: oklch(from var(--ctp-overlay0, #6c7086) min(l, calc(var(--ctp-text-lightness, 1) + 0.07)) calc(c * min(1, calc(var(--ctp-text-lightness, 1) + 0.07) / l)) h);
 
 	/* Brand / interaction */
 	--ctp-brand: var(--ctp-accent, var(--ctp-mauve, #cba6f7));
 	--ctp-brand-fg: var(--ctp-base, #1e1e2e);
 	--ctp-link: var(--ctp-blue, #89b4fa);
 	/* Link color on a raised surface, pulled toward the text color for Latte */
-	--ctp-link-fg: color-mix(in srgb, var(--ctp-link) 75%, var(--ctp-fg));
+	--ctp-link-fg: color-mix(in srgb, var(--ctp-link-text) 75%, var(--ctp-fg));
 	--ctp-focus: var(--ctp-brand);
 	--ctp-selection: var(--ctp-brand);
 
@@ -49,9 +52,19 @@
 	--ctp-warning: var(--ctp-yellow, #f9e2af);
 	--ctp-danger: var(--ctp-red, #f38ba8);
 	--ctp-info: var(--ctp-sky, #89dceb);
-	/* Installed and ready to play. Pulled toward the text color, so a label on it
-	 * stays readable on Latte */
-	--ctp-ready: color-mix(in srgb, var(--ctp-success) 75%, var(--ctp-fg));
+	/* Installed and ready to play. Pulled toward the text color and darkened on
+	 * Latte, so a label on it stays readable */
+	--ctp-ready: oklch(from color-mix(in srgb, var(--ctp-success) 75%, var(--ctp-fg)) min(l, calc(var(--ctp-text-lightness, 1) + 0.07)) calc(c * min(1, calc(var(--ctp-text-lightness, 1) + 0.07) / l)) h);
+
+	/* The accent and status colors as text. The plain ones are for fills, icons and
+	 * borders. */
+	--ctp-brand-text: oklch(from var(--ctp-brand) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-link-text: oklch(from var(--ctp-link) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-success-text: oklch(from var(--ctp-success) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-warning-text: oklch(from var(--ctp-warning) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-danger-text: oklch(from var(--ctp-danger) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-info-text: oklch(from var(--ctp-info) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-ready-text: color-mix(in srgb, var(--ctp-success-text) 75%, var(--ctp-fg));
 
 	/* Friend presence. Steam distinguishes these by colour alone, so they are
 	 * kept as separate hues and deliberately NOT tied to the accent — an
@@ -60,9 +73,10 @@
 	 * state needs a hue of its own. */
 	--ctp-presence-broadcast: var(--ctp-lavender, #b4befe);
 	/* The same hues as text, pulled toward the text color for Latte. In-game text
-	 * is --ctp-ready. */
-	--ctp-presence-online-fg: color-mix(in srgb, var(--ctp-info) 75%, var(--ctp-fg));
-	--ctp-presence-broadcast-fg: color-mix(in srgb, var(--ctp-presence-broadcast) 75%, var(--ctp-fg));
+	 * is --ctp-ready-text. */
+	--ctp-presence-broadcast-text: oklch(from var(--ctp-presence-broadcast) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
+	--ctp-presence-online-fg: color-mix(in srgb, var(--ctp-info-text) 75%, var(--ctp-fg));
+	--ctp-presence-broadcast-fg: color-mix(in srgb, var(--ctp-presence-broadcast-text) 75%, var(--ctp-fg));
 
 	/* Completion badges of the base game and of extra content. Told apart by
 	 * color alone, so these are fixed hues as well. */
@@ -83,7 +97,7 @@
 	 * color is readable on yellow in both light and dark flavors. */
 	--ctp-warning-bg: color-mix(in srgb, var(--ctp-warning) 25%, var(--ctp-bg));
 	/* Warning text on the page, pulled toward the text color for Latte */
-	--ctp-warning-fg: color-mix(in srgb, var(--ctp-warning) 45%, var(--ctp-fg));
+	--ctp-warning-fg: color-mix(in srgb, var(--ctp-warning-text) 45%, var(--ctp-fg));
 
 	/* Shape — kept as tokens so a slider condition can drive them later */
 	--ctp-radius-sm: 4px;

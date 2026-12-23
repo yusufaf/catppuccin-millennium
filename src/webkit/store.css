@@ -186,7 +186,7 @@ a.communitylink_points_shop_item.communitylink_points_shop_item.communitylink_ac
 /* was #000000, #a3cf06 */
 html:root #package_savings_bar {
 	background-color: var(--ctp-bg-deep);
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* was #ffffff, #000000, #1a9fff */
@@ -534,7 +534,7 @@ a._0JhQq90Mrho-._0JhQq90Mrho- {
 /* was #b5df20, #2c3c49 */
 ._9pgNwsujvcE-._9pgNwsujvcE- {
 	background: var(--ctp-elevated);
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* was #e1c48a, #827251, #e2c58b */
@@ -603,7 +603,7 @@ td.wht_wallet_pending.wht_wallet_pending {
 .DialogRequirementLabel.DialogRequirementLabel,
 ._7kcmgcwiz0A-._7kcmgcwiz0A-,
 span.disown_button.disown_button {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* was #8f98a0, #626366, #808891 */
@@ -812,7 +812,7 @@ a.game_area_details_specs_ctn.game_area_details_specs_ctn .label {
 ._0EeqCzGG-eI-._0EeqCzGG-eI-,
 .game_area_purchase_game.game_area_purchase_game b,
 .updateSubscriptionOptionPrice.updateSubscriptionOptionPrice {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* was #ff9900, #b89c50, #ff5500 */

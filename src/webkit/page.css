@@ -25,7 +25,7 @@ html:root body:not(#ctp) {
 	--blue-gradient-bg-muted-opaque: var(--ctp-bg-alt);
 	--bright-teal: var(--ctp-brand);
 	--green: var(--ctp-ready);
-	--color-green-11: var(--ctp-ready);
+	--color-green-11: var(--ctp-ready-text);
 	--multi-color-bg-gradient-1: var(--ctp-card);
 	--multi-color-bg-gradient-2: var(--ctp-card);
 
@@ -36,7 +36,7 @@ html:root body:not(#ctp) {
 	--footer-bg-color: var(--ctp-bg-deep);
 	--main-text-color: var(--ctp-fg);
 	--popover-background: var(--ctp-elevated);
-	--required-tag-color: var(--ctp-ready);
+	--required-tag-color: var(--ctp-ready-text);
 	--excluded-tag-color: var(--ctp-warning-fg);
 }
 
@@ -76,7 +76,7 @@ html a:where(:not(.noOpinionatedGlobalStyles a)) {
 }
 
 html a:hover:where(:not(.noOpinionatedGlobalStyles a)) {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 html:root body:not(.rewards) :is(.page_content_ctn, .page_content) :is(h2, h3) {
@@ -215,7 +215,7 @@ html:root .discount_original_price:not(#ctp)::before {
 
 /* Review scores keep their meaning */
 html:root .game_review_summary {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 html:root .game_review_summary.mixed {
@@ -223,7 +223,7 @@ html:root .game_review_summary.mixed {
 }
 
 html:root .game_review_summary.positive {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 html:root .game_review_summary.not_enough_reviews {

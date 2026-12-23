@@ -78,11 +78,11 @@
 
 /* Was #1a9fff */
 .AppProperties.AppProperties .DialogBody .BlueHighlight {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .AppProperties.AppProperties .LocalFilesLink a {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .AppProperties.AppProperties .LocalFilesLink a:hover {
@@ -90,7 +90,7 @@
 }
 
 .AppProperties.AppProperties .DialogBody ._3f8daUmkww5jZslEnTnEaV {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .AppProperties.AppProperties .DialogBody .SectionTopLine {
@@ -99,7 +99,7 @@
 
 /* Was #ffc82c */
 .OfflineWarning.OfflineWarning {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Was #3b3f48 at 50%, and #464d58 when hovered */

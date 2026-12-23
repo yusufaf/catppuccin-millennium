@@ -95,7 +95,7 @@
 }
 
 .DesktopToastPopup.DesktopToastPopup:hover .DesktopToastBackground.DesktopToastBackground {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* Friend toasts. Each state keeps its own hue — were #e3ffc2, #91c257 and
@@ -103,12 +103,12 @@
 .DesktopToastTemplate.DesktopToastTemplate :is(.IngameTitle, .FriendInGameAppColor),
 .FriendGame.FriendGame,
 .FriendInGameAppColor.FriendInGameAppColor {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 .DesktopToastTemplate.DesktopToastTemplate .OnlineTitle,
 .FriendOnlineColor.FriendOnlineColor {
-	color: var(--ctp-info);
+	color: var(--ctp-info-text);
 }
 
 .DesktopToastTemplate.DesktopToastTemplate .GroupMessageUserName,
@@ -135,7 +135,7 @@
 
 /* Dot on a new row — was #57a11c */
 .NewIndicator.NewIndicator svg {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 .FriendIndicator.FriendIndicator.FriendIndicator {
@@ -172,7 +172,7 @@
 
 /* Was #d2b76a */
 .GameRecordingLogo.GameRecordingLogo svg {
-	color: var(--ctp-warning);
+	color: var(--ctp-warning-text);
 }
 
 /* Dismiss button — was #8b929a, and #8a220f when hovered */
@@ -186,7 +186,7 @@
 
 /* Was #ffc82c */
 .Yellow.Yellow {
-	color: var(--ctp-warning);
+	color: var(--ctp-warning-text);
 }
 
 /* Was #fff on #0e141b */

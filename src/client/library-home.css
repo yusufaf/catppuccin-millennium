@@ -81,7 +81,7 @@
 }
 
 .CollectionOptionsRightJustified.CollectionOptionsRightJustified .ShowingReadyToPlay {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .CollectionOptionsRightJustified.CollectionOptionsRightJustified .SVGIcon_Installed {
@@ -147,7 +147,7 @@
 /* Was #1e90ff */
 .CoverSizePickerContainer.CoverSizePickerContainer .CoverSizePicker._2uzBHe_-3BsqBGh2Ovg0Nn {
 	--library-coversizepicker-icon-fill: var(--ctp-brand);
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Slider {
@@ -297,7 +297,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 /* Kinds of news: updates, sales, events, livestreams. The label names the kind
  * too, so it does no harm when one of these matches the accent. */
 ._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 ._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU._3a8OV6RnNIFEP1qrjio_QS,
@@ -307,17 +307,17 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 ._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU:is(._1ojisp652alyE1_QPbb7t3, ._1PWPAOvQSOcqgBUOK6Qjuf),
 ._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3:is(._3MFItBS7mzl0KUY8rGlRVR, .PyrxQAzTPltF7zR7liLwc) {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 ._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU:is(._2sLzTPnpdniw73JXezyJH2, ._1EJGZLpjcpUub7dfCHCZUp, ._1v4rE5A_gYI_XUSlR_IlQU),
 ._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3:is(.MYncehPXClENgF4g0sd5p, ._2qrafKz-Brh1U6gnHXpGf4, ._33xkNOnLZEjnPz1LQlSHeA) {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 ._1CHMXiWOqnIysQxRkfNncU._1CHMXiWOqnIysQxRkfNncU.bOoe-_rU7t3I14HXKMBMs,
 ._2_b6LXxlIy7eEuPc0QGvOE._2_b6LXxlIy7eEuPc0QGvOE ._1Xl958eTmxy8PqRiG5qMN3._1L8RnIfWM1T6AMso4NWh6Z {
-	color: color-mix(in srgb, var(--ctp-presence-broadcast) 75%, var(--ctp-fg));
+	color: var(--ctp-presence-broadcast-fg);
 }
 
 /* Large updates of games you play — was #303030 with a #47bfff button */
@@ -363,7 +363,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 }
 
 .InGameGame.InGameGame ._15rrZcW27Qo2PQ_U9T9gQG {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .InGameGame.InGameGame .ho5QoRrgV_CBMhtyuWHG6 {
@@ -424,7 +424,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 .AppPortraitBanner.AppPortraitBanner.ComingSoonBanner {
 	background-color: var(--ctp-elevated);
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .LibraryItemUpdateBadge.LibraryItemUpdateBadge ._3ezYo41AlVbEsm7a4T5foZ,
@@ -466,7 +466,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 .FriendsBar.FriendsBar .IconsRestCount {
 	background: var(--ctp-elevated);
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .FriendsBar.FriendsBar .SummaryLeader {
@@ -496,7 +496,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 /* Were #64c5f2 */
 .GameUpdatedContainer.GameUpdatedContainer .ImportantUpdate,
 ._1KHOCigl8AaK2eHxQqPMlc._1KHOCigl8AaK2eHxQqPMlc .DownloadContainer :is(.DownloadStatusTitle, .DownloadStatusDetails) {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 ._1KHOCigl8AaK2eHxQqPMlc._1KHOCigl8AaK2eHxQqPMlc,
@@ -515,7 +515,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 /* Were #a1f410 and #a8ff00 */
 ._3_0Qbu8IAsqsv_6W5AxRhe._3_0Qbu8IAsqsv_6W5AxRhe .dfy8sRBn82Ozvw4RiqewN .FriendsLabel {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 ._3_0Qbu8IAsqsv_6W5AxRhe._3_0Qbu8IAsqsv_6W5AxRhe .dfy8sRBn82Ozvw4RiqewN .FriendsCircle {

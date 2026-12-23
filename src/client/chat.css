@@ -418,7 +418,7 @@ html:is(.client_chat_frame.client_chat_frame, .web_chat_frame) body.ContextMenuP
 .msg.msg a,
 .msg.msg .msgText>a {
 	border-bottom-color: color-mix(in srgb, var(--ctp-link) 60%, transparent);
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .msg.msg a:hover,
@@ -433,7 +433,7 @@ html:is(.client_chat_frame.client_chat_frame, .web_chat_frame) body.ContextMenuP
 
 /* Names, by presence. Your own is a step quieter, as in Steam. */
 .SpeakerName_InGame.SpeakerName_InGame {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .SpeakerName_Online.SpeakerName_Online {
@@ -565,7 +565,7 @@ html:is(.client_chat_frame.client_chat_frame, .web_chat_frame) body.ContextMenuP
 
 .ChatMessageErrorSendingAlert.ChatMessageErrorSendingAlert {
 	background-color: color-mix(in srgb, var(--ctp-danger) 15%, transparent);
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Mentions — were #8d8d8d on #313236, and #fff on #6b7080 for you */
@@ -650,7 +650,7 @@ span.mention.mention.me {
 .msg.msg .filteredURL.bb_removedlink {
 	background-color: color-mix(in srgb, var(--ctp-danger) 12%, var(--ctp-bg-deep));
 	border-color: var(--ctp-danger);
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .msg.msg .filteredURL.bb_removedlink .SVGIcon_Caution .triangle path {
@@ -684,7 +684,7 @@ span.mention.mention.me {
 }
 
 .SuspiciousSenderNotice.SuspiciousSenderNotice .SuspiciousSenderText {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .SuspiciousSenderNotice.SuspiciousSenderNotice .SuspiciousSenderAction {
@@ -717,7 +717,7 @@ span.mention.mention.me {
 }
 
 .ChatNoticeBody.ChatNoticeBody .ExplanationHeader {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .ChatNoticeBody.ChatNoticeBody .ExplanationSharedGroup,
@@ -953,7 +953,7 @@ span.mentionSearchMatch.mentionSearchMatch {
 }
 
 .AddonPickerMessage.AddonPickerMessage a {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .GetFestive.GetFestive>a {
@@ -1051,7 +1051,7 @@ span.mentionSearchMatch.mentionSearchMatch {
 
 .ChatMessageInvite.ChatMessageInvite.InviteExpired .inviteURLLink {
 	background-color: color-mix(in srgb, var(--ctp-danger) 15%, var(--ctp-bg-deep));
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 :is(.VoiceChannelDetails.VoiceChannelDetails, .gameInviteMsg) .playingWithLine {
@@ -1288,7 +1288,7 @@ body.in_global_drag.in_global_drag .dropTargetBox:hover {
 
 /* Link previews. Title was #aad8ec, the URL strip #8fc3d8. */
 .msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title:hover {
@@ -1326,7 +1326,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 
 .DynamicLink_Name.DynamicLink_Name {
 	border-bottom-color: color-mix(in srgb, var(--ctp-link) 60%, transparent);
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .DynamicLink_URL.DynamicLink_URL a,
@@ -1360,7 +1360,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 
 .chatImageContainer.chatImageContainer .LoadingImage a,
 .chatImageContainer.chatImageContainer .LoadingImage a:hover {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .chatImageContainer.chatImageContainer.FailedToLoad {
@@ -1371,7 +1371,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 
 .msg.msg .FailedToLoadImage a,
 .msg.msg .FailedToLoadImage a:hover {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .spoilerLabelContainer.spoilerLabelContainer .BBCodeResizableComponent.chatVideoContainer:not(.Minimized) {
@@ -1413,7 +1413,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 }
 
 .ChatMessageSteamStore_Failed.ChatMessageSteamStore_Failed .URLSent {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .ChatMessageSteamStore_MainMedia.ChatMessageSteamStore_MainMedia,
@@ -1473,7 +1473,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 }
 
 .FailedToLoadImage.FailedToLoadImage span {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Full size picture in its own window */
@@ -1511,11 +1511,11 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 }
 
 .CodeMessage.CodeMessage :is(.str, .atv) {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 .CodeMessage.CodeMessage :is(.kwd, .tag) {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .CodeMessage.CodeMessage .com {
@@ -1523,7 +1523,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 }
 
 .CodeMessage.CodeMessage :is(.typ, .lit, .dec) {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .CodeMessage.CodeMessage .atn {
@@ -1636,7 +1636,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 }
 
 .ChatGroupSettingsChannels_Row.ChatGroupSettingsChannels_Row .ChannelDeleteButton:hover {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .Page_GroupSettings_Save.Page_GroupSettings_Save .groupChatUpgradeIcon .SVGIcon_Upgrade path {
@@ -1644,7 +1644,7 @@ a.ChatMessageTweet_Body.ChatMessageTweet_Body {
 }
 
 .Page_GroupSettings_Save.Page_GroupSettings_Save .ErrorWhileSaving {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .roleSubtitle.roleSubtitle,
@@ -1784,7 +1784,7 @@ button.DialogButton.DialogButton.createNewRoleButton svg {
 
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer:hover {
 	background-color: color-mix(in srgb, var(--ctp-presence-broadcast) 35%, transparent);
-	border-color: var(--ctp-presence-broadcast);
+	border-color: var(--ctp-presence-broadcast-fg);
 }
 
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .broadcastDetails {
@@ -1806,7 +1806,7 @@ button.DialogButton.DialogButton.createNewRoleButton svg {
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer .thumbnail,
 .chatRoomGroupHeader.chatRoomGroupHeader .broadcastInfoContainer:hover .thumbnail {
 	background-color: var(--ctp-elevated);
-	border-color: var(--ctp-presence-broadcast);
+	border-color: var(--ctp-presence-broadcast-fg);
 }
 
 .watchPartyDialog.watchPartyDialog .watchOptionRow {
@@ -1850,7 +1850,7 @@ button.DialogButton.DialogButton.createNewRoleButton svg {
 }
 
 .ToggleBroadcastChat.ToggleBroadcastChat {
-	background-color: var(--ctp-presence-broadcast);
+	background-color: var(--ctp-presence-broadcast-fg);
 	color: var(--ctp-brand-fg);
 }
 

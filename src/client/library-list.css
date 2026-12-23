@@ -72,7 +72,7 @@
 }
 
 ._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .FilterBucketLabel {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 ._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .FilterBucketBoxes ._1J53P1yXTWlwJRyCAzMQei ._3VddNiXyMYFjWRF3LPyKA2 {
@@ -223,13 +223,13 @@
 ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ.Selected._1LVQp3h_vGOZ8TuDUEge0k,
 .Selected.Selected ._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k,
 ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ .GameListEntryContainer .DownloadProgress {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK,
 ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK .DownloadProgress,
 ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK .GameListEntryContainer .DownloadProgress {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ .GameListEntryContainer .DownloadDash {
@@ -337,7 +337,7 @@
 }
 
 .CollectionSummary.CollectionSummary {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .u1xD3KJEgksF_J_5TLZzO.u1xD3KJEgksF_J_5TLZzO ._2Th-vimU76KOpmdy45yu52 {

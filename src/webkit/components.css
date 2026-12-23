@@ -17,7 +17,7 @@ html:root :is(.uvMq4Z5tbyE-, .PgQLUbneMyk-, .Fn08FaIrTv4-) {
 
 /* was #9dc473 */
 html:root .ycVqcJP-LMc-:not(#ctp) {
-	--text-color: var(--ctp-ready);
+	--text-color: var(--ctp-ready-text);
 }
 
 /* was white at 20% and #3b3d40 */
@@ -102,7 +102,7 @@ html:root :is(.KoUJweWUwjY-:hover .XAGO1LWGig0-, .vlV-ugrnJq4-:hover .dbXwRg0gpX
 
 /* Tabs of a sale page under the pointer — were rgb(206, 220, 144), set per sale */
 html:root .lCddIzY8s9c-:hover .IfKYdvlkwj4-:not(#ctp) {
-	color: var(--ctp-brand) !important;
+	color: var(--ctp-brand-text) !important;
 }
 
 
@@ -814,7 +814,7 @@ html.client.client .XLbP8xOkCYw- {
 ._0uIJq8Pia8Q-._0uIJq8Pia8Q-.hbW8A859huY-,
 .ar-Pie428S4-.ar-Pie428S4-,
 .xSTBvIaoqLM-.xSTBvIaoqLM- {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* was #6b8aaa, #ffffff, #8b929a */
@@ -1065,7 +1065,7 @@ svg.Tg0pxtzBwV4-.Tg0pxtzBwV4- {
 .rsMD9WnTopA-.rsMD9WnTopA-,
 .sNExYpOoTBo-.sNExYpOoTBo- .aiiAQfGUCCo-,
 .tEaZ3IqY0Nk-.tEaZ3IqY0Nk- .k1TOwivfAZk- {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* was #ffc82c, #ffc53d */

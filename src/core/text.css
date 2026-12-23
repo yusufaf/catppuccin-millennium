@@ -80,7 +80,7 @@
  * Steam's own rule and no more, so links drawn as buttons keep their color. */
 html .DialogBody a,
 html .DialogBodyText p a {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 html .DialogBody a:hover,
@@ -102,7 +102,7 @@ html .DialogBodyText p a:hover {
 /* Were #4297f8 and #52b8e0 */
 .DialogHighlight.DialogHighlight,
 .DialogBodyNotificationBar.DialogBodyNotificationBar {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .DialogBodyNotificationBar.DialogBodyNotificationBar .SVGIcon_Lock .topLock {
@@ -117,14 +117,14 @@ html .DialogBodyText p a:hover {
 .DialogInputRequirementLabel.DialogInputRequirementLabel,
 .DialogRequirementLabel.DialogRequirementLabel,
 .DialogLabel.DialogLabel.DialogLabel.Required {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Messages under a field or in a box — text was #c44848, #b8860b and #556b2f,
  * and #fff on the last two when filled */
 :is(.ErrorStyles, .ErrorStylesWithIcon):is(.ErrorStyles, .ErrorStylesWithIcon),
 :is(.ErrorStyles, .ErrorStylesWithIcon):is(.ErrorStyles, .ErrorStylesWithIcon) > div {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 :is(.WarningStyles, .WarningStylesWithIcon):is(.WarningStyles, .WarningStylesWithIcon) {

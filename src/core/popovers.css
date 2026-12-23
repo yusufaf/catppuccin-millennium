@@ -67,7 +67,7 @@
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame,
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame .richPresence,
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame .gameState {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .miniProfileContent.miniProfileContent .miniProfilePlayer.watchingbroadcast .personaName:not(.hasNickname) .personaNameLabel,
@@ -114,9 +114,9 @@
 
 /* Were #c34a48bf and #b89c50bf */
 .miniProfileContent.miniProfileContent .miniProfileBlocked {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .miniProfileContent.miniProfileContent .miniProfileNotFriends {
-	color: var(--ctp-warning);
+	color: var(--ctp-warning-text);
 }

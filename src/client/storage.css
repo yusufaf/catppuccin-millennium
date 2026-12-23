@@ -32,7 +32,7 @@
 .InstallFolder.InstallFolder .FolderInfo svg,
 ._2Kd9iR6ekFY-._2Kd9iR6ekFY- .FolderInfo svg,
 .InstallDropdownOption.InstallDropdownOption.InstallDropdownOption .DriveName.DriveName svg {
-	color: var(--ctp-warning);
+	color: var(--ctp-warning-text);
 }
 
 .InstallFolder.InstallFolder:is(:hover, :focus) {
@@ -264,5 +264,5 @@
 /* Were #ffc82c. Plain text on Latte's light page, so not the yellow itself. */
 .FolderOption.FolderOption.FolderOption .FolderFlag.Warning,
 .NoticeInstallFolder.NoticeInstallFolder {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
