@@ -124,16 +124,17 @@
 	color: var(--ctp-fg-muted);
 }
 
-/* Bar beside an avatar — was #236c39 around #4cb4ff, #59bf40 or #67707b */
-.AvatarStatus.AvatarStatus.online {
+/* Bar beside an avatar — was #236c39 around #4cb4ff, #59bf40 or #67707b.
+ * AvatarStatus does not cover two of Steam's copies of it */
+:is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-):is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-).online {
 	background-color: var(--ctp-info);
 }
 
-.AvatarStatus.AvatarStatus.ingame {
+:is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-):is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-).ingame {
 	background-color: var(--ctp-success);
 }
 
-.AvatarStatus.AvatarStatus.offline {
+:is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-):is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-).offline {
 	background-color: var(--ctp-fg-dim);
 }
 
@@ -297,6 +298,6 @@
 	color: var(--ctp-fg);
 }
 
-.ShortTemplate.ShortTemplate.CJ2DTcZBMLE- .AvatarStatus {
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE- .f0Hsd0awDV4- {
 	border-color: var(--ctp-border);
 }
