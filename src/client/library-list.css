@@ -27,6 +27,15 @@
 	color: var(--ctp-fg-muted);
 }
 
+/* Closes the filter panel — was #fff */
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .LKj-lT-AOow- svg line {
+	stroke: var(--ctp-fg-dim);
+}
+
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .LKj-lT-AOow-:hover svg line {
+	stroke: var(--ctp-fg);
+}
+
 /* Filter panel — was #3f4047 */
 ._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer .AdvancedSearchPaneContainer:before,
 ._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer .AdvancedSearchPaneContainer .AdvancedSearchPane {
@@ -91,6 +100,35 @@
 ._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .DialogInput_Wrapper .DialogTextInputBase,
 ._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .FilterBucket .DialogInput_Wrapper .DialogTextInputBase:hover {
 	background: var(--ctp-bg-deep);
+}
+
+/* Its dropdowns — were #ccc on #52535b, and #fff on #639eff once set */
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI ._DialogInputContainer._DialogInputContainer {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI ._DialogInputContainer.DialogDropDown.DialogDropDown:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI ._DialogInputContainer.DialogDropDown .DialogDropDown_Arrow svg {
+	fill: var(--ctp-fg-dim);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .yMYyx7RJJc8- ._DialogInputContainer.DialogDropDown.DialogDropDown,
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .yMYyx7RJJc8- ._DialogInputContainer.DialogDropDown.DialogDropDown:hover {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .yMYyx7RJJc8- ._DialogInputContainer .DialogDropDown_CurrentDisplay {
+	color: inherit;
+}
+
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI .yMYyx7RJJc8- ._DialogInputContainer.DialogDropDown .DialogDropDown_Arrow svg {
+	fill: var(--ctp-brand-fg);
 }
 
 /* Filters typed into the search bar — were #1e90ff, and #8f3636 for one that

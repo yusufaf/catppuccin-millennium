@@ -82,3 +82,21 @@
 	background-color: var(--ctp-elevated-hover);
 	border-color: var(--ctp-border-strong);
 }
+
+/* The game's artwork behind the page. Steam darkens it to 60%, which hides dark
+ * text on Latte, so it is only a faint tint here. */
+.ODpLjkbgMnhnQTcm8ZCMO.ODpLjkbgMnhnQTcm8ZCMO ._3Fjw7Sm_QUgOr8r3khWTSm {
+	backdrop-filter: blur(20px);
+	background: linear-gradient(color-mix(in srgb, var(--ctp-bg) 88%, transparent), var(--ctp-bg));
+}
+
+/* Friends who play the game — were #191d25, fading to blue once one is picked */
+.FriendCompareBox.FriendCompareBox,
+.FriendCompareBoxOpen.FriendCompareBoxOpen {
+	background: var(--ctp-card);
+}
+
+/* Count of rare achievements — was #d5af44 */
+.hyh2usV4JzY-.hyh2usV4JzY- {
+	--text-color: var(--ctp-warning-text);
+}

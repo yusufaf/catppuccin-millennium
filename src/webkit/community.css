@@ -132,10 +132,10 @@ html:root .inventory_page_right .Bj8vGJI7AGo- .ZRy341OHOcI-:is([style*='; color:
 	background: none;
 }
 
-/* Frame of the item details. Steam writes the item's rarity color inline, and
- * the plain grey for items that have none. */
-.inventory_iteminfo.inventory_iteminfo[style*='rgb(58, 58, 58)'] {
-	border-color: var(--ctp-border) !important;
+/* Frame of the item details. Steam writes the item's rarity color into --border
+ * inline, and this plain grey for items that have none. */
+.wAh8JbvC0H0-.wAh8JbvC0H0-[style*='3A3A3A'] {
+	border-color: var(--ctp-border);
 }
 
 /* Arrows of the category filter, the workshop sections and View Stats: white

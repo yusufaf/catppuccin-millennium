@@ -485,8 +485,14 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 }
 
 :is(.ScreenshotCaption.ScreenshotCaption, .VideoTitle).HasCaption {
-	background-image: linear-gradient(90deg, var(--ctp-elevated) 35%, transparent 100%);
+	background-color: var(--ctp-elevated);
+	background-image: none;
 	color: var(--ctp-fg);
+}
+
+/* Upload date — was #fff at 33% */
+._1pdQdoLxwmuMZpXXNHI2Uo._1pdQdoLxwmuMZpXXNHI2Uo._1pdQdoLxwmuMZpXXNHI2Uo .TimeStamp {
+	color: var(--ctp-fg-dim);
 }
 
 :is(.ScreenshotCaption.ScreenshotCaption, .VideoTitle).HasCaption .IYDCY3MhJV7rB4ftg78kA,
@@ -555,6 +561,11 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 .ActivityCommentThread.ActivityCommentThread .Comment .CommentBody .CommentControls .n-qlRG1MHN-y7LM_7dvhs .KVWDbzqXIVd8YwEdXLhTx {
 	fill: var(--ctp-fg-dim);
 	stroke: var(--ctp-fg-dim);
+}
+
+/* Reply box — was #94a1a6 at 56% */
+._3x31AgESSlUqX3D4MTHv2m._3x31AgESSlUqX3D4MTHv2m .PostTextEntryArea::placeholder {
+	color: var(--ctp-fg-placeholder);
 }
 
 /* Comments — were #a0a0a0 on #24282f */
@@ -721,6 +732,46 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 /* Panels on the right. Text without a color of its own was #fff. */
 .AppDetailsSection.AppDetailsSection {
 	color: var(--ctp-fg);
+}
+
+/* Links at the foot of a panel — were #8c9193, and #cacbcd on a faint grey for
+ * the one to write a review */
+button.DialogButton.AppDetailsButton.AppDetailsButton.AppDetailsButton {
+	color: var(--ctp-fg-dim);
+}
+
+button.DialogButton.AppDetailsButton.AppDetailsButton.AppDetailsButton:hover {
+	color: var(--ctp-fg);
+}
+
+button.DialogButton.AppDetailsButton.AppDetailsButton.AppDetailsButton.MoreVisible {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+button.DialogButton.AppDetailsButton.AppDetailsButton.AppDetailsButton:is(._3nJyYxGQ3kdwwabPmxNnMe, ._2bJqZ-CdH4oxe-VpUp0yvW, .Q7tULXy1gQNG1eU--hN27, .MoreVisible):hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* The "?" beside a panel title — was #fff at 55% on #fff at 17% */
+.MoreInfoIcon.MoreInfoIcon {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-muted);
+}
+
+/* Back to the top of the page — was #7cc4ff on a blue gradient, twice as
+ * bright when hovered */
+.ScrollToTopButton.ScrollToTopButton div {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.ScrollToTopButton.ScrollToTopButton.ScrollToTopButton:hover {
+	filter: none;
+}
+
+.ScrollToTopButton.ScrollToTopButton:hover div {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
 }
 
 /* The box at the top of a panel, as in "You've unlocked 5/10" — was #ccc on a
@@ -929,6 +980,11 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 .AuthorSection.AuthorSection {
 	background: var(--ctp-card);
 	color: var(--ctp-fg-dim);
+}
+
+/* Foot of the workshop panel: a dark blue grid picture */
+._16XMX-NFf5I-._16XMX-NFf5I- {
+	background: none;
 }
 
 /* Workshop — were #ccc and #888 on #1d2227 */
