@@ -369,6 +369,11 @@
 	opacity: var(--ctp-away-opacity, 0.5);
 }
 
+/* The name of an away friend already fades, asterisk included */
+.friend.awayOrSnooze :is(.labelHolder, .playerNameQuickAccessContainer) .playerNicknameBracket.playerNicknameBracket {
+	opacity: 1;
+}
+
 .friend.friend.online {
 	color: var(--ctp-presence-online-fg);
 }
