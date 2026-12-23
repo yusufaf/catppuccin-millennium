@@ -102,9 +102,11 @@
 }
 
 /* How far each set is. Steam marks this as its faintest text, which the theme
- * keeps for disabled controls. */
+ * keeps for disabled controls. The second is the count of finished extra content,
+ * which was #b658c4. */
 .SummaryHeading.SummaryHeading {
 	--color-text-body-note: var(--ctp-fg-dim);
+	--color-plum-10: var(--ctp-dlc-text);
 }
 
 /* Heading of a set — was #2d5289 fading to #31456c, or purple for extra content.
@@ -112,6 +114,7 @@
 .GroupHeader.GroupHeader {
 	--background: color-mix(in srgb, var(--ctp-base-game) 22%, var(--ctp-bg));
 	--background-dark: color-mix(in srgb, var(--ctp-base-game) 12%, var(--ctp-bg));
+	--color-blue-8: var(--ctp-base-game);
 }
 
 .BaseGroup.BaseGroup {

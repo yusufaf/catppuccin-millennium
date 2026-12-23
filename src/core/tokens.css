@@ -82,6 +82,7 @@
 	 * color alone, so these are fixed hues as well. */
 	--ctp-base-game: var(--ctp-mauve, #cba6f7);
 	--ctp-dlc: var(--ctp-pink, #f5c2e7);
+	--ctp-dlc-text: oklch(from var(--ctp-dlc) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
 
 	/* What a drive is filled with. Told apart by color alone, so like presence
 	 * these are fixed hues that the accent cannot collide with. */
