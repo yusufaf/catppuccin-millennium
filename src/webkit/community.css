@@ -1,0 +1,599 @@
+/*
+ * Community pages with Steam's long-standing public class names: home, hubs,
+ * discussions, guides, groups and the workshop front page. Rules shared with
+ * the store are here too.
+ */
+
+/* Frame around an avatar. Presence is told apart by color alone, so these are
+ * the fixed presence hues. */
+html:root :is(.playerAvatar, .appHubIconHolder).online {
+	background: var(--ctp-info);
+}
+
+html:root :is(.playerAvatar, .appHubIconHolder).in-game {
+	background: var(--ctp-success);
+}
+
+html:root :is(.playerAvatar, .appHubIconHolder).offline {
+	background: var(--ctp-border-strong);
+}
+
+html:root :is(.playerAvatar, .appHubIconHolder) img {
+	background: none;
+}
+
+/* Blue artwork behind cards, groups and lists */
+html:root :is(.detailBox, .group_content, .group_content_rule, .apphub_HeaderBottomBG, .apphub_CardAnnouncementBG, .apphub_CardBG, .apphub_CardContentType, .profile_header_bg_texture, .joinchat_bg):not(#ctp) {
+	background-image: none;
+}
+
+html:root :is(.searchTextContainer, .discussionSearchTextContainer, .searchApps, .primary_panel, .primary_panel_border):not(#ctp) {
+	background: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+html:root .discussionSearchTextContainer::before {
+	background: none;
+}
+
+html:root .rightbox_list_selection_background:not(#ctp) {
+	background: var(--ctp-elevated);
+}
+
+html:root .joinchat_bg:not(#ctp) {
+	background-color: var(--ctp-elevated);
+}
+
+html:root :is(.apphub_CardContentNewsFade, .UserReviewCardContent_Footer .gradient):not(#ctp) {
+	background: linear-gradient(transparent, var(--ctp-bg-deep));
+}
+
+html:root .apphub_HubDivider:not(#ctp) {
+	background: var(--ctp-border);
+}
+
+html:root .apphub_CardContentSpeechCorner:not(#ctp) {
+	display: none;
+}
+
+/* Side panels — were black at 20% to 50%, left to right */
+html:root .rightbox:not(#ctp) {
+	background-image: none;
+}
+
+html:root .group_overview_announcement_footer:not(#ctp),
+html:root .group_overview_announcement_footer > span:not(#ctp) {
+	color: var(--ctp-fg-dim);
+}
+
+/* White speech bubble next to a reply count; see the icon rule in page.css */
+html:root .forum_topic_reply_count > img {
+	mix-blend-mode: difference;
+}
+
+/* was #000000, #171a21 */
+.apphub_HeaderBottom.apphub_HeaderBottom,
+.apphub_SectionFilter.apphub_SectionFilter,
+.forum_newtopic_box.forum_newtopic_box,
+.popup_block.popup_block .popup_body,
+.profile_rightcol.profile_rightcol,
+.rightbox.rightbox {
+	background-color: var(--ctp-bg-alt);
+}
+
+/* was #8f98a0, #000000, #151f2c */
+.forum_newtopic_header.forum_newtopic_header,
+.forum_paging.forum_paging,
+.hover_user_action_history.hover_user_action_history {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #000000, #dadada */
+.group_tab.group_tab {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg);
+}
+
+/* was #000000, #0d131b */
+.apphub_Card.apphub_Card,
+.browseAppsTitleContainer.browseAppsTitleContainer,
+.modal_frame.modal_frame,
+div.profile_page.profile_page,
+html:root #modalBG,
+html:root #modalContentFrameContainer,
+html:root #modalContentWait {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* was #304a66, #000000 */
+#modalContent.modal_frame.modal_frame {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+}
+
+/* was #272f38, #000000 */
+.apphub_StoreInfoHeader.apphub_StoreInfoHeader {
+	background-color: var(--ctp-bg-deep);
+	border-top-color: var(--ctp-border);
+}
+
+/* was #000000, #949491 */
+.grouppage_header_label.grouppage_header_label {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #000000, #ffffff */
+.grouppage_header_name.grouppage_header_name {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+/* was #417a9b, #c6d4df, #ffffff */
+.hover_box.hover_box,
+div.filterselect_options.filterselect_options {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #1a2635 */
+.modal_box.modal_box .modal_box_ctn {
+	background-color: var(--ctp-card);
+}
+
+/* was #1e323f, #000000 */
+.rightSectionDivider.rightSectionDivider,
+.rightbox.rightbox .rule,
+div.rule.rule {
+	background-color: var(--ctp-card);
+	border-top-color: var(--ctp-border);
+}
+
+/* was #272f38, #ffffff */
+.apphub_CardContentGuideTitle.apphub_CardContentGuideTitle {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg);
+}
+
+/* was #5485b7, #37516d, #6f7072 */
+.apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection,
+.forum_topic.forum_topic,
+.group_associated_game_icon.group_associated_game_icon,
+.modal_top_band.modal_top_band,
+.workshopItemCollection.workshopItemCollection {
+	background-color: var(--ctp-elevated);
+}
+
+/* was #3d4450 */
+.popup_block_new.popup_block_new .popup_body {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+}
+
+/* was #2a3f5a, #000000, #45556c */
+.community_home_search_apps.community_home_search_apps,
+.community_home_search_players.community_home_search_players {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff, #3b3938, #82807c */
+div.statsselect_options.statsselect_options {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+/* was #000000, #333333 */
+.community_home_search_divider.community_home_search_divider {
+	background-color: var(--ctp-elevated);
+	border-top-color: var(--ctp-border);
+}
+
+/* was #264055, #000000 */
+.browseApps.browseApps {
+	background-color: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+/* was #ffffff, #304a66, #5485b7 */
+.group_associated_game.group_associated_game,
+.pagebtn.pagebtn,
+a.pagebtn.pagebtn,
+html:root #modalContentTitleBar {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* was #1b5068, #000000 */
+.workshopAppsRow.workshopAppsRow {
+	background: linear-gradient(to bottom, transparent, var(--ctp-bg-deep));
+	border-bottom-color: var(--ctp-border);
+}
+
+/* was #000000, #171a21 */
+#ig_bottom .sidebar.sidebar .panel,
+#rightContents .panel.panel,
+._0rX4KuKZ9dM-._0rX4KuKZ9dM-,
+.apphub_Guides.apphub_Guides .subtitle_ctn,
+.community_home_app_shortcuts.community_home_app_shortcuts,
+.community_home_search_box.community_home_search_box,
+.responsive_page_content_overlay.responsive_page_content_overlay,
+.responsive_page_menu_ctn.responsive_page_menu_ctn.localmenu .responsive_page_menu,
+.right_column.right_column .panel {
+	background: var(--ctp-bg-alt);
+}
+
+/* was #c4c4c4, #000000 */
+._2koaVKcU7Tc-._2koaVKcU7Tc- {
+	background: var(--ctp-bg-alt);
+	color: var(--ctp-fg-muted);
+}
+
+/* was #ffffff, #000000 */
+.responsive_tab_control.responsive_tab_control select {
+	background: var(--ctp-bg-alt);
+	color: var(--ctp-fg);
+}
+
+/* was #000000, #070707 */
+._7-YnTYBrWGM-._7-YnTYBrWGM-,
+.responsive_page_menu_ctn.responsive_page_menu_ctn {
+	background: var(--ctp-bg-deep);
+}
+
+/* was #000000, #333333 */
+#ig_bottom .rightSectionDivider.rightSectionDivider {
+	background: var(--ctp-bg-deep);
+	border-bottom-color: var(--ctp-border);
+}
+
+/* was #ffffff, #000000 */
+.grouppage_resp_title.grouppage_resp_title {
+	background: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+/* was #66c0f4, #ffffff, #417b9c */
+.group_tab.group_tab.active,
+.modal_box.modal_box,
+.responsive_tab_ctn.responsive_tab_ctn.sharedfiles_responsive_tab .responsive_tab_control {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #3a6d8b, #2b3b4c, #111923 */
+.grouppage_resp_header.grouppage_resp_header,
+.primary_panel_border.primary_panel_border,
+.responsive_tab_control.responsive_tab_control select option {
+	background: var(--ctp-elevated);
+}
+
+/* was #17435c, #21658a, #1c1d1d */
+.guide_home_category_selection.guide_home_category_selection {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+}
+
+/* was #66c0f4, #67c1f5 */
+div.filterselect.filterselect {
+	background: var(--ctp-elevated);
+	color: var(--ctp-link-fg);
+}
+
+/* was #363f4c, #8f98a0 */
+.apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection .workshopItemTitle,
+.commentthread_header.commentthread_header {
+	border-bottom-color: var(--ctp-border);
+}
+
+/* was #417b9c, #1a9fff */
+.apphub_sectionTab.apphub_sectionTab.active,
+.group_tabs.group_tabs .responsive_hidden,
+.responsive_tab_baseline.responsive_tab_baseline {
+	border-bottom-color: var(--ctp-brand);
+}
+
+/* was #3b3c3d */
+.apphub_CardContentDiscussionText.apphub_CardContentDiscussionText {
+	border-color: var(--ctp-border);
+}
+
+/* was #272f38, #20364a */
+.apphub_CardContentAuthorBlock.apphub_CardContentAuthorBlock,
+.group_overview_announcement_readmore.group_overview_announcement_readmore {
+	border-top-color: var(--ctp-border);
+}
+
+/* was #636363, #272f38 */
+.apphub_CardContentDiscussionType.apphub_CardContentDiscussionType {
+	border-top-color: var(--ctp-border);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #ffffff */
+.forumselector.forumselector:not(.sharedfiles_responsive_tab) .formselector_select_ctn select {
+	box-shadow: none;
+}
+
+/* was #636363, #8f98a0, #8c8b8a */
+.apphub_Card.apphub_Card.pinned .apphub_CardContentAuthorName,
+.apphub_CardContentAppName.apphub_CardContentAppName,
+.apphub_CardContentAppName.apphub_CardContentAppName a,
+.apphub_CardContentAuthorName.apphub_CardContentAuthorName,
+.apphub_CardContentAuthorName.apphub_CardContentAuthorName a,
+.apphub_CardContentDiscussionDate.apphub_CardContentDiscussionDate,
+.apphub_CardContentGuideDesc.apphub_CardContentGuideDesc,
+.apphub_CardContentMain.apphub_CardContentMain .apphub_CardTextContent .date_posted,
+.apphub_CardContentMoreLink.apphub_CardContentMoreLink,
+.apphub_CardContentMoreLink.apphub_CardContentMoreLink a,
+.apphub_CardContentNewsDate.apphub_CardContentNewsDate,
+.apphub_CardContentNewsDesc.apphub_CardContentNewsDesc,
+.apphub_CardContentTitle.apphub_CardContentTitle,
+.apphub_CardRating.apphub_CardRating,
+.apphub_Stats.apphub_Stats,
+.apphub_StoreAppText.apphub_StoreAppText,
+.apphub_UserReviewCardContent.apphub_UserReviewCardContent .apphub_CardTextContent,
+.apphub_UserReviewCardContent.apphub_UserReviewCardContent .found_helpful,
+.byline.byline,
+.commentthread_comment_timestamp.commentthread_comment_timestamp,
+.commentthread_pagelink.commentthread_pagelink.active,
+.community_home_app_shortcuts_list_header.community_home_app_shortcuts_list_header,
+.community_home_search_title.community_home_search_title,
+.community_home_subtitle.community_home_subtitle,
+.disabled.disabled,
+.forum_pagesize_options.forum_pagesize_options,
+.forum_paging_pagelink.forum_paging_pagelink.active,
+.forum_topic_details.forum_topic_details,
+.group_content_header.group_content_header,
+.grouppage_join_area.grouppage_join_area,
+.groupstat.groupstat,
+.joinchat_bg.joinchat_bg .joinchat_membercount,
+.membercount.membercount.members,
+.membercount.membercount.members a,
+.rightSectionTitle.rightSectionTitle,
+.rightSectionTopTitle.rightSectionTopTitle,
+.rightbox_content_header.rightbox_content_header,
+.rightbox_list_header.rightbox_list_header,
+.searchText.searchText.defaultText,
+.subtitle.subtitle,
+.subtitle.subtitle a,
+.tagSearch.tagSearch,
+.tag_category_desc.tag_category_desc,
+.workshopAppsSortTitle.workshopAppsSortTitle,
+.workshop_apps_paging_summary.workshop_apps_paging_summary,
+html:root #BG_top_workshop,
+html:root #mainContents,
+input.discussionSearchText.discussionSearchText::-webkit-input-placeholder {
+	color: var(--ctp-fg-dim);
+}
+
+/* was #c4c4c4, #c1cacf, #c9c9c9 */
+.apphub_NoMoreContent.apphub_NoMoreContent,
+.commentthread_comment_author.commentthread_comment_author .actionlink,
+.commentthread_comment_text.commentthread_comment_text,
+.detailBox.detailBox p,
+.formatted_group_summary.formatted_group_summary,
+.formatted_group_summary.formatted_group_summary a,
+.forum_area.forum_area,
+.grouppage_header_abbrev.grouppage_header_abbrev,
+.guide_category_tags_title.guide_category_tags_title,
+.guides_home_section_desc.guides_home_section_desc,
+.profile_header_content.profile_header_content,
+.rightbox_list_option.rightbox_list_option,
+p.group_body_links.group_body_links {
+	color: var(--ctp-fg-muted);
+}
+
+/* was #ffffff, #c6d4df, #dadada */
+._0ohcyeFEL5c-._0ohcyeFEL5c-,
+._5CceBD1-9Kg-._5CceBD1-9Kg-,
+.appHubShortcut_Title.appHubShortcut_Title,
+.apphub_AllContentText.apphub_AllContentText,
+.apphub_AppName.apphub_AppName,
+.apphub_CardContentDiscussionTitle.apphub_CardContentDiscussionTitle,
+.apphub_CardContentNewsTitle.apphub_CardContentNewsTitle,
+.apphub_CardContentType.apphub_CardContentType,
+.apphub_Chat.apphub_Chat,
+.apphub_Guides.apphub_Guides .subtitle,
+.apphub_SectionFilter.apphub_SectionFilter .learnMore,
+.apphub_SectionFilter.apphub_SectionFilter .learnMore a,
+.apphub_UserReviewCardContent.apphub_UserReviewCardContent .vote_header .hours,
+.apphub_UserReviewCardContent.apphub_UserReviewCardContent .vote_header .title,
+.apphub_sectionTab.apphub_sectionTab,
+.browseAppsTitle.browseAppsTitle .highlight,
+.commentthread_comment_text.commentthread_comment_text a,
+.commentthread_pagelink.commentthread_pagelink,
+.community_home_header.community_home_header .appHubShortcut,
+.community_home_header.community_home_header .appHubShortcut a,
+.community_home_header.community_home_header .appHubShortcut a:visited,
+.community_home_join_steam.community_home_join_steam a,
+.community_home_join_steam.community_home_join_steam a:visited,
+.community_home_login.community_home_login,
+.community_home_title.community_home_title,
+.detailBox.detailBox .headline,
+.forum_list.forum_list .rightbox_list_option.selected,
+.forum_paging_pagelink.forum_paging_pagelink,
+.forum_topic.forum_topic.unread .forum_topic_name,
+.forum_topic_award_count.forum_topic_award_count,
+.forum_topic_name.forum_topic_name,
+.forum_topic_reply_count.forum_topic_reply_count,
+.forumselector.forumselector label,
+.group_tab.group_tab.active > span,
+.grouppage_content_area.grouppage_content_area h1,
+.guide_category_tags.guide_category_tags label,
+.guide_home_category_name.guide_home_category_name,
+.guides_home_view_all_link.guides_home_view_all_link,
+.guides_home_view_all_link.guides_home_view_all_link a,
+.guides_home_view_all_link.guides_home_view_all_link a:visited,
+.joinchat_bg.joinchat_bg .joinchat_button,
+.profile_header.profile_header .persona_name,
+.statsselect_text.statsselect_text,
+.title.title,
+.weblink.weblink a,
+.whiteLink.whiteLink,
+.workshopItemTitle.workshopItemTitle,
+.workshop_apps_paging_pagelink.workshop_apps_paging_pagelink,
+.workshop_apps_paging_pagelink.workshop_apps_paging_pagelink.active,
+a.apphub_sectionTab.apphub_sectionTab,
+div.statsselect.statsselect,
+h3.apphub_responsive_menu_title.apphub_responsive_menu_title {
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff, #000000 */
+._0rX4KuKZ9dM-._0rX4KuKZ9dM- ._5NV8H1NkbsQ- {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+/* was #66c0f4, #2f89bc, #7cc5fb */
+#profileBlock .headline.headline,
+.apphub_CardMetaData.apphub_CardMetaData .review_award_aggregated,
+.apphub_CardRating.apphub_CardRating.rateUp,
+.apphub_MostPopularLink.apphub_MostPopularLink,
+.apphub_SectionFilterLabel.apphub_SectionFilterLabel,
+.apphub_UserReviewCardContent.apphub_UserReviewCardContent .review_award_aggregated,
+.detailBox.detailBox .headline a,
+.forum_topic_lastpost.forum_topic_lastpost,
+.forum_topic_op.forum_topic_op,
+.group_content_header.group_content_header a,
+.guide_home_category_count.guide_home_category_count,
+.guides_home_section_title.guides_home_section_title,
+.headline.headline a,
+.membercount.membercount.online,
+.new_items_num.new_items_num,
+.new_items_text.new_items_text,
+.profile_private_info.profile_private_info,
+.workshopItemCollection.workshopItemCollection .workshopItemAuthorLine,
+.workshopItemCollection.workshopItemCollection .workshopItemAuthorName,
+.workshopItemCollection.workshopItemCollection .workshopItemShortDesc,
+a.large_title.large_title,
+a.readmore_link.readmore_link,
+div.bb_h1.bb_h1,
+div.bb_h2.bb_h2 {
+	color: var(--ctp-link-fg);
+}
+
+/* was #8bc53f, #7cc53f */
+.apphub_NumInApp.apphub_NumInApp,
+.membercount.membercount.ingame {
+	color: var(--ctp-ready);
+}
+
+/* was #000000 */
+.mainSectionHeader.mainSectionHeader {
+	text-shadow: none;
+}
+
+/* was #66c0f4, #ffffff */
+.pagebtn.pagebtn:not(.disabled):hover,
+a.group_tab.group_tab:hover,
+a.pagebtn.pagebtn:not(.disabled):hover {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #000000 */
+.workshopAppsSort.workshopAppsSort .browseOption.notSelected:hover {
+	background-color: var(--ctp-card);
+}
+
+/* was #75ccff, #333333, #3b5b7f */
+.apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection:hover,
+.forum_topic.forum_topic:hover,
+.workshopItemCollection.workshopItemCollection:hover,
+div.filterselect_options.filterselect_options div.option:hover,
+div.statsselect_options.statsselect_options div.option:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* was #1b2b3b, #212f43 */
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAuthorBlock,
+.browseOption.browseOption.notSelected:hover,
+.filterOption.filterOption:hover {
+	background-color: var(--ctp-elevated);
+}
+
+/* was #212f43, #898989 */
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentDiscussionType {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #2f89bc, #66c0f4, #5a5a5a */
+.guide_home_category_selection.guide_home_category_selection:hover {
+	background: var(--ctp-brand);
+	border-color: var(--ctp-border);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #ffffff, #67c1f5 */
+div.filterselect.filterselect:hover {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #ffffff */
+.group_comments.group_comments .commentthread_comment:not(.hidden_post):hover {
+	background: var(--ctp-elevated-hover);
+}
+
+/* was #1a9fff */
+.apphub_sectionTab.apphub_sectionTab.active:hover {
+	border-bottom-color: var(--ctp-brand);
+}
+
+/* was #3a3a3a */
+.apphub_ContentGuides.apphub_ContentGuides .workshopItemPreviewHolder:hover {
+	border-color: var(--ctp-border);
+}
+
+/* was #2f89bc, #97c0e3 */
+.apphub_Card.apphub_Card.interactable:hover,
+.workshopItemPreviewHolder.workshopItemPreviewHolder:hover {
+	border-color: var(--ctp-brand);
+}
+
+/* was #898989, #86adc6 */
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAppName a,
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAuthorName,
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAuthorName a,
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAuthorName.in-game a,
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAuthorName.offline a,
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentMoreLink,
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentMoreLink a,
+.apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection:hover .workshopItemShortDesc {
+	color: var(--ctp-fg-dim);
+}
+
+/* was #ffffff, #1b1b1b, #ebebeb */
+._2koaVKcU7Tc-._2koaVKcU7Tc-:hover,
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAppName,
+.apphub_SectionFilter.apphub_SectionFilter .learnMore a:hover,
+.commentthread_comment_text.commentthread_comment_text a:hover,
+.community_home_header.community_home_header .appHubShortcut a:hover,
+.community_home_join_steam.community_home_join_steam a:hover,
+.detailBox.detailBox .headline a:hover,
+.formatted_group_summary.formatted_group_summary a:hover,
+.forum_topic.forum_topic:hover .forum_topic_name,
+.guide_home_category_selection.guide_home_category_selection:hover .guide_home_category_count {
+	color: var(--ctp-fg);
+}
+
+/* was #66c0f4, #70beed, #6fbdff */
+.apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAuthorName.online a,
+.browseOption.browseOption.notSelected:hover a,
+.forum_topic.forum_topic:hover .forum_topic_lastpost,
+.forum_topic.forum_topic:hover .forum_topic_op,
+.guide_category_tags.guide_category_tags label:hover,
+.rightDetailsBlock.rightDetailsBlock label:hover,
+.weblink.weblink a:hover,
+.whiteLink.whiteLink:hover,
+a.linkStandard.linkStandard:hover,
+a.whiteLink.whiteLink:hover {
+	color: var(--ctp-link-fg);
+}

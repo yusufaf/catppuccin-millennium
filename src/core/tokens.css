@@ -39,6 +39,8 @@
 	--ctp-brand: var(--ctp-accent, var(--ctp-mauve, #cba6f7));
 	--ctp-brand-fg: var(--ctp-base, #1e1e2e);
 	--ctp-link: var(--ctp-blue, #89b4fa);
+	/* Link color on a raised surface, pulled toward the text color for Latte */
+	--ctp-link-fg: color-mix(in srgb, var(--ctp-link) 75%, var(--ctp-fg));
 	--ctp-focus: var(--ctp-brand);
 	--ctp-selection: var(--ctp-brand);
 

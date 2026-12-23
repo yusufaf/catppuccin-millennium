@@ -1,140 +1,514 @@
 /*
- * Store and Community web views.
- *
- * Unlike the client UI, these pages use Steam's long-standing public class
- * names, so this file is far less fragile than src/client/*.css.
- * Steam's stock palette here: #1b2838 page, #171a21 header/footer,
- * #66c0f4 links, #4c6b22/#a4d007 green buttons and discount badges.
+ * Store pages with Steam's long-standing public class names. Class names are
+ * repeated so each rule outranks Steam's own. The comment above a block names
+ * the stock colors it replaces.
  */
 
-html,
-body,
-body.v6 {
-	background-color: var(--ctp-bg);
-	background-image: none;
-	color: var(--ctp-fg);
-}
-
-/* Page frame and content wells */
-.responsive_page_frame,
-.responsive_page_content,
-#responsive_page_template_content,
-.page_content_ctn,
-.home_page_body_ctn,
-.page_content {
-	background-color: transparent;
-	color: var(--ctp-fg);
-}
-
-/* Global header and footer */
-#global_header,
-#global_header .content,
-.responsive_header,
-#footer,
-#footer_secondary_nav,
-.footer_content {
-	background-color: var(--ctp-bg-deep);
+/* Hero and seasonal parts of the home page — were a blue gradient and white */
+html:root .hero_capsule .hero_data {
+	background: var(--ctp-bg-alt);
 	color: var(--ctp-fg-muted);
 }
 
-#global_header .supernav,
-#global_header a,
-.menuitem {
-	color: var(--ctp-fg-muted);
-}
-
-#global_header .supernav:hover,
-#global_header a:hover,
-.menuitem:hover {
+html:root :is(.hero_data_content .hero_name, .hero_stat > span, .featured_special_deals .home_section_title, .home_section_title, .top_new_releases_date):not(#ctp) {
 	color: var(--ctp-fg);
+	text-shadow: none;
 }
 
-/* Links */
-a,
-a.linkbar,
-.blockbg a {
-	color: var(--ctp-link);
+html:root .top_new_releases_background:not(#ctp) {
+	background: var(--ctp-card) !important;
 }
 
-a:hover {
-	color: var(--ctp-brand);
+/* Search results note — was pale yellow, set inline */
+html:root .search_results_filtered_warning > div {
+	color: var(--ctp-warning-fg) !important;
 }
 
-/* Cards, capsules and content wells */
-.home_ctn,
-.home_page_content,
-.game_area_purchase_game,
-.game_area_purchase_game_wrapper,
-.tab_item,
-.search_result_row,
-.block,
-.blockbg,
-.game_page_autocollapse_ctn,
-.glance_ctn,
-.sale_item_browser {
-	background-color: var(--ctp-bg-alt);
-	background-image: none;
-	color: var(--ctp-fg);
-	border-color: var(--ctp-border);
+html:root .game_purchase_discount_countdown,
+html:root .package_totals_area .price.bundle_discount {
+	color: var(--ctp-link-fg);
 }
 
-/* Tags and pills */
-.app_tag,
-.popular_tag,
-.game_area_details_specs .name {
-	background-color: var(--ctp-elevated);
-	color: var(--ctp-fg-muted);
-	border-color: var(--ctp-border);
-}
-
-/* Primary buttons — Steam's green "buy"/"play" family */
-.btn_green_white_innerfade,
-.btn_addtocart,
-.btnv6_green_white_innerfade {
-	background: var(--ctp-success);
-	color: var(--ctp-brand-fg);
-}
-
-/* Secondary/blue buttons */
-.btn_blue_steamui,
-.btnv6_blue_hoverfade,
-.btn_medium,
-.btnv6_blue_blue_innerfade {
+html:root .home_gift_card_link.home_gift_card_link {
 	background: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
 }
 
-/* Discount badges — Steam's acid green on dark green */
-.discount_block,
-.discount_pct {
-	background-color: var(--ctp-success);
+html:root .wordmark .metacritic {
+	color: var(--ctp-fg);
+}
+
+html:root .package_contents_capsules_ctn.package_contents_capsules_ctn,
+html:root .search_results_filtered_warning > div {
+	background: var(--ctp-bg-deep);
+}
+
+/* was #000000 */
+._9HaRk8FtAYQ-._9HaRk8FtAYQ-,
+.game_area_details_specs_ctn.game_area_details_specs_ctn {
+	background-color: var(--ctp-bg-alt);
+}
+
+/* was #000000, #5b84b5, #c6d4df */
+.app_embed_dialog_description.app_embed_dialog_description,
+.search_filter_suggest.search_filter_suggest {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+/* was #67c1f5, #1d1f23, #9a9fa5 */
+a.communitylink_points_shop_item.communitylink_points_shop_item.communitylink_achivement_plusmore {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #000000, #b0aeac */
+.game_rating_area.game_rating_area {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg-muted);
+}
+
+/* was #000000, #ffffff */
+.rightcol.rightcol.game_meta_data .block.heading {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg);
+}
+
+/* was #18222e, #67c1f5 */
+.sysreq_tab.sysreq_tab.active {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-link-fg);
+}
+
+/* was #000000 */
+.game_purchase_action_bg.game_purchase_action_bg {
+	background-color: var(--ctp-bg-deep);
+}
+
+/* was #ffffff, #000000 */
+._0uWyQeNM7D8-._0uWyQeNM7D8- {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+/* was #000000, #a3cf06 */
+html:root #package_savings_bar {
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-ready);
+}
+
+/* was #19232f, #000000 */
+._1-sUXu7fTvU-._1-sUXu7fTvU- {
+	background-color: var(--ctp-card);
+}
+
+/* was #8f98a0, #25282e, #626366 */
+._6JPEf-8jLkY-._6JPEf-8jLkY-,
+.package_info_block_content.package_info_block_content {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #3c3d3e */
+.app_tag_modal_seperator.app_tag_modal_seperator {
+	background-color: var(--ctp-elevated);
+}
+
+/* was #3d424c, #ffffff */
+._63S-hd0G758-._63S-hd0G758- {
+	background-color: var(--ctp-elevated);
+	background-image: linear-gradient(to bottom, var(--ctp-elevated), transparent);
+}
+
+/* was #67c1f5, #ffffff, #000000 */
+html:root #term {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+/* was #b0aeac, #384959, #000000 */
+.app_tag.app_tag {
+	background-color: var(--ctp-elevated);
+	box-shadow: none;
+	color: var(--ctp-link-fg);
+}
+
+/* was #dfe3e6, #3d4450 */
+._8xhMURZRDBY-._8xhMURZRDBY- {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* was #67c1f5 */
+.game_description_column.game_description_column .block .block_header .right a,
+.pagebtn.pagebtn,
+a.pagebtn.pagebtn {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-link-fg);
+}
+
+/* was #253f60, #67c1f5 */
+.widestore.widestore .game_page_autocollapse_readmore {
+	background: linear-gradient(90deg, transparent, var(--ctp-elevated));
+	color: var(--ctp-link-fg);
+}
+
+/* was #3a6e8b */
+.sysreq_tabs.sysreq_tabs {
+	background: linear-gradient(to right, var(--ctp-elevated), transparent);
+}
+
+/* was #000000 */
+.bundle_contents_preview.bundle_contents_preview,
+.no_curators_followed.no_curators_followed,
+.queue_ctn.queue_ctn,
+.searchbar.searchbar,
+.tab_item.tab_item,
+.widestore.widestore .queue_ctn {
+	background: var(--ctp-bg-alt);
+}
+
+/* was #000000, #9099a1, #8f98a0 */
+.home_page_sign_in_ctn.home_page_sign_in_ctn,
+.package_totals_area.package_totals_area {
+	background: var(--ctp-bg-alt);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #ffffff, #000000, #101822 */
+._2Pn7yJB3D4M-._2Pn7yJB3D4M-,
+._6O6T0vupYYc-._6O6T0vupYYc-,
+.search_result_row.search_result_row {
+	background: var(--ctp-bg-alt);
+	color: var(--ctp-fg);
+}
+
+/* was #67c1f5, #000000 */
+.searchtag.searchtag {
+	background: var(--ctp-bg-alt);
+	color: var(--ctp-link-fg);
+}
+
+/* was #000000 */
+._-54SS2-Bx9o-._-54SS2-Bx9o-,
+.rightcol.rightcol.game_meta_data .block {
+	background: var(--ctp-bg-deep);
+}
+
+/* was #417a9b, #67c1f5, #ffffff */
+.dropcontainer.dropcontainer ul,
+.tab_filter_control.tab_filter_control.checked,
+.tab_filter_control_row.tab_filter_control_row:not(.disabled).checked {
+	background: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
 }
 
-.discount_original_price {
-	color: var(--ctp-fg-disabled);
+/* was #e3eaef, #c7d5e0, #30455a */
+.game_hover_box.game_hover_box {
+	background: var(--ctp-elevated-active);
+	color: var(--ctp-fg-dim);
 }
 
-/* Inputs */
-#store_nav_search_term,
-input[type='text'],
-input[type='search'],
-select,
-textarea {
-	background-color: var(--ctp-bg-deep);
+/* was #ffffff, #74858c, #000000 */
+.SaleSectionCtn.SaleSectionCtn .ContentHubTitleCtn,
+._1wbMyxGnGy8-._1wbMyxGnGy8-,
+._4fKmv-vjN18-._4fKmv-vjN18-,
+._5fxF1NcznNc-._5fxF1NcznNc-,
+._630lLH8fjII-._630lLH8fjII-,
+.block_rule.block_rule,
+.game_area_dlc_row.game_area_dlc_row.odd,
+.related_items_ctn.related_items_ctn {
+	background: var(--ctp-elevated);
+}
+
+/* was #9ba3ab, #ffffff, #74858c */
+._3tTNLTWh51g-._3tTNLTWh51g- {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #67c1f5, #acb2b8 */
+.game_area_details_specs_ctn.game_area_details_specs_ctn .label {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-muted);
+}
+
+/* was #ffffff, #e2f4ff, #546b73 */
+.block.block .block_header,
+.game_area_purchase_game.game_area_purchase_game,
+a._0JhQq90Mrho-._0JhQq90Mrho- {
+	background: var(--ctp-elevated);
 	color: var(--ctp-fg);
+}
+
+/* was #67c1f5, #66c0f4 */
+.anticheat_nonkernel_notice.anticheat_nonkernel_notice,
+.block.block a.linkbar,
+.dselect_container.dselect_container button.trigger {
+	background: var(--ctp-elevated);
+	color: var(--ctp-link-fg);
+}
+
+/* was #e1c48a, #827251, #e2c58b */
+.DRM_notice.DRM_notice {
+	background: var(--ctp-elevated);
+	color: var(--ctp-warning-fg);
+}
+
+/* was #626366 */
+.game_language_options.game_language_options tr {
+	border-bottom-color: var(--ctp-border);
+}
+
+/* was #ffffff */
+.block_content.block_content {
 	border-color: var(--ctp-border);
 }
 
-/* Review sentiment keeps its meaning, on Catppuccin colours */
-.game_review_summary.positive {
-	color: var(--ctp-success);
+/* was #ffffff */
+h2 span.note.note {
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
 }
 
-.game_review_summary.mixed {
-	color: var(--ctp-warning);
+/* was #000000 */
+.review_ctn.review_ctn {
+	border-top-color: var(--ctp-border);
 }
 
-.game_review_summary.negative {
+/* was #4582a5 */
+._7pIsVrmbCbw-._7pIsVrmbCbw- {
+	border-top-color: var(--ctp-brand);
+}
+
+/* was #c85e2d, #c15755 */
+.DialogRequirementLabel.DialogRequirementLabel,
+.game_review_summary.game_review_summary {
 	color: var(--ctp-danger);
+}
+
+/* was #8f98a0, #61686d, #9099a1 */
+._1jp-rCKW9iQ-._1jp-rCKW9iQ-,
+.app_tag_modal_tooltip.app_tag_modal_tooltip,
+.block.block .block_title,
+.breadcrumbs.breadcrumbs,
+.breadcrumbs.breadcrumbs a,
+.bundle_label.bundle_label .bundle_label_tooltip,
+.details_block.details_block i,
+.game_area_purchase_game.game_area_purchase_game p.package_contents,
+.game_area_sys_req.game_area_sys_req ul li strong,
+.game_area_sys_req_note.game_area_sys_req_note strong,
+.game_details.game_details,
+.game_details.game_details .language_list i,
+.game_language_options.game_language_options td,
+.game_review_summary.game_review_summary.mixed,
+.glance_ctn.glance_ctn .release_date .date,
+.glance_ctn.glance_ctn .responsive_reviewdesc,
+.glance_tags_label.glance_tags_label,
+.package_totals_area.package_totals_area .price,
+.page_content_ctn.page_content_ctn h4,
+.pagesubheader.pagesubheader,
+.responsive_search_name_combined.responsive_search_name_combined .search_released,
+.review_anomaly_icon.review_anomaly_icon,
+.searchbar.searchbar .label,
+.tab_filter_control_count.tab_filter_control_count,
+.tab_item_details.tab_item_details,
+html:root #EmbedModal textarea,
+html:root #game_area_legal {
+	color: var(--ctp-fg-dim);
+}
+
+/* was #000000, #7092a5, #ffffff */
+.home_section_subtitle.home_section_subtitle,
+.search_filter_suggest.search_filter_suggest.blur,
+html:root #term::placeholder {
+	color: var(--ctp-fg-dim);
+	text-shadow: none;
+}
+
+/* was #acb2b8, #bcc6cd, #b0aeac */
+.DialogLabel.DialogLabel,
+._6iUHDist0Jc-._6iUHDist0Jc-,
+.game_area_dlc_row.game_area_dlc_row,
+.game_area_purchase_game.game_area_purchase_game p.package_contents a,
+.game_area_sys_req.game_area_sys_req strong,
+.game_description_column.game_description_column,
+.game_language_options.game_language_options th,
+.range_display.range_display,
+.rightcol.rightcol.game_meta_data .block.recommendation_noinfo,
+.tab_filter_control.tab_filter_control,
+.widestore.widestore .game_area_sys_req strong {
+	color: var(--ctp-fg-muted);
+}
+
+/* was #ffffff, #c6d4df, #c7d5e0 */
+.SaleSectionCtn.SaleSectionCtn .ContentHubTitle,
+._-9JAw4yXGvk-._-9JAw4yXGvk-,
+._2Z4Swl30C0M-._2Z4Swl30C0M-,
+._3tTNLTWh51g-._3tTNLTWh51g- ._0J6O0kq9Hts-,
+._61kArL09wi4-._61kArL09wi4-,
+._68SYvTNlZNs-._68SYvTNlZNs-,
+.anticheat_name.anticheat_name,
+.dropcontainer.dropcontainer ul a,
+.game_area_dlc_price.game_area_dlc_price,
+.game_area_purchase_game.game_area_purchase_game h1,
+.game_area_purchase_game.game_area_purchase_game h2.title.title,
+.game_description_column.game_description_column h2,
+.home_page_sign_in_ctn.home_page_sign_in_ctn .signin_join_link a,
+.home_section_title.home_section_title,
+.home_tab_button.home_tab_button,
+.home_title_ctn.home_title_ctn .home_title,
+.see_more_link.see_more_link,
+.tab_filter_control_row.tab_filter_control_row:not(.disabled).checked .tab_filter_control,
+.tab_item_name.tab_item_name,
+.tab_item_title.tab_item_title,
+.tab_preview.tab_preview .tags > a,
+.tab_title.tab_title,
+h2 .note.note em,
+html:root #search_results_loading {
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff, #000000 */
+._3UOHJT6J-L4-._3UOHJT6J-L4-,
+button._2U8ldyeSqVI-._2U8ldyeSqVI- {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+/* was #67c1f5, #66c0f4, #3b6e8c */
+.LoadingWrapper.LoadingWrapper .LoadingText,
+.all_languages.all_languages,
+.bundle_label.bundle_label,
+.details_block.details_block a,
+.game_language_options.game_language_options td span,
+.game_page_autocollapse_readmore.game_page_autocollapse_readmore,
+.game_review_summary.game_review_summary.positive,
+.package_totals_row.package_totals_row.highlight,
+.package_totals_row.package_totals_row.highlight .price,
+.search_pagination_left.search_pagination_left,
+.search_pagination_right.search_pagination_right .pagebtn,
+.search_pagination_right.search_pagination_right a,
+.see_all_expander.see_all_expander,
+.sysreq_tab.sysreq_tab,
+a.game_area_details_specs_ctn.game_area_details_specs_ctn .label {
+	color: var(--ctp-link-fg);
+}
+
+/* was #8bc53f */
+.game_area_purchase_game.game_area_purchase_game b {
+	color: var(--ctp-ready);
+}
+
+/* was #aaaaaa */
+._1-sUXu7fTvU-._1-sUXu7fTvU- ._1JOM9TMmvIE- ._5k6bkVvOlEg- svg {
+	fill: var(--ctp-fg-muted);
+}
+
+/* was #ffffff */
+.linkbar.linkbar > svg {
+	fill: var(--ctp-fg);
+}
+
+/* was #20b6dd, #189cff */
+.CarouselBtnLeft.CarouselBtnLeft polygon,
+.CarouselBtnRight.CarouselBtnRight polygon,
+.DialogDropDown_Arrow.DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-link-fg);
+}
+
+/* was #000000 */
+._9RmH7bEJNos-._9RmH7bEJNos- {
+	text-shadow: none;
+}
+
+/* was #417a9b, #ffffff */
+.game_area_dlc_row.game_area_dlc_row.odd:hover {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #ffffff, #000000 */
+.settings_tab.settings_tab:hover {
+	background-color: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff, #253f60 */
+.widestore.widestore .game_page_autocollapse_readmore:hover {
+	background: linear-gradient(90deg, transparent, var(--ctp-elevated-hover));
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff, #67c1f5, #417a9b */
+.app_tag.app_tag:hover,
+.block.block a.linkbar:hover,
+.dselect_container.dselect_container button.trigger:hover,
+.game_description_column.game_description_column .block .block_header .right a:hover,
+a.game_area_details_specs_ctn.game_area_details_specs_ctn:hover .label {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #000000 */
+.tab_item.tab_item:hover {
+	background: var(--ctp-card);
+}
+
+/* was #000000, #c6d4df, #8bb9e0 */
+.search_result_row.search_result_row:hover {
+	background: var(--ctp-card);
+	border-color: var(--ctp-brand);
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff */
+._6O6T0vupYYc-._6O6T0vupYYc-:hover,
+.tab_filter_control.tab_filter_control:hover,
+.tab_filter_control_row.tab_filter_control_row:not(.disabled):hover {
+	background: var(--ctp-elevated-hover);
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff, #67c1f5, #417a9b */
+a.communitylink_points_shop_item.communitylink_points_shop_item.communitylink_achivement_plusmore:hover {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* was #ffffff */
+h2 span.note.note:hover {
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+/* was #8bb9e0 */
+.tab_item_overlay.tab_item_overlay img:hover {
+	border-color: var(--ctp-brand);
+}
+
+/* was #ffffff */
+.all_languages.all_languages:hover,
+.breadcrumbs.breadcrumbs a:hover,
+.details_block.details_block a:hover,
+.game_page_autocollapse_readmore.game_page_autocollapse_readmore:hover,
+.home_tab_button.home_tab_button:hover,
+.home_tab_button.home_tab_button:hover:not(.active),
+.search_pagination_right.search_pagination_right .pagebtn:hover,
+.sysreq_tab.sysreq_tab:hover {
+	color: var(--ctp-fg);
+}
+
+/* was #67c1f5 */
+.search_pagination_right.search_pagination_right a:hover {
+	color: var(--ctp-link-fg);
+}
+
+/* was #ffffff */
+._1-sUXu7fTvU-._1-sUXu7fTvU- ._1JOM9TMmvIE- ._5k6bkVvOlEg-:hover svg {
+	fill: var(--ctp-fg);
 }

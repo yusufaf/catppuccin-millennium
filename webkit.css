@@ -1,4 +1,8 @@
 /* Store, community and other Steam web views (hooked via "Steam-WebKit"). */
 @import "src/core/tokens.css";
 @import "src/core/base.css";
+@import "src/core/steam-variables.css";
+@import "src/webkit/page.css";
 @import "src/webkit/store.css";
+@import "src/webkit/community.css";
+@import "src/webkit/components.css";
