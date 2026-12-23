@@ -70,6 +70,11 @@
 	fill: var(--ctp-brand-fg);
 }
 
+/* Arrow beside Play — the icon sets #ffffff on the shape itself */
+.StreamingSelector.StreamingSelector svg polygon {
+	fill: currentColor;
+}
+
 ._3ydigb6zZAjJ0JCDgHwSYA._3ydigb6zZAjJ0JCDgHwSYA ._33cnXIqTRgRr49_FNXIHj6 {
 	color: var(--ctp-brand-fg);
 }

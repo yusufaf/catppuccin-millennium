@@ -111,6 +111,45 @@ html:root .inventory_page_right .Bj8vGJI7AGo- .ZRy341OHOcI-:is([style*='; color:
 	box-shadow: 0 0 0 6px var(--ctp-logo-backing, transparent);
 }
 
+/* Item tiles: Steam draws the frame, the empty tile and the #454545 fill of the
+ * selected one with a single dark picture */
+.itemHolder.itemHolder,
+.view_inventory_page.view_inventory_page .item:is(.activeInfo, :hover) {
+	background-image: none;
+}
+
+.itemHolder.itemHolder.disabled {
+	background-color: var(--ctp-bg-deep);
+}
+
+.view_inventory_page.view_inventory_page .item:is(.activeInfo, :hover) {
+	outline: 2px solid var(--ctp-brand);
+	outline-offset: -2px;
+}
+
+/* Lines between the game tabs: a dark picture */
+.games_list_tab_separator.games_list_tab_separator {
+	background: none;
+}
+
+/* Frame of the item details. Steam writes the item's rarity color inline, and
+ * the plain grey for items that have none. */
+.inventory_iteminfo.inventory_iteminfo[style*='rgb(58, 58, 58)'] {
+	border-color: var(--ctp-border) !important;
+}
+
+/* Arrows of the category filter, the workshop sections and View Stats: white
+ * and #494947 pictures, redrawn */
+html:root :is(.rightSectionBrowseBarArrow, #statsselect_arrow):not(#ctp) {
+	background: var(--ctp-fg-muted);
+	clip-path: polygon(5px 8px, 12px 8px, 8.5px 12px);
+	filter: none;
+}
+
+html:root :is(.guide_category_tags:not(.collapsed), .rightSectionBrowseBar.toggled) .rightSectionBrowseBarArrow:not(#ctp) {
+	clip-path: polygon(8.5px 8px, 12px 12px, 5px 12px);
+}
+
 html:root .filter_tag_button:not(#ctp),
 html:root .filter_tag_button_content > span:not(#ctp) {
 	background: var(--ctp-elevated);
@@ -236,6 +275,13 @@ html:root #modalContentWait {
 body.clienthoverpage.clienthoverpage {
 	background-color: var(--ctp-bg-deep);
 	color: var(--ctp-fg-dim);
+}
+
+/* Sits on the banner, which is dark in every flavor, so it gets the backing of
+ * the labels beside it */
+.grouppage_join_area.grouppage_join_area {
+	background-color: var(--ctp-bg-deep);
+	inset-inline-end: 0;
 }
 
 /* was #000000, #ffffff */

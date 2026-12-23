@@ -358,6 +358,23 @@ a.pagebtn.pagebtn {
 	color: var(--ctp-fg);
 }
 
+/* Arrow across the discovery queue: a brown picture with #ffcc6a text, redrawn.
+ * The picture has room for a shadow around the shape. */
+.discovery_queue_overlay_bg.discovery_queue_overlay_bg::before {
+	inset: 13px 13px 14px;
+	background: var(--ctp-brand);
+	clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 50%, calc(100% - 32px) 100%, 0 100%);
+}
+
+.discovery_queue_overlay.discovery_queue_overlay:hover .discovery_queue_overlay_bg::before {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+}
+
+.discovery_queue_overlay.discovery_queue_overlay .discovery_queue_overlay_message,
+.discovery_queue_overlay.discovery_queue_overlay:hover .discovery_queue_overlay_message {
+	color: var(--ctp-brand-fg);
+}
+
 :is(.explore_rightcol_header, .explore_rightcol_text, .explore_rightcol_explain):is(.explore_rightcol_header, .explore_rightcol_text, .explore_rightcol_explain) {
 	color: var(--ctp-fg-muted);
 }

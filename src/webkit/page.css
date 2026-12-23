@@ -251,6 +251,16 @@ html:root .arrow:is(.left, .right) > div:not(#ctp) {
 	clip-path: polygon(0 0, 0 26%, 49% 50%, 0 74%, 0 100%, 100% 50%);
 }
 
+/* Arrow of a dropdown button: a white picture, redrawn */
+html:root .dselect_container :is(.trigger, .activetrigger):not(#ctp)::after {
+	inset-block: calc(50% - 2px) auto;
+	inset-inline: auto 12px;
+	width: 9px;
+	height: 5px;
+	background: currentColor;
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
 /* Checkbox of a search filter: a white picture, redrawn. A checked row is filled
  * with the accent, so its mark takes the text color used on that fill. */
 html:root .tab_filter_control_checkbox:not(#ctp) {
