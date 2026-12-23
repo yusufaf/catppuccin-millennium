@@ -140,7 +140,8 @@ html:root .inventory_page_right .Bj8vGJI7AGo- .ZRy341OHOcI-:is([style*='; color:
 
 /* Arrows of the category filter, the workshop sections and View Stats: white
  * and #494947 pictures, redrawn */
-html:root :is(.rightSectionBrowseBarArrow, #statsselect_arrow):not(#ctp) {
+html:root .rightSectionBrowseBarArrow:not(#ctp),
+html:root #statsselect_arrow {
 	background: var(--ctp-fg-muted);
 	clip-path: polygon(5px 8px, 12px 8px, 8.5px 12px);
 	filter: none;
