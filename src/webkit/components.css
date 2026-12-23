@@ -90,7 +90,7 @@ html:root .SaleBackground :is(._7X4jrVmFGtI-, .qiave-4s9Ho-, .bHjauJ-LbAQ-, .Lqx
 }
 
 /* Buy button of a market listing — was a green gradient, and stays a green */
-html:root .B2hj-u2WH-0-.D8IENuW8Q7w-:not(#ctp) {
+html:root .B2hj-u2WH-0-[data-accent-color='green']:not(#ctp) {
 	--background: var(--ctp-ready);
 	--hover-background: color-mix(in srgb, var(--ctp-ready) 85%, var(--ctp-fg));
 	color: var(--ctp-brand-fg);
