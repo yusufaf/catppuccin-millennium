@@ -16,9 +16,9 @@ Soothing pastel theme for the **Steam desktop client**, built for the
 all fourteen accents, switchable from Steam's own settings.
 
 > [!WARNING]
-> **Early work in progress.** The main window, library, settings and basic
-> controls are themed. Friends and chat, the store and community pages and the
-> less-used windows are only partly themed or still stock Steam. Screenshots are pending. See [Status](#status).
+> **Early work in progress.** The main window, library, settings, friends and
+> chat are themed. The store and community pages and the less-used windows are
+> only partly themed or still stock Steam. Screenshots are pending. See [Status](#status).
 
 ## Requirements
 
@@ -59,7 +59,7 @@ links, focus and primary actions.
 | Window shell, titlebar, window controls | themed |
 | Library: game list, home, collections, game page, achievements | themed |
 | Dialogs, buttons, inputs, checkboxes, switches | basics themed |
-| Friends list and chat | first pass, needs verification |
+| Friends list, group chats, chat windows and voice | themed, needs verification |
 | Library news viewer | themed, needs verification |
 | Settings, downloads, storage manager, game properties | themed |
 | Main and context menus, notification toasts and tray, small dialogs | themed, needs verification |
@@ -107,8 +107,8 @@ libraryroot.custom.css   entrypoint: main window, menus, modals, toasts
 friends.custom.css       entrypoint: friends list and chat
 webkit.css               entrypoint: store and community web views
 bigpicture.custom.css    entrypoint: Big Picture (tokens only for now)
-src/core/                tokens, base, surfaces, controls, fields, menus, popovers, text, Steam variables
-src/client/              shell, library, library-list, library-home, game-page, achievements, news, friends, settings, notifications, downloads, storage, properties, dialogs
+src/core/                tokens, base, window, surfaces, controls, fields, menus, popovers, text, Steam variables
+src/client/              shell, library, library-list, library-home, game-page, achievements, news, friends, chat, voice, settings, notifications, downloads, storage, properties, dialogs
 src/webkit/              store and community
 ```
 

@@ -58,7 +58,7 @@
 .miniProfileContent.miniProfileContent .miniProfilePlayer.online .persona,
 .miniProfileContent.miniProfileContent .miniProfilePlayer.online .nickname,
 .miniProfileContent.miniProfileContent .miniProfilePlayer.online .playerContent .awayStatusLabel {
-	color: var(--ctp-info);
+	color: var(--ctp-presence-online-fg);
 }
 
 .miniProfileContent.miniProfileContent .miniProfilePlayer.in-game .personaName:not(.hasNickname) .personaNameLabel,
@@ -67,7 +67,7 @@
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame,
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame .richPresence,
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .ingame .gameState {
-	color: var(--ctp-success);
+	color: var(--ctp-ready);
 }
 
 .miniProfileContent.miniProfileContent .miniProfilePlayer.watchingbroadcast .personaName:not(.hasNickname) .personaNameLabel,
@@ -75,7 +75,20 @@
 .miniProfileContent.miniProfileContent .miniProfilePlayer.watchingbroadcast .playerContent .awayStatusLabel,
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .watchingbroadcast .richPresence,
 .miniProfileContent.miniProfileContent .miniProfileGameContainer .watchingbroadcast .gameState {
-	color: var(--ctp-presence-broadcast);
+	color: var(--ctp-presence-broadcast-fg);
+}
+
+/* Bar beside the avatar — was #6dcff6, #bff02b and #9c8fd4 */
+.miniProfileContent.miniProfileContent .miniProfilePlayer.online .miniProfileAvatarStatus.miniProfileAvatarStatus {
+	background: var(--ctp-info);
+}
+
+.miniProfileContent.miniProfileContent .miniProfilePlayer.in-game .miniProfileAvatarStatus.miniProfileAvatarStatus {
+	background: var(--ctp-success);
+}
+
+.miniProfileContent.miniProfileContent .miniProfilePlayer.watchingbroadcast .miniProfileAvatarStatus.miniProfileAvatarStatus {
+	background: var(--ctp-presence-broadcast);
 }
 
 .miniProfileContent.miniProfileContent .miniProfilePlayer.offline .persona,

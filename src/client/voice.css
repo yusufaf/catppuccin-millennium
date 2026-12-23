@@ -1,0 +1,572 @@
+/*
+ * Voice chat: the panel above the friends list, channels of a group chat, one
+ * on one calls and the microphone settings.
+ *
+ * Steam uses one bright green, #7af55b into #0ee720, for everything that is
+ * live. That stays green here, with text pulled toward the text color so it is
+ * readable on Latte.
+ */
+
+/* -------------------------------------------------------- active panel -- */
+
+.activeVoiceControls.activeVoiceControls {
+	background: color-mix(in srgb, var(--ctp-success) 15%, transparent);
+	border-color: color-mix(in srgb, var(--ctp-success) 50%, transparent);
+	border-image: none;
+}
+
+/* The same panel inside a chat has nothing behind it */
+.ChatMessageEntryVoice.ChatMessageEntryVoice .activeVoiceControls,
+.SingleUserChat.SingleUserChat .activeVoiceControls {
+	background: transparent;
+	border-color: transparent;
+}
+
+.friendListHeaderContainer.friendListHeaderContainer .activeVoiceControls:before {
+	background: radial-gradient(at 24px 10px, color-mix(in srgb, var(--ctp-success) 30%, transparent) 0%, transparent 70%);
+}
+
+:is(.activeVoiceControls.activeVoiceControls, .chatRoomVoiceChannel) .connectionStatusLabels,
+.activeVoiceLabels.activeVoiceLabels :is(.activeVoiceHeader, .activeVoiceName) {
+	color: var(--ctp-ready);
+}
+
+/* Steam sets this one with !important — was #0ee720 */
+a.connectionStatus.connectionStatus,
+a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
+	color: var(--ctp-ready) !important;
+}
+
+.activeVoiceLabels.activeVoiceLabels .activeVoiceName:hover {
+	color: var(--ctp-fg);
+}
+
+.activeVoiceButtons.activeVoiceButtons .SVGIcon_Button,
+.friendListHeaderContainer.friendListHeaderContainer .activeVoiceControls .SVGIcon_Headphones {
+	fill: var(--ctp-ready);
+}
+
+:is(.friendListHeaderContainer.friendListHeaderContainer .activeVoiceControls, .CloseActiveVoiceWindowConfirmation) .SVGIcon_VoiceRoom :is(.ExitDoor, .Arrow) {
+	stroke: var(--ctp-ready);
+}
+
+.CloseActiveVoiceWindowConfirmation.CloseActiveVoiceWindowConfirmation :is(.ExitDoor, .Arrow) {
+	stroke: var(--ctp-ready);
+}
+
+.CloseActiveVoiceWindowConfirmation.CloseActiveVoiceWindowConfirmation .SVGIcon_VoiceRoom .Arrow polyline {
+	stroke: var(--ctp-ready);
+}
+
+/* Buttons for the microphone, sound and hanging up — were #c8f1c2 on #61fd97 */
+.VoiceIconCtn.VoiceIconCtn {
+	color: var(--ctp-ready);
+}
+
+.VoiceIconCtn.VoiceIconCtn:hover,
+.VoiceControlPanelButton.VoiceControlPanelButton.chatEndVoiceChat:hover .VoiceIconCtn {
+	color: var(--ctp-fg);
+}
+
+.VoiceControlPanelButton.VoiceControlPanelButton:not(.chatPinRoom):is(:hover, :focus) {
+	background-color: color-mix(in srgb, var(--ctp-success) 30%, transparent);
+}
+
+.VoiceControlPanelButton.VoiceControlPanelButton:active,
+.ChatMessageEntryVoice.ChatMessageEntryVoice.Active .VoiceControlPanelButton:active {
+	background-color: color-mix(in srgb, var(--ctp-success) 45%, transparent);
+}
+
+.VoiceControlPanelButton.VoiceControlPanelButton.chatPinRoom:hover .SVGIcon_Button {
+	fill: var(--ctp-fg);
+}
+
+.VoiceControlPanelButton.VoiceControlPanelButton:hover .SVGIcon_VoiceRoom .Arrow {
+	stroke: var(--ctp-fg);
+}
+
+/* Drawn behind the icons as a black outline, which a light button does not need */
+.VoiceControlPanelButton.VoiceControlPanelButton:hover :is(.SVGIcon_Microphone, .SVGIcon_Headphones).SVGIcon_Shadow {
+	fill: transparent;
+	stroke: transparent;
+}
+
+:is(.MicMuted.MicMuted, .disabled) .SVGIcon_Microphone .MicStrike,
+.disabled.disabled .SVGIcon_Headphones .HeadphonesStrike {
+	stroke: var(--ctp-fg);
+}
+
+/* No microphone found — was #ff4433 */
+.VoiceControlPanelButton.VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone .SVGIcon_Microphone,
+.ChatMessageEntryVoice.ChatMessageEntryVoice.Active .VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone SVG,
+.VoiceIconCtn.VoiceIconCtn .NoMicrophone SVG {
+	color: var(--ctp-danger);
+}
+
+.VoiceControlPanelButton.VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone .SVGIcon_Microphone .MicStrike {
+	stroke: var(--ctp-danger);
+}
+
+.VoiceControlPanelButton.VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone:hover {
+	background-color: transparent;
+}
+
+.VoiceControlPanelButton.VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone:active,
+.ChatMessageEntryVoice.ChatMessageEntryVoice.Active .VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone:active {
+	background-color: color-mix(in srgb, var(--ctp-danger) 45%, transparent);
+}
+
+/* Push to talk: faint until the key is held — was #c8f1c2 */
+:is(.ChatMessageEntryVoice.ChatMessageEntryVoice.pushToTalkEnabled, .friendListHeaderContainer .pushToTalkEnabled) .VoiceControlPanelButton.ToggleMicrophoneButton .SVGIcon_Microphone {
+	fill: color-mix(in srgb, var(--ctp-ready) 30%, transparent);
+}
+
+:is(.ChatMessageEntryVoice.ChatMessageEntryVoice.pushToTalkEnabled, .friendListHeaderContainer .pushToTalkEnabled).pushToTalkKeyDown .VoiceControlPanelButton.ToggleMicrophoneButton .SVGIcon_Microphone {
+	fill: var(--ctp-ready);
+}
+
+:is(.ChatMessageEntryVoice.ChatMessageEntryVoice.pushToTalkEnabled, .friendListHeaderContainer .pushToTalkEnabled) .VoiceControlPanelButton.ToggleMicrophoneButton .SVGIcon_Microphone.SVGIcon_Shadow,
+:is(.ChatMessageEntryVoice.ChatMessageEntryVoice.pushToTalkEnabled, .friendListHeaderContainer .pushToTalkEnabled).pushToTalkKeyDown .VoiceControlPanelButton.ToggleMicrophoneButton .SVGIcon_Microphone.SVGIcon_Shadow {
+	fill: transparent;
+}
+
+.activeVoicePushToTalk.activeVoicePushToTalk.pushToTalkKeyDown {
+	color: var(--ctp-ready);
+}
+
+/* ------------------------------------------------------------ composer -- */
+
+/* The message box while you are in a call — was #1b1c20 with a #1da834 glow */
+.ChatMessageEntryVoice.ChatMessageEntryVoice {
+	background-color: var(--ctp-bg-deep);
+	background-image: radial-gradient(128px 128px at 20%, color-mix(in srgb, var(--ctp-success) 25%, transparent) 0%, transparent 100%);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+.ChatMessageEntryVoice.ChatMessageEntryVoice.Disabled {
+	border-color: var(--ctp-border);
+	outline-color: transparent;
+}
+
+.ChatMessageEntryVoice.ChatMessageEntryVoice .activeVoicePushToTalk {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg-muted);
+}
+
+.chatEntry.chatEntry.compactView .ChatMessageEntryVoice .activeVoicePushToTalk {
+	background-color: transparent;
+	color: var(--ctp-fg-muted);
+}
+
+.ChatMessageEntryVoice.ChatMessageEntryVoice .activeVoicePushToTalk.pushToTalkKeyDown,
+.chatEntry.chatEntry.compactView .ChatMessageEntryVoice .activeVoicePushToTalk.pushToTalkKeyDown {
+	color: var(--ctp-ready);
+}
+
+/* ---------------------------------------------------------- one on one -- */
+
+/* Was #393e45, with a #1c9331 glow during the call */
+.OneOnOneVoiceRoomControls.OneOnOneVoiceRoomControls {
+	background-color: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+.OneOnOneVoiceActive.OneOnOneVoiceActive {
+	background: radial-gradient(64% 124px at 10%, color-mix(in srgb, var(--ctp-success) 20%, transparent) 0%, transparent 70%);
+}
+
+.OneOnOneVoiceActive.OneOnOneVoiceActive .OneOnOneVoiceStatusLabel {
+	color: var(--ctp-ready);
+}
+
+.OneOnOneVoiceClose.OneOnOneVoiceClose {
+	background-color: var(--ctp-elevated);
+}
+
+.OneOnOneVoiceClose.OneOnOneVoiceClose:hover {
+	--friends-voice-close-icon-stroke: var(--ctp-fg);
+	background-color: var(--ctp-elevated-hover);
+}
+
+.OneOnOneVoiceRoomControls.OneOnOneVoiceRoomControls .friend .avatarHolder img.avatar,
+.friend.friend.emptyFriend .avatarHolder img.avatar {
+	background-color: var(--ctp-bg-deep);
+	border-bottom-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+.OneOnOneVoiceRoomControls.OneOnOneVoiceRoomControls.OneOnOneVoiceActive .friend .avatarHolder img.avatar,
+.OneOnOneVoiceRoomControls.OneOnOneVoiceRoomControls.OneOnOneVoiceActive .friend.emptyFriend .avatarHolder img.avatar {
+	border-bottom-color: var(--ctp-success);
+	box-shadow: none;
+}
+
+/* The button that starts a call — was #2c3036 on #1b1c20, and #1c852f in a call */
+.VoiceToggle.VoiceToggle {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+}
+
+.VoiceToggle.VoiceToggle.Inactive:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+.VoiceToggle.VoiceToggle.Active {
+	--friends-voicetoggle-icon-color: var(--ctp-ready);
+	background-color: color-mix(in srgb, var(--ctp-success) 15%, var(--ctp-bg-alt));
+	border-color: var(--ctp-success);
+}
+
+.VoiceToggle.VoiceToggle.Active:is(:focus, :hover) {
+	--friends-voicetoggle-icon-color: var(--ctp-fg);
+	background-color: color-mix(in srgb, var(--ctp-success) 30%, var(--ctp-bg-alt));
+}
+
+.VoiceToggleIconCtn.VoiceToggleIconCtn {
+	color: var(--ctp-fg-muted);
+}
+
+.VoiceToggleIconCtn.VoiceToggleIconCtn .SVGIcon_VoiceRoom :is(.Microphone, .AudioLines) {
+	fill: var(--ctp-fg-muted);
+}
+
+.OneOnOneVoiceRoomControls.OneOnOneVoiceRoomControls .VoiceToggleIconCtn:hover {
+	color: var(--ctp-fg);
+}
+
+.VoiceToggle.VoiceToggle:not(.Disabled):is(:focus, :hover) .SVGIcon_VoiceRoom :is(.Microphone, .AudioLines) {
+	fill: var(--ctp-fg);
+}
+
+.Active.Active .VoiceToggleIconCtn .SVGIcon_VoiceRoom,
+.Active.Active .VoiceToggleIconCtn .SVGIcon_VoiceRoom .AudioLines,
+.VoiceToggle.VoiceToggle.Active .VoiceToggleIconCtn .SVGIcon_VoiceRoom .AudioLines,
+.OneOnOneVoiceRoomControls.OneOnOneVoiceRoomControls.OneOnOneVoiceActive .VoiceToggleIconCtn .AudioLines {
+	fill: var(--ctp-ready);
+}
+
+.OneOnOneVoiceRoomControls.OneOnOneVoiceRoomControls.OneOnOneVoiceActive .VoiceToggleIconCtn .Bubble {
+	stroke: var(--ctp-ready);
+}
+
+/* ------------------------------------------------------------ channels -- */
+
+/* Lists in a group chat: headings were #7a8d99, entries #686e73 */
+.chatRoomVoiceChannelsGroup.chatRoomVoiceChannelsGroup,
+.chatRoomTextChannelsGroup.chatRoomTextChannelsGroup,
+.ChannelTypeTitle.ChannelTypeTitle,
+.chatRoomTextChannelName.chatRoomTextChannelName.IsCommonsChannel,
+.chatRoomVoiceChannel.chatRoomVoiceChannel .chatRoomTextChannel .chatRoomTextChannelIcon,
+.emptyChannelNotice.emptyChannelNotice {
+	color: var(--ctp-fg-dim);
+}
+
+.ChannelTypeTitle.ChannelTypeTitle .ChannelTypeLabel:is(:hover, :active):not(.NoPermission),
+.ChatRoomAddRoomBtn.ChatRoomAddRoomBtn:hover,
+.ChatRoomAddRoomBtn.ChatRoomAddRoomBtn:hover .addRoomBtnText {
+	color: var(--ctp-fg);
+}
+
+.ChatRoomAddRoomBtn.ChatRoomAddRoomBtn {
+	color: var(--ctp-link);
+}
+
+.ChatRoomAddRoomBtn.ChatRoomAddRoomBtn .SVGIcon_PlusCircle {
+	stroke: var(--ctp-fg-dim);
+}
+
+.chatRoomTextChannel.chatRoomTextChannel:hover,
+.chatRoomTextChannel.chatRoomTextChannel:hover .chatRoomTextChannelName,
+.chatRoomTextChannel.chatRoomTextChannel:hover .chatRoomTextChannelName.IsCommonsChannel,
+.chatRoomVoiceChannel.chatRoomVoiceChannel:hover .chatRoomVoiceChannelName {
+	color: var(--ctp-fg);
+}
+
+.chatRoomTextChannel.chatRoomTextChannel:hover .SVGIcon_TextRoom .TextLines {
+	stroke: var(--ctp-fg);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel:not(.ActiveVoiceChannel):hover .SVGIcon_VoiceRoom :is(.Microphone, .AudioLines) {
+	fill: var(--ctp-fg);
+}
+
+/* Was #17191d with an inner shadow */
+.chatRoomVoiceChannel.chatRoomVoiceChannel {
+	border-color: var(--ctp-border);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel:not(.ActiveVoiceChannel):hover,
+.ChatRoomListGroupItemChatRooms.ChatRoomListGroupItemChatRooms .chatRoomVoiceChannel:not(.ActiveVoiceChannel):hover {
+	background-color: var(--ctp-elevated);
+	box-shadow: none;
+}
+
+/* The channel you are in — was #3a3e46. In a voice channel only its name is
+ * filled, and the settings mark it with a line instead. */
+.chatRoomTextChannel.chatRoomTextChannel.ActiveTextChannel,
+.chatRoomVoiceChannel.chatRoomVoiceChannel.ActiveVoiceChannel {
+	background-color: var(--ctp-elevated);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel .chatRoomTextChannel.ActiveTextChannel,
+.DialogContent_InnerWidth.DialogContent_InnerWidth .chatRoomTextChannel.ActiveTextChannel {
+	background-color: transparent;
+}
+
+.DialogContent_InnerWidth.DialogContent_InnerWidth .chatRoomTextChannel.ActiveTextChannel:after {
+	background: var(--ctp-brand);
+}
+
+.ChatRoomListGroupItemChatRooms.ChatRoomListGroupItemChatRooms .chatRoomVoiceChannel.ActiveVoiceChannel {
+	box-shadow: none;
+}
+
+.ActiveTextChannel.ActiveTextChannel :is(.chatRoomGroupName, .chatRoomTextChannelName),
+.ActiveTextChannel.ActiveTextChannel .chatRoomTextChannelName.IsCommonsChannel,
+.ActiveVoiceChannel.ActiveVoiceChannel .chatRoomVoiceChannelName,
+.ActiveVoiceChannel.ActiveVoiceChannel .chatRoomVoiceChannelIcon .SVGIcon_Button.SVGIcon_VoiceRoom {
+	color: var(--ctp-fg);
+}
+
+:is(.chatRoomVoiceChannelsGroup.chatRoomVoiceChannelsGroup, .ChatRoomListGroupItem) .chatRoomVoiceChannel.ActiveVoiceChannel .chatRoomTextChannel:hover .chatRoomTextChannelIcon {
+	color: var(--ctp-fg);
+}
+
+.ActiveTextChannel.ActiveTextChannel .SVGIcon_TextRoom {
+	fill: var(--ctp-fg-muted);
+	stroke: transparent;
+}
+
+.ActiveTextChannel.ActiveTextChannel .SVGIcon_TextRoom .TextLines,
+.chatRoomVoiceChannel.chatRoomVoiceChannel .ActiveTextChannel .SVGIcon_TextRoom .TextLines {
+	stroke: var(--ctp-fg);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel .ActiveTextChannel .ScratchPad path {
+	fill: var(--ctp-fg);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel .chatRoomTextChannel:hover {
+	background-color: color-mix(in srgb, var(--ctp-success) 25%, transparent);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel .ActiveTextChannel .chatRoomTextChannelName {
+	background: var(--ctp-elevated-hover);
+	border-color: var(--ctp-border-strong);
+}
+
+.ActiveVoiceChannel.ActiveVoiceChannel .SVGIcon_VoiceRoom {
+	fill: var(--ctp-ready);
+}
+
+.ActiveVoiceChannel.ActiveVoiceChannel .SVGIcon_VoiceRoom :is(.Microphone, .AudioLines) {
+	fill: var(--ctp-bg);
+}
+
+.ActiveVoiceChannel.ActiveVoiceChannel .activeVoiceControls .SVGIcon_VoiceRoom {
+	fill: transparent;
+}
+
+.ActiveVoiceChannel.ActiveVoiceChannel .SVGIcon_Microphone_On {
+	fill: var(--ctp-ready);
+	stroke: var(--ctp-ready);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel.ActiveVoiceChannel .VoiceControlPanelButton .SVGIcon_Button {
+	fill: var(--ctp-fg-dim);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel.ActiveVoiceChannel .VoiceControlPanelButton:is(.ToggleVoiceOutputButton, .ToggleMicrophoneButton):hover .SVGIcon_Button {
+	fill: var(--ctp-fg);
+}
+
+.chatRoomVoiceChannel.chatRoomVoiceChannel.ActiveVoiceChannel .activeVoiceControls {
+	background: var(--ctp-bg-alt);
+}
+
+.chatRoomVoiceChannelIconGlow.chatRoomVoiceChannelIconGlow {
+	background: radial-gradient(at 24px 10px, color-mix(in srgb, var(--ctp-success) 50%, transparent) 0%, transparent 70%);
+}
+
+/* Active text channel underline, drawn as ::after — was #1a9fff. Steam scopes
+ * this through a hashed parent (0-3-0), so both halves are doubled to clear
+ * it without reaching for !important. */
+.chatRoomTextChannel.chatRoomTextChannel.ActiveTextChannel.ActiveTextChannel::after {
+	background: var(--ctp-brand);
+}
+
+/* Unread counts — were #faf4b0 on #b26513, and #ffcc5f for a mention */
+.chatRoomTextChannelUnreadNumber.chatRoomTextChannelUnreadNumber,
+.UnreadMessageIconPip.UnreadMessageIconPip {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+.HasUnreadMention.HasUnreadMention .UnreadMessageIconPip {
+	background-color: var(--ctp-warning-bg);
+	color: var(--ctp-warning-fg);
+}
+
+.RenameChatRoomInline.RenameChatRoomInline input[type='text'] {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+/* With the channel list folded away, names slide out beside the icons */
+.chatRoomGroupNavCollapsed.chatRoomGroupNavCollapsed .chatRoomTextChannel:hover .chatRoomTextChannelName,
+.chatRoomGroupNavCollapsed.chatRoomGroupNavCollapsed .chatRoomVoiceChannel:not(.ActiveVoiceChannel):hover .chatRoomVoiceChannelName,
+.chatRoomGroupNavCollapsed.chatRoomGroupNavCollapsed .chatRoomTextChannel.ActiveTextChannel:hover .chatRoomTextChannelName {
+	background-color: var(--ctp-elevated);
+}
+
+.chatRoomGroupNavCollapsed.chatRoomGroupNavCollapsed .chatRoomTextChannel.ActiveTextChannel:hover {
+	background: linear-gradient(90deg, var(--ctp-elevated) 0 46px, transparent 47px);
+}
+
+/* People in a channel */
+.ChatRoomListGroupItem.ChatRoomListGroupItem .membersInVoice .SVGIcon_VoiceRoom .Bubble {
+	stroke: var(--ctp-fg-dim);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem .membersInVoice .SVGIcon_VoiceRoom .Microphone {
+	fill: var(--ctp-ready);
+}
+
+.ChatRoomListGroupItem.ChatRoomListGroupItem .membersInVoice .voiceChatGroup {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border-strong);
+	box-shadow: none;
+}
+
+.voicestatusIcon.voicestatusIcon.voicestatusIcon:is(.voiceStatusMic, .voiceStatusOutput) {
+	color: var(--ctp-danger);
+}
+
+.no_mic_for_session.no_mic_for_session .voicestatusIcon.voiceStatusMic .SVGIcon_Button {
+	fill: var(--ctp-danger);
+}
+
+.no_mic_for_session.no_mic_for_session .voicestatusIcon.voiceStatusMic .SVGIcon_Button .MicStrike,
+.avatarHolder.avatarHolder .SVGIcon_Volume .SoundX line {
+	stroke: var(--ctp-danger);
+}
+
+.avatarHolder.avatarHolder .SVGIcon_Volume .Speaker path {
+	fill: var(--ctp-danger);
+}
+
+/* How loud one person is, in their menu — was #dcdcdc */
+.InlineVolume.InlineVolume .VolumeIcon:hover {
+	--friends-inline-volume-icon-color: var(--ctp-fg);
+}
+
+.InlineVolume.InlineVolume .VolumeIcon svg .AudioLines {
+	fill: var(--friends-inline-volume-icon-color, var(--ctp-fg-muted));
+}
+
+.InlineVolume.InlineVolume.Muted .VolumeIcon .SoundX line {
+	stroke: var(--ctp-danger);
+}
+
+.InlineVolume.InlineVolume.Muted :is(.DialogSlider_Grabber, .DialogSlider_Value),
+.InlineVolume.InlineVolume.Muted .DialogSlider_Container:hover .DialogSlider_Grabber {
+	background: var(--ctp-fg-disabled);
+}
+
+/* Rings around someone who is calling */
+.SonarCircle.SonarCircle {
+	border-color: var(--ctp-success);
+}
+
+/* Joining a call from a friend's menu — was #7af55b fading out */
+.contextVoiceInvite.contextVoiceInvite,
+.contextVoiceInvite.contextVoiceInvite:hover {
+	background: linear-gradient(90deg, color-mix(in srgb, var(--ctp-success) 40%, transparent) 0%, transparent 100%);
+	color: var(--ctp-fg);
+}
+
+.contextVoiceInvite.contextVoiceInvite .SVGIcon_VoiceRoom .Bubble {
+	stroke: var(--ctp-fg);
+}
+
+.contextVoiceInvite.contextVoiceInvite .SVGIcon_VoiceRoom .Microphone {
+	fill: var(--ctp-fg);
+}
+
+/* Text chat of a voice channel, floating over the member list — was #2e2f35
+ * under a #5f6974 title */
+.VoiceRoomChatHistory.VoiceRoomChatHistory,
+.VoiceRoomChatHistory.VoiceRoomChatHistory.VoiceRoomChatHistory:is(.chatWindow-anim-appear-active, .chatWindow-anim-enter-active, .chatWindow-anim-exit) {
+	background-color: color-mix(in srgb, var(--ctp-bg-deep) 55%, transparent);
+}
+
+.VoiceRoomChatHistory.VoiceRoomChatHistory:is(.chatWindow-anim-appear, .chatWindow-anim-enter):not(.chatWindow-anim-appear-active, .chatWindow-anim-enter-active),
+.VoiceRoomChatHistory.VoiceRoomChatHistory.chatWindow-anim-exit.chatWindow-anim-exit-active {
+	background-color: transparent;
+}
+
+.VoiceRoomChatWindow.VoiceRoomChatWindow {
+	background-color: var(--ctp-bg);
+	border-color: var(--ctp-border-strong);
+}
+
+.VoiceRoomChatTitle.VoiceRoomChatTitle {
+	background-color: var(--ctp-elevated);
+}
+
+.VoiceRoomChatTitle.VoiceRoomChatTitle .MinimizeTextChat line {
+	stroke: var(--ctp-fg);
+}
+
+.VoiceChatTextChannelName.VoiceChatTextChannelName {
+	color: var(--ctp-fg);
+}
+
+.VoiceChatTextChannelDesc.VoiceChatTextChannelDesc {
+	background: linear-gradient(var(--ctp-bg) 0%, transparent 100%);
+	text-shadow: none;
+}
+
+.voiceRoomDragBar.voiceRoomDragBar .Grip {
+	background-color: var(--ctp-border-strong);
+}
+
+.voiceRoomDragBar.voiceRoomDragBar:active .Grip {
+	background-color: var(--ctp-brand);
+}
+
+/* ------------------------------------------------- settings and dialogs -- */
+
+.voiceMicTestContainer.voiceMicTestContainer,
+.voiceSelfDirections.voiceSelfDirections,
+._DialogSection._DialogSection.pushToTalkSection :is(.pushToKeyAssignContainer, .pushtoTalkKeyAssignContainer),
+.VoiceSettings.VoiceSettings .advancedSettings {
+	background-color: var(--ctp-bg-alt);
+}
+
+._DialogSection._DialogSection.pushToTalkSection .PPTSoundOption {
+	background-color: var(--ctp-bg-alt);
+}
+
+._DialogSection._DialogSection.pushToTalkSection .PPTSoundOption:hover {
+	color: var(--ctp-fg);
+}
+
+.CloseActiveVoiceWindowConfirmation.CloseActiveVoiceWindowConfirmation .SVGIcon_VoiceRoom .ExitDoor {
+	stroke: var(--ctp-fg);
+}
+
+.CloseActiveVoiceWindowConfirmation.CloseActiveVoiceWindowConfirmation .furtherDetails {
+	background-color: var(--ctp-bg-alt);
+	color: var(--ctp-fg-muted);
+}
+
+.CloseActiveVoiceWindowConfirmation.CloseActiveVoiceWindowConfirmation .dontShowConfirmation:hover {
+	color: var(--ctp-fg);
+}
+
+.ManageVoiceChannels.ManageVoiceChannels :is(.AddVoiceChannelBtn, .ChannelStatusLabel) {
+	color: var(--ctp-fg);
+}

@@ -2,6 +2,7 @@
 @import "src/core/tokens.css";
 @import "src/core/steam-variables.css";
 @import "src/core/base.css";
+@import "src/core/window.css";
 @import "src/core/surfaces.css";
 @import "src/core/controls.css";
 @import "src/core/fields.css";
@@ -23,6 +24,9 @@
 @import "src/client/properties.css";
 @import "src/client/dialogs.css";
 /* Chat can be docked into the main window rather than opened as its own
- * window, so the friends rules have to reach here too. Every selector in
- * that file is scoped to a friends or chat class, so nothing else moves. */
+ * window, so the friends rules have to reach here too. Their selectors name
+ * friends or chat parts, apart from the --friends-* variables on :root and the
+ * voice and text channel icons on buttons in chat.css. */
 @import "src/client/friends.css";
+@import "src/client/chat.css";
+@import "src/client/voice.css";

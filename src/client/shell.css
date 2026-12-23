@@ -4,32 +4,6 @@
  * Millennium puts on <html> (language-independent, unlike aria-label hooks).
  */
 
-.TitleBar.TitleBar,
-.title-area.title-area {
-	color: var(--ctp-fg);
-}
-
-/* Was a teal-to-blue gradient, rgb(0,120,150) -> rgb(31,61,150) */
-.title-area-highlight.title-area-highlight {
-	background-color: var(--ctp-bg-deep);
-	background-image: none;
-}
-
-.windowControlButton.windowControlButton {
-	color: var(--ctp-fg-dim);
-	transition: background-color 120ms ease, color 120ms ease;
-}
-
-.windowControlButton.windowControlButton:hover {
-	background-color: var(--ctp-elevated-hover);
-	color: var(--ctp-fg);
-}
-
-.closeButton.closeButton:hover {
-	background-color: var(--ctp-danger);
-	color: var(--ctp-brand-fg);
-}
-
 /* Menu names in the titlebar, and the dropdowns under Store, Library and so on
  * — were #8b929a, and #3d4450 behind the dropdowns */
 .RootMenuButton.RootMenuButton {
