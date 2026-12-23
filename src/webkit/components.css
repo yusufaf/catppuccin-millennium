@@ -124,6 +124,12 @@ html:root .LLan086m3yE-._-56FHcFNl2U-:hover:not(#ctp) {
 	color: var(--ctp-fg);
 }
 
+/* Accent variants of two buttons whose plain version turns grey on hover */
+html:root :is(.U3ndjc3qoW8-.-bFWpSZUw-0-, .Vy3rNuKLunU-._8hEc07LCoLU-):hover:not(#ctp) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
 /* was #000000, #0f1924, #1b2129 */
 .FsYxDNcAXaI-.FsYxDNcAXaI-,
 .GMZfIVrEZB0-.GMZfIVrEZB0-,
@@ -397,11 +403,6 @@ body:has(.USJRJRk8bXM-.USJRJRk8bXM-) {
 .FNhAUA3fabk-.FNhAUA3fabk-,
 .iWbDyHn7DNA-.iWbDyHn7DNA-::before {
 	background: linear-gradient(to bottom, var(--ctp-elevated), transparent);
-}
-
-/* was #6c9541 */
-.vPhrHDFfH0U-.vPhrHDFfH0U- {
-	background: linear-gradient(to bottom, var(--ctp-ready), transparent);
 }
 
 /* was #000000, #191d25, #3b5a72 */

@@ -144,7 +144,7 @@ html:root :is(.btn_green_steamui, .btn_green_white_innerfade, .btnv6_green_white
 	color: inherit;
 }
 
-html:root :is(.btn_green_steamui, .btn_green_white_innerfade, .btnv6_green_white_innerfade):not(#ctp):hover {
+html:root :is(.btn_green_steamui, .btn_green_white_innerfade, .btnv6_green_white_innerfade):not(#ctp, :disabled, .Disabled, .btn_disabled):hover {
 	background: color-mix(in srgb, var(--ctp-ready) 85%, var(--ctp-fg));
 }
 
@@ -161,7 +161,7 @@ html:root :is(.btn_blue_steamui, .btn_darkblue_white_innerfade, .btnv6_blue_blue
 	box-shadow: none;
 }
 
-html:root :is(.btn_blue_steamui, .btn_darkblue_white_innerfade, .btnv6_blue_blue_innerfade, .btn_blue_white_innerfade, .DialogButton.Primary):not(#ctp):hover {
+html:root :is(.btn_blue_steamui, .btn_darkblue_white_innerfade, .btnv6_blue_blue_innerfade, .btn_blue_white_innerfade, .DialogButton.Primary):not(#ctp, :disabled, .Disabled, .btn_disabled):hover {
 	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
 }
 
@@ -178,8 +178,15 @@ html:root :is(.btnv6_blue_hoverfade, .btnv6_grey_black, .btnv6_white_transparent
 	border-color: var(--ctp-border);
 }
 
-html:root :is(.btnv6_blue_hoverfade, .btnv6_grey_black, .btnv6_white_transparent, .btn_grey_black, .btn_grey_grey, .btn_grey_grey_outer_bevel, .btnv6_lightblue_blue, button.DialogButton:not(.Primary)):not(#ctp):hover {
+html:root :is(.btnv6_blue_hoverfade, .btnv6_grey_black, .btnv6_white_transparent, .btn_grey_black, .btn_grey_grey, .btn_grey_grey_outer_bevel, .btnv6_lightblue_blue, button.DialogButton:not(.Primary)):not(#ctp, :disabled, .Disabled, .btn_disabled):hover {
 	background: var(--ctp-elevated-hover);
+}
+
+/* Buttons that can't be used yet */
+html:root :is(.DialogButton, [class*='btn_'], [class*='btnv6_']):is(:disabled, .Disabled, .btn_disabled):not(#ctp),
+html:root :is([class*='btn_'], [class*='btnv6_']):is(:disabled, .btn_disabled):not(#ctp) > span {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled) !important;
 }
 
 /* Prices — were #beee11 on #4c6b22, white on black */

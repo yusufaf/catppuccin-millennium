@@ -90,6 +90,12 @@ html:root .page_content a.active[href*='steampowered.com/account']:not(#ctp) {
 	background: var(--ctp-elevated);
 }
 
+/* The selected choice keeps its accent fill under the pointer */
+html:root .tab_filter_control:hover:not(.checked, .checked *),
+html:root .DialogToggleField_Option:hover:not(.Active) {
+	color: var(--ctp-fg);
+}
+
 /* was #000000, #1f2126 */
 .WaitingForInterFaceReadyContainer.WaitingForInterFaceReadyContainer,
 ._6QzykeEsckc-._6QzykeEsckc-,
@@ -226,8 +232,7 @@ a.linkbar_active.linkbar_active:visited {
 	color: var(--ctp-fg);
 }
 
-/* was #690009, #ffffff, #ff0000 */
-.A.A,
+/* was #690009, #ffffff */
 .wallet_alert_table.wallet_alert_table th.expired {
 	background-color: var(--ctp-danger);
 	color: var(--ctp-brand-fg);
@@ -242,7 +247,6 @@ a.linkbar_active.linkbar_active:visited {
 
 /* was #67c1f5, #000000, #ffffff */
 #dota_react_root .ModalPosition_Dismiss.ModalPosition_Dismiss .closeButton,
-.C.C,
 ._8IiitKpUjXE-._8IiitKpUjXE-,
 .accountTable.accountTable > tbody > tr:nth-child(2n),
 .accountTable.accountTable > thead > tr,
@@ -295,12 +299,6 @@ html:root #term {
 a.pagebtn.pagebtn {
 	background-color: var(--ctp-elevated);
 	color: var(--ctp-link-fg);
-}
-
-/* was #00ff00 */
-.B.B {
-	background-color: var(--ctp-ready);
-	color: var(--ctp-brand-fg);
 }
 
 /* was #b18d16, #ffffff, #ff9900 */
@@ -578,17 +576,6 @@ h2 span.note.note {
 	color: var(--ctp-fg);
 }
 
-/* was #00ffff */
-.form.form {
-	border-color: var(--ctp-warning);
-}
-
-/* was #ffffff, #ff8800 */
-.innerwidth.innerwidth {
-	border-color: var(--ctp-warning);
-	color: var(--ctp-fg);
-}
-
 /* was #2c405b, #7092a5, #9f9f9f */
 td.wht_wallet_change.wht_wallet_change,
 td.wht_wallet_pending.wht_wallet_pending {
@@ -612,10 +599,9 @@ td.wht_wallet_pending.wht_wallet_pending {
 	box-shadow: none;
 }
 
-/* was #c85e2d, #c15755, #ff0000 */
+/* was #c15755, #ff0000, #e76e34 */
 .DialogRequirementLabel.DialogRequirementLabel,
 ._7kcmgcwiz0A-._7kcmgcwiz0A-,
-.game_review_summary.game_review_summary,
 span.disown_button.disown_button {
 	color: var(--ctp-danger);
 }
@@ -654,7 +640,6 @@ span.disown_button.disown_button {
 .game_details.game_details,
 .game_details.game_details .language_list i,
 .game_language_options.game_language_options td,
-.game_review_summary.game_review_summary.mixed,
 .glance_ctn.glance_ctn .release_date .date,
 .glance_ctn.glance_ctn .responsive_reviewdesc,
 .glance_tags_label.glance_tags_label,
@@ -805,7 +790,6 @@ button._2U8ldyeSqVI-._2U8ldyeSqVI- {
 .details_block.details_block a,
 .game_language_options.game_language_options td span,
 .game_page_autocollapse_readmore.game_page_autocollapse_readmore,
-.game_review_summary.game_review_summary.positive,
 .package_totals_row.package_totals_row.highlight,
 .package_totals_row.package_totals_row.highlight .price,
 .paged_items_paging_controls.paged_items_paging_controls .commentthread_pagelink,
@@ -951,9 +935,8 @@ a.game_area_details_specs_ctn.game_area_details_specs_ctn:hover .label {
 	color: var(--ctp-brand-fg);
 }
 
-/* was #3d4450, #ffffff, #464d58 */
+/* was #3d4450, #ffffff */
 .DesktopUI.DesktopUI .title-area-icon:hover,
-.DialogToggleField_Option.DialogToggleField_Option:hover:not(.Active),
 .friendsui-container.friendsui-container .title-area-icon:hover,
 .ignored_app.ignored_app:hover {
 	background: var(--ctp-elevated-hover);
@@ -961,7 +944,6 @@ a.game_area_details_specs_ctn.game_area_details_specs_ctn:hover .label {
 
 /* was #ffffff */
 ._6O6T0vupYYc-._6O6T0vupYYc-:hover,
-.tab_filter_control.tab_filter_control:hover,
 .tab_filter_control_row.tab_filter_control_row:not(.disabled):hover {
 	background: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
@@ -984,14 +966,8 @@ h2 span.note.note:hover {
 	border-color: var(--ctp-brand);
 }
 
-/* was #555555 */
-.Disabled.Disabled .DialogToggleField_Option:hover:not(.Active) {
-	color: var(--ctp-fg-dim);
-}
-
 /* was #ffffff, #d6d7d8 */
 .DialogBodyText.DialogBodyText p a:hover,
-.DialogToggleField_Option.DialogToggleField_Option:hover,
 .accountTable.accountTable tr.long_values:hover,
 .account_setting_sub_block.account_setting_sub_block .payment_method_box a:hover,
 .account_table.account_table a:hover,
