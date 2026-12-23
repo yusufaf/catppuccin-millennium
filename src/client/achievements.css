@@ -100,3 +100,48 @@
 .hyh2usV4JzY-.hyh2usV4JzY- {
 	--text-color: var(--ctp-warning-text);
 }
+
+/* How far each set is. Steam marks this as its faintest text, which the theme
+ * keeps for disabled controls. The second is the count of finished extra content,
+ * which was #b658c4. */
+.SummaryHeading.SummaryHeading {
+	--color-text-body-note: var(--ctp-fg-dim);
+	--color-plum-10: var(--ctp-dlc-text);
+}
+
+/* Heading of a set — was #2d5289 fading to #31456c, or purple for extra content.
+ * Told apart by color alone, so these use the same fixed hues as the badges. */
+.GroupHeader.GroupHeader {
+	--background: color-mix(in srgb, var(--ctp-base-game) 22%, var(--ctp-bg));
+	--background-dark: color-mix(in srgb, var(--ctp-base-game) 12%, var(--ctp-bg));
+	--color-blue-8: var(--ctp-base-game);
+}
+
+.BaseGroup.BaseGroup {
+	--edge-glow: color-mix(in srgb, var(--ctp-base-game) 40%, var(--ctp-bg));
+}
+
+.GroupHeader.DLCGroup {
+	--background: color-mix(in srgb, var(--ctp-dlc) 22%, var(--ctp-bg));
+	--background-dark: color-mix(in srgb, var(--ctp-dlc) 12%, var(--ctp-bg));
+	--color-plum-10: var(--ctp-dlc);
+	border-color: var(--ctp-dlc);
+}
+
+.GroupHeader.ArchivedGroup,
+.GroupHeader.DLCGroup._2SM8f4bzHU6yQMr7kHqymE {
+	--background: var(--ctp-elevated);
+	--background-dark: var(--ctp-elevated);
+	--edge-glow: var(--ctp-elevated-hover);
+}
+
+/* Not released yet, which only its developer sees — was #ffca16 on #8f6424 */
+.GroupHeader.NonPublicGroup {
+	--background-dark: var(--ctp-warning-bg);
+	--color-amber-11: var(--ctp-warning-fg);
+}
+
+/* Share of players who have a rare achievement — was #ffd60a */
+.AchievementsTable.AchievementsTable {
+	--color-rare: var(--ctp-warning-text);
+}

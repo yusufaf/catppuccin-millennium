@@ -1132,3 +1132,13 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 :is(.VoteContainer.VoteContainer, .ShareContainer, .DiscussContainer) {
 	background-color: var(--ctp-card);
 }
+
+/* Playtime in the review panel, and the reminder to update an old review — were
+ * #8c8d8d and #bcc0c0, in a #4b76b6 frame */
+:is(.BDa6lbTAdR4RwtqgRNUnO.BDa6lbTAdR4RwtqgRNUnO, .AdditionalPlaytimeReminder, .ChangedYourMind) {
+	color: var(--ctp-fg-dim);
+}
+
+.ReviewReminderBox.ReviewReminderBox {
+	border-color: var(--ctp-brand);
+}
