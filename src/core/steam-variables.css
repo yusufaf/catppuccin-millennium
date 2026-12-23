@@ -74,6 +74,22 @@
 	--color-accent-contrast: var(--ctp-fg);
 }
 
+/* Newer text fields and dropdown buttons, by variant — were #fff or #e3e3e3, and
+ * #acb2b8 or #afafaf for hints */
+.xqG5GdDEeYauX2ots2DLl.xqG5GdDEeYauX2ots2DLl,
+._2Z-Zr4UW8-jHrU5olM_rpn._2Z-Zr4UW8-jHrU5olM_rpn,
+._2RYWJyn7v0tvoY5cR63QuI._2RYWJyn7v0tvoY5cR63QuI,
+.yV_Aq5WutzzittgbOJ1R-.yV_Aq5WutzzittgbOJ1R-,
+._2qQgKJgeeqc9lEI-i7HdsM._2qQgKJgeeqc9lEI-i7HdsM {
+	--text-color: var(--ctp-fg);
+	--text-muted-color: var(--ctp-fg-dim);
+}
+
+/* Was #1d1f23 */
+._2Z-Zr4UW8-jHrU5olM_rpn._2Z-Zr4UW8-jHrU5olM_rpn {
+	--bg-color: var(--ctp-bg-deep);
+}
+
 /* Options in the newer dropdown list — focused text was #fff */
 .ListBoxOption.ListBoxOption.ListBoxOption[data-selected='true'] {
 	color: var(--ctp-fg);

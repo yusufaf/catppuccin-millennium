@@ -105,8 +105,3 @@
 		transparent 100%
 	);
 }
-
-/* Section headers in the library home feed */
-._3A_c3YHYd4YIjA8Y-olnPl._3A_c3YHYd4YIjA8Y-olnPl {
-	background-image: radial-gradient(circle at 0% 20%, color-mix(in srgb, var(--ctp-brand) 15%, transparent) 0%, transparent 70%);
-}
