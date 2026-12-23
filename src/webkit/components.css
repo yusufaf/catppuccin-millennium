@@ -130,6 +130,21 @@ html:root :is(.U3ndjc3qoW8-.-bFWpSZUw-0-, .Vy3rNuKLunU-._8hEc07LCoLU-):hover:not
 	color: var(--ctp-brand-fg);
 }
 
+/* Sale price on the wishlist and in game lists — was #ffffff on #000000 */
+html:root .QYFii1vIT5Q-:not(#ctp) {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+html:root .Y9w82-bhx7g-:not(#ctp) {
+	color: var(--ctp-fg-dim);
+}
+
+html:root .Y9w82-bhx7g-:not(#ctp)::before {
+	border-color: var(--ctp-fg-dim);
+	box-shadow: none;
+}
+
 /* was #000000, #0f1924, #1b2129 */
 .FsYxDNcAXaI-.FsYxDNcAXaI-,
 .GMZfIVrEZB0-.GMZfIVrEZB0-,
