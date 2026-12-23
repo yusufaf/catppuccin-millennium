@@ -25,6 +25,7 @@ html:root body:not(#ctp) {
 	--blue-gradient-bg-muted-opaque: var(--ctp-bg-alt);
 	--bright-teal: var(--ctp-brand);
 	--green: var(--ctp-ready);
+	--color-green-11: var(--ctp-ready);
 	--multi-color-bg-gradient-1: var(--ctp-card);
 	--multi-color-bg-gradient-2: var(--ctp-card);
 

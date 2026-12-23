@@ -109,6 +109,11 @@ html:root .filter_tag_button_content > span:not(#ctp) {
 	color: var(--ctp-fg);
 }
 
+html:root #inventory_more_dselect_container .trigger:not(#ctp) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
 /* was #000000, #171a21, #1f1f1f */
 #tabcontent_pendinggifts.no_pending_gifts.no_pending_gifts .pending_gifts_header span,
 .apphub_HeaderBottom.apphub_HeaderBottom,
@@ -116,12 +121,14 @@ html:root .filter_tag_button_content > span:not(#ctp) {
 .forum_newtopic_box.forum_newtopic_box,
 .item_desc_content.item_desc_content,
 .item_market_actions.item_market_actions,
+.myguide_showcase_item_ctn.myguide_showcase_item_ctn,
 .popup_block.popup_block .popup_body,
 .profile_comment_area.profile_comment_area,
 .profile_customization.profile_customization,
 .profile_header_badge.profile_header_badge,
 .profile_header_valve_employee.profile_header_valve_employee,
 .profile_rightcol.profile_rightcol,
+.recent_game.recent_game,
 .rightbox.rightbox,
 .showcase_content_bg.showcase_content_bg {
 	background-color: var(--ctp-bg-alt);
@@ -135,7 +142,9 @@ html:root .filter_tag_button_content > span:not(#ctp) {
 
 /* was #2c3235, #1c1f21, #303030 */
 #tabcontent_pendinggifts.no_pending_gifts.no_pending_gifts,
+.achievement_progress_bar_ctn.achievement_progress_bar_ctn,
 .fraud_warning_box.fraud_warning_box,
+.recent_game_now_playing.recent_game_now_playing .content,
 html:root #tabcontent_inventory {
 	background-color: var(--ctp-bg-alt);
 	border-color: var(--ctp-border);
@@ -157,6 +166,14 @@ input.filter_search_box.filter_search_box {
 	box-shadow: none;
 }
 
+/* was #212121, #222223, #ffffff */
+.game_info_achievement.game_info_achievement.plus_more,
+.showcase_achievement.showcase_achievement.plus_more {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
 /* was #1f1f1f, #000000 */
 .games_list_tab.games_list_tab.active {
 	background-color: var(--ctp-bg-alt);
@@ -173,16 +190,18 @@ a.recommendation_imgbtn.recommendation_imgbtn {
 	color: var(--ctp-fg-dim);
 }
 
-/* was #000000, #dadada */
-.group_tab.group_tab {
+/* was #000000, #dadada, #222223 */
+.group_tab.group_tab,
+.screenshot_showcase_smallscreenshot.screenshot_showcase_smallscreenshot.screenshot_count {
 	background-color: var(--ctp-bg-alt);
 	color: var(--ctp-fg);
 }
 
-/* was #000000, #0d131b */
+/* was #000000, #0d131b, #0e0e0e */
 .apphub_Card.apphub_Card,
 .browseAppsTitleContainer.browseAppsTitleContainer,
 .modal_frame.modal_frame,
+.workshop_showcase_details_content.workshop_showcase_details_content,
 div.profile_page.profile_page,
 div.profile_page.profile_page.has_profile_background,
 html:root #modalBG,
@@ -218,6 +237,7 @@ body.clienthoverpage.clienthoverpage {
 }
 
 /* was #417a9b, #c6d4df, #ffffff */
+.achievement_segmented_bar.achievement_segmented_bar .segment.base,
 .hover_box.hover_box,
 div.filterselect_options.filterselect_options {
 	background-color: var(--ctp-brand);
@@ -272,6 +292,7 @@ a.recommendation_btn.recommendation_btn.lighter {
 }
 
 /* was #5485b7, #37516d, #6f7072 */
+.achievement_segmented_bar.achievement_segmented_bar .segment.dlc,
 .apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection,
 .forum_topic.forum_topic,
 .friendBlock.friendBlock,
@@ -386,6 +407,11 @@ html:root #modalContentTitleBar {
 	background: linear-gradient(to bottom, var(--ctp-card), transparent);
 }
 
+/* was #ffd900, #ffb84e */
+.achievement_glow.achievement_glow {
+	background: linear-gradient(to bottom, var(--ctp-warning), transparent);
+}
+
 /* was #000000, #171a21, #141e29 */
 #ig_bottom .sidebar.sidebar .panel,
 #rightContents .panel.panel,
@@ -415,13 +441,16 @@ html:root #modalContentTitleBar {
 
 /* was #ffffff, #000000, #141e29 */
 .games_list_separator.games_list_separator,
-.responsive_tab_control.responsive_tab_control select {
+.responsive_tab_control.responsive_tab_control select,
+.showcase_achievementscompletionist_game_bar.showcase_achievementscompletionist_game_bar {
 	background: var(--ctp-bg-alt);
 	color: var(--ctp-fg);
 }
 
-/* was #000000, #070707 */
+/* was #000000, #070707, #141a21 */
 ._7-YnTYBrWGM-._7-YnTYBrWGM-,
+.achievement_tooltip_info.achievement_tooltip_info,
+.myworkshop_showcase_header.myworkshop_showcase_header.guides,
 .responsive_page_menu_ctn.responsive_page_menu_ctn {
 	background: var(--ctp-bg-deep);
 }
@@ -470,7 +499,14 @@ html:root #market_sell_dialog_error {
 	color: var(--ctp-fg);
 }
 
+/* was #ffffff */
+.showcase_achievementscompletionist_game_bar.showcase_achievementscompletionist_game_bar .showcase_completion_ribbon::after {
+	background: var(--ctp-elevated-active);
+}
+
 /* was #3a6d8b, #000000, #2b3b4c */
+.achievement_tooltip_bg.achievement_tooltip_bg,
+.achievement_tooltip_body.achievement_tooltip_body,
 .dselect_container.dselect_container .dropcontainer ul,
 .game_button.game_button .game_button_preload,
 .game_button.game_button > span,
@@ -494,9 +530,16 @@ div.filterselect.filterselect {
 	color: var(--ctp-link-fg);
 }
 
-/* was #363f4c, #8f98a0 */
+/* was #b0f951, #88c743 */
+.recent_game_now_playing.recent_game_now_playing {
+	background: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #363f4c, #8f98a0, #666666 */
 .apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection .workshopItemTitle,
-.commentthread_header.commentthread_header {
+.commentthread_header.commentthread_header,
+.customtext_showcase.customtext_showcase .bb_h1 {
 	border-bottom-color: var(--ctp-border);
 }
 
@@ -507,14 +550,16 @@ div.filterselect.filterselect {
 	border-bottom-color: var(--ctp-brand);
 }
 
-/* was #ffffff, #3b3c3d, #292929 */
+/* was #ffffff, #3a3a3a, #3b3c3d */
 .apphub_CardContentDiscussionText.apphub_CardContentDiscussionText,
 .filter_tag_options.filter_tag_options,
 .friendPlayerLevel.friendPlayerLevel,
 .games_list_separator.games_list_separator .arrow,
 .inventory_iteminfo.inventory_iteminfo,
+.item_showcase_item.item_showcase_item,
 .jqplot-highlighter-tooltip.jqplot-highlighter-tooltip::after,
 .market_dialog_contents.market_dialog_contents,
+.screenshot_showcase_screenshot.screenshot_showcase_screenshot,
 .sent_gift.sent_gift {
 	border-color: var(--ctp-border);
 }
@@ -553,8 +598,9 @@ html:root #market_sell_dialog_buyback input[type="text"] {
 	border-color: var(--ctp-warning) !important;
 }
 
-/* was #fecc23 */
-.friendPlayerLevel.friendPlayerLevel.lvl_30 {
+/* was #fecc23, #c1a643 */
+.friendPlayerLevel.friendPlayerLevel.lvl_30,
+.profile_country_restriction.profile_country_restriction {
 	border-color: var(--ctp-warning);
 }
 
@@ -587,9 +633,15 @@ html:root #market_sell_dialog_buyback input[type="text"] {
 	box-shadow: none;
 }
 
-/* was #bd4847, #ff0000 */
+/* was #b658c4 */
+.showcase_completion_ribbon_group.showcase_completion_ribbon_group.dlc {
+	color: var(--ctp-brand);
+}
+
+/* was #bd4847, #ff0000, #a94847 */
 .fraud_warning.fraud_warning,
-.goo_exchange_dialog_error.goo_exchange_dialog_error {
+.goo_exchange_dialog_error.goo_exchange_dialog_error,
+.profile_ban_status.profile_ban_status {
 	color: var(--ctp-danger);
 }
 
@@ -629,6 +681,8 @@ html:root #market_sell_dialog_buyback input[type="text"] {
 .group_content_header.group_content_header,
 .grouppage_join_area.grouppage_join_area,
 .groupstat.groupstat,
+.guide_showcase_author.guide_showcase_author,
+.guide_showcase_author.guide_showcase_author a,
 .hover_item_name_conversion.hover_item_name_conversion,
 .item_desc_content.item_desc_content.app753.context1 .item_desc_descriptors,
 .item_desc_game_info.item_desc_game_info,
@@ -639,13 +693,18 @@ html:root #market_sell_dialog_buyback input[type="text"] {
 .not_tradable_note.not_tradable_note a:visited,
 .persona.persona,
 .persona.persona a,
+.profile_ban.profile_ban .profile_ban_info,
 .profile_count_link_total.profile_count_link_total,
+.profile_in_game_broadcastpreview.profile_in_game_broadcastpreview,
 .profile_small_header_arrow.profile_small_header_arrow,
 .rightSectionTitle.rightSectionTitle,
 .rightSectionTopTitle.rightSectionTopTitle,
 .rightbox_content_header.rightbox_content_header,
 .rightbox_list_header.rightbox_list_header,
 .searchText.searchText.defaultText,
+.showcase_achievementscompletionist_game_counts.showcase_achievementscompletionist_game_counts .subtitle,
+.showcase_bodylabel.showcase_bodylabel,
+.showcase_completion_ribbon_group.showcase_completion_ribbon_group.empty,
 .showcase_stat.showcase_stat .label,
 .subtitle.subtitle,
 .subtitle.subtitle a,
@@ -693,6 +752,9 @@ p.group_body_links.group_body_links {
 /* was #ffffff, #c6d4df, #e5e5e5 */
 ._0ohcyeFEL5c-._0ohcyeFEL5c-,
 ._5CceBD1-9Kg-._5CceBD1-9Kg-,
+.achievement_tooltip_desc.achievement_tooltip_desc,
+.achievement_tooltip_name.achievement_tooltip_name,
+.achievement_tooltip_percent.achievement_tooltip_percent,
 .alertbox_header.alertbox_header,
 .appHubShortcut_Title.appHubShortcut_Title,
 .apphub_AllContentText.apphub_AllContentText,
@@ -738,6 +800,7 @@ p.group_body_links.group_body_links {
 .grouppage_content_area.grouppage_content_area h1,
 .guide_category_tags.guide_category_tags label,
 .guide_home_category_name.guide_home_category_name,
+.guide_showcase_title.guide_showcase_title,
 .guides_home_view_all_link.guides_home_view_all_link,
 .guides_home_view_all_link.guides_home_view_all_link a,
 .guides_home_view_all_link.guides_home_view_all_link a:visited,
@@ -749,6 +812,7 @@ p.group_body_links.group_body_links {
 .market_dialog_topinfo.market_dialog_topinfo,
 .market_sell_dialog_field_label.market_sell_dialog_field_label,
 .modal_box.modal_box h2,
+.myworkshop_showcase_header.myworkshop_showcase_header .myworkshop_playerName,
 .pending_gift.pending_gift .gift_message,
 .profile_comment_area.profile_comment_area .commentthread_header,
 .profile_customization_header.profile_customization_header,
@@ -803,6 +867,7 @@ html:root #market_sell_buyback_details b {
 .new_items_text.new_items_text,
 .persona.persona.online,
 .profile_private_info.profile_private_info,
+.showcase_completion_ribbon_group.showcase_completion_ribbon_group,
 .showcase_stat.showcase_stat.favoritegroup_online .value,
 .workshopItemCollection.workshopItemCollection .workshopItemAuthorLine,
 .workshopItemCollection.workshopItemCollection .workshopItemAuthorName,
@@ -823,6 +888,12 @@ div.bb_h2.bb_h2 {
 html:root #market_sell_dialog_buyback,
 html:root #market_timecanuse {
 	color: var(--ctp-ready);
+}
+
+/* was #ffc53d, #d5af44 */
+.achievement_tooltip_percent.achievement_tooltip_percent.rare,
+.game_info_achievement_summary.game_info_achievement_summary .num_rare {
+	color: var(--ctp-warning-fg);
 }
 
 /* was #1a1a1a, #000000 */
@@ -917,8 +988,10 @@ div.filterselect.filterselect:hover {
 	border-color: var(--ctp-border);
 }
 
-/* was #2f89bc, #97c0e3 */
+/* was #97c0e3, #2f89bc */
 .apphub_Card.apphub_Card.interactable:hover,
+.myguide_showcase_item.myguide_showcase_item:hover,
+.screenshot_showcase_screenshot.screenshot_showcase_screenshot:hover,
 .workshopItemPreviewHolder.workshopItemPreviewHolder:hover {
 	border-color: var(--ctp-brand);
 }
@@ -956,6 +1029,7 @@ input.market_dialog_input.market_dialog_input:focus {
 a.item_action.item_action:hover,
 a.market_dialog_title_cancel.market_dialog_title_cancel:hover,
 a.market_dialog_title_cancel.market_dialog_title_cancel:hover .market_dialog_title_cancel_X,
+a.showcase_stat.showcase_stat:hover .label,
 body.clienthoverpage.clienthoverpage a:active,
 body.clienthoverpage.clienthoverpage a:hover {
 	color: var(--ctp-fg);
