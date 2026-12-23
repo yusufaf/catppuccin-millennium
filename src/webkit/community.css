@@ -86,20 +86,89 @@ html:root div#footer.compact .footer_content #footerText a:hover {
 	color: var(--ctp-fg);
 }
 
-/* was #000000, #171a21 */
+/* Colors a profile theme sets for its showcase headers — were blue and white */
+html:root .profile_page:not(#ctp) {
+	--gradient-showcase-header-left: var(--ctp-elevated);
+	--color-showcase-header: var(--ctp-elevated);
+}
+
+html:root .profile_header_actions :is(.btn_profile_action, .btn_profile_action > span):not(#ctp) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* Inventory: rarity colors come from each game and are picked for a dark
+ * panel, so those lines keep a dark strip behind them */
+html:root .Bj8vGJI7AGo- .ZRy341OHOcI-[style*='color']:not(#ctp) {
+	background: color-mix(in srgb, black 80%, transparent);
+}
+
+html:root .filter_tag_button:not(#ctp),
+html:root .filter_tag_button_content > span:not(#ctp) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+/* was #000000, #171a21, #1f1f1f */
+#tabcontent_pendinggifts.no_pending_gifts.no_pending_gifts .pending_gifts_header span,
 .apphub_HeaderBottom.apphub_HeaderBottom,
 .apphub_SectionFilter.apphub_SectionFilter,
 .forum_newtopic_box.forum_newtopic_box,
+.item_desc_content.item_desc_content,
+.item_market_actions.item_market_actions,
 .popup_block.popup_block .popup_body,
+.profile_comment_area.profile_comment_area,
+.profile_customization.profile_customization,
+.profile_header_badge.profile_header_badge,
+.profile_header_valve_employee.profile_header_valve_employee,
 .profile_rightcol.profile_rightcol,
-.rightbox.rightbox {
+.rightbox.rightbox,
+.showcase_content_bg.showcase_content_bg {
 	background-color: var(--ctp-bg-alt);
 }
 
-/* was #8f98a0, #000000, #151f2c */
+/* was #1f1f1f, #4d4d4e */
+.sent_gift.sent_gift .gift_item {
+	background-color: var(--ctp-bg-alt);
+	border-bottom-color: var(--ctp-border);
+}
+
+/* was #2c3235, #1c1f21, #303030 */
+#tabcontent_pendinggifts.no_pending_gifts.no_pending_gifts,
+.fraud_warning_box.fraud_warning_box,
+html:root #tabcontent_inventory {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+}
+
+/* was #ffffff, #1b1b1b, #39393a */
+html:root #pending_gift_link {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	border-inline-end-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+/* was #000000, #ffffff, #212121 */
+.game_info_badge_border.game_info_badge_border,
+input.filter_search_box.filter_search_box {
+	background-color: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+/* was #1f1f1f, #000000 */
+.games_list_tab.games_list_tab.active {
+	background-color: var(--ctp-bg-alt);
+	box-shadow: none;
+}
+
+/* was #1a1a1a, #82807c, #8f98a0 */
 .forum_newtopic_header.forum_newtopic_header,
 .forum_paging.forum_paging,
-.hover_user_action_history.hover_user_action_history {
+.hover_user_action_history.hover_user_action_history,
+a.recommendation_btn.recommendation_btn,
+a.recommendation_imgbtn.recommendation_imgbtn {
 	background-color: var(--ctp-bg-alt);
 	color: var(--ctp-fg-dim);
 }
@@ -115,14 +184,16 @@ html:root div#footer.compact .footer_content #footerText a:hover {
 .browseAppsTitleContainer.browseAppsTitleContainer,
 .modal_frame.modal_frame,
 div.profile_page.profile_page,
+div.profile_page.profile_page.has_profile_background,
 html:root #modalBG,
 html:root #modalContentFrameContainer,
 html:root #modalContentWait {
 	background-color: var(--ctp-bg-deep);
 }
 
-/* was #304a66, #000000 */
-#modalContent.modal_frame.modal_frame {
+/* was #000000, #304a66, #2c2c2d */
+#modalContent.modal_frame.modal_frame,
+.trade_item_box.trade_item_box {
 	background-color: var(--ctp-bg-deep);
 	border-color: var(--ctp-border);
 }
@@ -133,8 +204,9 @@ html:root #modalContentWait {
 	border-top-color: var(--ctp-border);
 }
 
-/* was #000000, #949491 */
-.grouppage_header_label.grouppage_header_label {
+/* was #000000, #949491, #939393 */
+.grouppage_header_label.grouppage_header_label,
+body.clienthoverpage.clienthoverpage {
 	background-color: var(--ctp-bg-deep);
 	color: var(--ctp-fg-dim);
 }
@@ -152,9 +224,30 @@ div.filterselect_options.filterselect_options {
 	color: var(--ctp-brand-fg);
 }
 
-/* was #1a2635 */
-.modal_box.modal_box .modal_box_ctn {
+/* was #1a2635, #1b2838, #1f2836 */
+#hover .hover_box.hover_box,
+.item_scrap_actions.item_scrap_actions,
+.modal_box.modal_box .modal_box_ctn,
+.pending_gifts_header.pending_gifts_header span {
 	background-color: var(--ctp-card);
+}
+
+/* was #3a3a3a, #292929, #2b2e34 */
+.inventory_load_error.inventory_load_error,
+.market_dialog_contents.market_dialog_contents .item,
+.market_headertip_container_warning.market_headertip_container_warning,
+.pending_gift.pending_gift,
+.sent_gift.sent_gift .gift_item .item_icon,
+.trade_item_box.trade_item_box .item {
+	background-color: var(--ctp-card);
+	border-color: var(--ctp-border);
+}
+
+/* was #313131, #3f3f3f, #b4b4b4 */
+a.newitem.newitem {
+	background-color: var(--ctp-card);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg-muted);
 }
 
 /* was #1e323f, #000000 */
@@ -163,6 +256,13 @@ div.filterselect_options.filterselect_options {
 div.rule.rule {
 	background-color: var(--ctp-card);
 	border-top-color: var(--ctp-border);
+}
+
+/* was #262626, #b0aeac, #b4b4b4 */
+.sent_gift.sent_gift .gift_status_area,
+a.recommendation_btn.recommendation_btn.lighter {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg-muted);
 }
 
 /* was #272f38, #ffffff */
@@ -174,16 +274,33 @@ div.rule.rule {
 /* was #5485b7, #37516d, #6f7072 */
 .apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection,
 .forum_topic.forum_topic,
+.friendBlock.friendBlock,
 .group_associated_game_icon.group_associated_game_icon,
+.itemHolder.itemHolder,
+.item_market_action_button_edit.item_market_action_button_edit .item_market_action_button_preload,
 .modal_top_band.modal_top_band,
 .workshopItemCollection.workshopItemCollection {
 	background-color: var(--ctp-elevated);
+}
+
+/* was #424242, #373737, #3b3b3b */
+.alertbox_scrollcontrol.alertbox_scrollcontrol .scrollcontrol_button {
+	background-color: var(--ctp-elevated);
+	border-bottom-color: var(--ctp-border);
+	border-top-color: var(--ctp-border);
 }
 
 /* was #3d4450 */
 .popup_block_new.popup_block_new .popup_body {
 	background-color: var(--ctp-elevated);
 	border-color: var(--ctp-border);
+}
+
+/* was #5c7e10, #333333, #1a1a1a */
+.alertbox_content.alertbox_content {
+	background-color: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	box-shadow: none;
 }
 
 /* was #2a3f5a, #000000, #45556c */
@@ -196,20 +313,32 @@ div.rule.rule {
 }
 
 /* was #ffffff, #3b3938, #82807c */
+.market_hover_tip.market_hover_tip,
+a.item_action.item_action,
 div.statsselect_options.statsselect_options {
 	background-color: var(--ctp-elevated);
 	border-color: var(--ctp-border);
 	color: var(--ctp-fg);
 }
 
-/* was #000000, #333333 */
-.community_home_search_divider.community_home_search_divider {
+/* was #000000, #333333, #ffffff */
+.community_home_search_divider.community_home_search_divider,
+.game_info_stats_rule.game_info_stats_rule {
 	background-color: var(--ctp-elevated);
 	border-top-color: var(--ctp-border);
 }
 
-/* was #264055, #000000 */
-.browseApps.browseApps {
+/* was #ffffff, #353a40, #4f595f */
+.games_list_tab.games_list_tab,
+a.games_list_tab.games_list_tab {
+	background-color: var(--ctp-elevated);
+	border-top-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+/* was #264055, #000000, #2a3340 */
+.browseApps.browseApps,
+.pending_gift.pending_gift .content {
 	background-color: var(--ctp-elevated);
 	box-shadow: none;
 }
@@ -223,23 +352,59 @@ html:root #modalContentTitleBar {
 	color: var(--ctp-fg);
 }
 
+/* was #5c7e10, #cccccc, #446501 */
+.economy_popup_msg.economy_popup_msg,
+.welcome_dismiss.welcome_dismiss {
+	background-color: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #c99810, #f6bd1c, #ffffff */
+.listed_item_caption.listed_item_caption,
+.provisional_item_caption.provisional_item_caption {
+	background-color: var(--ctp-warning);
+	border-color: var(--ctp-warning);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #a6801b, #ffffff */
+.listed_item_help_link_ctn.listed_item_help_link_ctn,
+.missing_items_in_escrow.missing_items_in_escrow,
+.provisional_item_help_link_ctn.provisional_item_help_link_ctn {
+	background-color: var(--ctp-warning);
+	color: var(--ctp-brand-fg);
+}
+
 /* was #1b5068, #000000 */
 .workshopAppsRow.workshopAppsRow {
 	background: linear-gradient(to bottom, transparent, var(--ctp-bg-deep));
 	border-bottom-color: var(--ctp-border);
 }
 
-/* was #000000, #171a21 */
+/* was #4a515c, #25282e */
+.market_dialog_purchase_confirmation_inner.market_dialog_purchase_confirmation_inner {
+	background: linear-gradient(to bottom, var(--ctp-card), transparent);
+}
+
+/* was #000000, #171a21, #141e29 */
 #ig_bottom .sidebar.sidebar .panel,
 #rightContents .panel.panel,
 ._0rX4KuKZ9dM-._0rX4KuKZ9dM-,
 .apphub_Guides.apphub_Guides .subtitle_ctn,
 .community_home_app_shortcuts.community_home_app_shortcuts,
 .community_home_search_box.community_home_search_box,
+.games_list_tabs_ctn.games_list_tabs_ctn,
+.market_dialog_content_darker.market_dialog_content_darker,
 .responsive_page_content_overlay.responsive_page_content_overlay,
 .responsive_page_menu_ctn.responsive_page_menu_ctn.localmenu .responsive_page_menu,
 .right_column.right_column .panel {
 	background: var(--ctp-bg-alt);
+}
+
+/* was #1d1d1d, #3b3b3b */
+.market_dialog_content_separator.market_dialog_content_separator {
+	background: var(--ctp-bg-alt);
+	border-bottom-color: var(--ctp-border);
 }
 
 /* was #c4c4c4, #000000 */
@@ -248,7 +413,8 @@ html:root #modalContentTitleBar {
 	color: var(--ctp-fg-muted);
 }
 
-/* was #ffffff, #000000 */
+/* was #ffffff, #000000, #141e29 */
+.games_list_separator.games_list_separator,
 .responsive_tab_control.responsive_tab_control select {
 	background: var(--ctp-bg-alt);
 	color: var(--ctp-fg);
@@ -266,6 +432,13 @@ html:root #modalContentTitleBar {
 	border-bottom-color: var(--ctp-border);
 }
 
+/* was #000000, #cccccc */
+.economy_item_popup_dismiss.economy_item_popup_dismiss {
+	background: var(--ctp-bg-deep);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg-muted);
+}
+
 /* was #ffffff, #000000 */
 .grouppage_resp_title.grouppage_resp_title {
 	background: var(--ctp-bg-deep);
@@ -280,10 +453,32 @@ html:root #modalContentTitleBar {
 	color: var(--ctp-brand-fg);
 }
 
-/* was #3a6d8b, #2b3b4c, #111923 */
+/* was #262626 */
+.market_dialog_content_dark.market_dialog_content_dark {
+	background: var(--ctp-card);
+}
+
+/* was #2f2121, #8c333a */
+html:root #market_sell_dialog_error {
+	background: var(--ctp-card);
+	border-color: var(--ctp-danger);
+}
+
+/* was #303030, #000000, #ffffff */
+.jqplot-highlighter-tooltip.jqplot-highlighter-tooltip {
+	background: var(--ctp-card);
+	color: var(--ctp-fg);
+}
+
+/* was #3a6d8b, #000000, #2b3b4c */
+.dselect_container.dselect_container .dropcontainer ul,
+.game_button.game_button .game_button_preload,
+.game_button.game_button > span,
 .grouppage_resp_header.grouppage_resp_header,
 .primary_panel_border.primary_panel_border,
-.responsive_tab_control.responsive_tab_control select option {
+.profile_small_header_texture.profile_small_header_texture,
+.responsive_tab_control.responsive_tab_control select option,
+html:root #market_sell_dialog_background {
 	background: var(--ctp-elevated);
 }
 
@@ -312,9 +507,67 @@ div.filterselect.filterselect {
 	border-bottom-color: var(--ctp-brand);
 }
 
-/* was #3b3c3d */
-.apphub_CardContentDiscussionText.apphub_CardContentDiscussionText {
+/* was #ffffff, #3b3c3d, #292929 */
+.apphub_CardContentDiscussionText.apphub_CardContentDiscussionText,
+.filter_tag_options.filter_tag_options,
+.friendPlayerLevel.friendPlayerLevel,
+.games_list_separator.games_list_separator .arrow,
+.inventory_iteminfo.inventory_iteminfo,
+.jqplot-highlighter-tooltip.jqplot-highlighter-tooltip::after,
+.market_dialog_contents.market_dialog_contents,
+.sent_gift.sent_gift {
 	border-color: var(--ctp-border);
+}
+
+/* was #565656, #0f0f0f, #000000 */
+#pending_gift_link.active.active {
+	border-color: var(--ctp-border);
+	border-inline-end-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+/* was #ffffff, #aeaeae, #4c4c4c */
+.market_dialog_topwarning.market_dialog_topwarning,
+.market_headertip.market_headertip,
+html:root #goo_exchange_dialog {
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+/* was #4d729a */
+#filter_control.filtered.filtered,
+#inventories.filtered.filtered,
+.filter_tag_options.filter_tag_options.filtered {
+	border-color: var(--ctp-brand);
+}
+
+/* was #799905 */
+html:root #market_buyback_warning,
+html:root #market_sell_dialog_buyback input[type="text"] {
+	border-color: var(--ctp-success);
+	color: var(--ctp-ready);
+}
+
+/* was #d8753b */
+.pending_gift_template_1.pending_gift_template_1 .content {
+	border-color: var(--ctp-warning) !important;
+}
+
+/* was #fecc23 */
+.friendPlayerLevel.friendPlayerLevel.lvl_30 {
+	border-color: var(--ctp-warning);
+}
+
+/* was #343434, #3a3a3a */
+.alertbox_scrollcontrol.alertbox_scrollcontrol.left,
+.hover_arrow_right.hover_arrow_right {
+	border-left-color: var(--ctp-border);
+}
+
+/* was #343434, #3a3a3a */
+.alertbox_scrollcontrol.alertbox_scrollcontrol.right,
+.hover_arrow_left.hover_arrow_left {
+	border-right-color: var(--ctp-border);
 }
 
 /* was #272f38, #20364a */
@@ -334,7 +587,13 @@ div.filterselect.filterselect {
 	box-shadow: none;
 }
 
-/* was #636363, #8f98a0, #8c8b8a */
+/* was #bd4847, #ff0000 */
+.fraud_warning.fraud_warning,
+.goo_exchange_dialog_error.goo_exchange_dialog_error {
+	color: var(--ctp-danger);
+}
+
+/* was #8f98a0, #767676, #636363 */
 .apphub_Card.apphub_Card.pinned .apphub_CardContentAuthorName,
 .apphub_CardContentAppName.apphub_CardContentAppName,
 .apphub_CardContentAppName.apphub_CardContentAppName a,
@@ -360,52 +619,81 @@ div.filterselect.filterselect {
 .community_home_search_title.community_home_search_title,
 .community_home_subtitle.community_home_subtitle,
 .disabled.disabled,
+.favoritegroup_showcase_group.favoritegroup_showcase_group .favoritegroup_namerow,
 .forum_pagesize_options.forum_pagesize_options,
 .forum_paging_pagelink.forum_paging_pagelink.active,
 .forum_topic_details.forum_topic_details,
+.fraud_warning_sub_text.fraud_warning_sub_text,
+.gift_modal_text.gift_modal_text,
+.goo_exchange_dialog_info.goo_exchange_dialog_info,
 .group_content_header.group_content_header,
 .grouppage_join_area.grouppage_join_area,
 .groupstat.groupstat,
+.hover_item_name_conversion.hover_item_name_conversion,
+.item_desc_content.item_desc_content.app753.context1 .item_desc_descriptors,
+.item_desc_game_info.item_desc_game_info,
 .joinchat_bg.joinchat_bg .joinchat_membercount,
 .membercount.membercount.members,
 .membercount.membercount.members a,
+.not_tradable_note.not_tradable_note a,
+.not_tradable_note.not_tradable_note a:visited,
+.persona.persona,
+.persona.persona a,
+.profile_count_link_total.profile_count_link_total,
+.profile_small_header_arrow.profile_small_header_arrow,
 .rightSectionTitle.rightSectionTitle,
 .rightSectionTopTitle.rightSectionTopTitle,
 .rightbox_content_header.rightbox_content_header,
 .rightbox_list_header.rightbox_list_header,
 .searchText.searchText.defaultText,
+.showcase_stat.showcase_stat .label,
 .subtitle.subtitle,
 .subtitle.subtitle a,
 .tagSearch.tagSearch,
 .tag_category_desc.tag_category_desc,
 .workshopAppsSortTitle.workshopAppsSortTitle,
 .workshop_apps_paging_summary.workshop_apps_paging_summary,
+html:root #BG_top h2,
 html:root #BG_top_workshop,
 html:root #mainContents,
-input.discussionSearchText.discussionSearchText::-webkit-input-placeholder {
+html:root #market_sell_buyback_until,
+html:root #market_sell_quantity_available,
+input.discussionSearchText.discussionSearchText::-webkit-input-placeholder,
+input.filter_search_box.filter_search_box::placeholder {
 	color: var(--ctp-fg-dim);
 }
 
-/* was #c4c4c4, #c1cacf, #c9c9c9 */
+/* was #b4b4b4, #c4c4c4, #bfbfbf */
+.accepted_gift_info.accepted_gift_info,
+.accepted_gift_info.accepted_gift_info a.underlined,
+.activate_consumable_item_content.activate_consumable_item_content,
+.alertbox_scrollcontrol.alertbox_scrollcontrol,
 .apphub_NoMoreContent.apphub_NoMoreContent,
 .commentthread_comment_author.commentthread_comment_author .actionlink,
-.commentthread_comment_text.commentthread_comment_text,
+.content.content.gift_controls,
 .detailBox.detailBox p,
 .formatted_group_summary.formatted_group_summary,
 .formatted_group_summary.formatted_group_summary a,
 .forum_area.forum_area,
+.gift_controls.gift_controls .gift_status,
+.goo_exchange_slider_count.goo_exchange_slider_count,
 .grouppage_header_abbrev.grouppage_header_abbrev,
 .guide_category_tags_title.guide_category_tags_title,
 .guides_home_section_desc.guides_home_section_desc,
+.item_desc_content.item_desc_content .item_desc_description,
+.market_dialog_title_cancel_X.market_dialog_title_cancel_X,
+.not_tradable_msg.not_tradable_msg,
+.pending_gifts_header.pending_gifts_header,
 .profile_header_content.profile_header_content,
 .rightbox_list_option.rightbox_list_option,
 p.group_body_links.group_body_links {
 	color: var(--ctp-fg-muted);
 }
 
-/* was #ffffff, #c6d4df, #dadada */
+/* was #ffffff, #c6d4df, #e5e5e5 */
 ._0ohcyeFEL5c-._0ohcyeFEL5c-,
 ._5CceBD1-9Kg-._5CceBD1-9Kg-,
+.alertbox_header.alertbox_header,
 .appHubShortcut_Title.appHubShortcut_Title,
 .apphub_AllContentText.apphub_AllContentText,
 .apphub_AppName.apphub_AppName,
@@ -420,6 +708,7 @@ p.group_body_links.group_body_links {
 .apphub_UserReviewCardContent.apphub_UserReviewCardContent .vote_header .title,
 .apphub_sectionTab.apphub_sectionTab,
 .browseAppsTitle.browseAppsTitle .highlight,
+.commentthread_comment_text.commentthread_comment_text,
 .commentthread_comment_text.commentthread_comment_text a,
 .commentthread_pagelink.commentthread_pagelink,
 .community_home_header.community_home_header .appHubShortcut,
@@ -430,6 +719,10 @@ p.group_body_links.group_body_links {
 .community_home_login.community_home_login,
 .community_home_title.community_home_title,
 .detailBox.detailBox .headline,
+.dselect_container.dselect_container .dropcontainer ul li a,
+.dselect_container.dselect_container .trigger,
+.economy_popup_msg.economy_popup_msg.trade_welcome_msg,
+.favorite_badge_description.favorite_badge_description .name,
 .forum_list.forum_list .rightbox_list_option.selected,
 .forum_paging_pagelink.forum_paging_pagelink,
 .forum_topic.forum_topic.unread .forum_topic_name,
@@ -437,6 +730,10 @@ p.group_body_links.group_body_links {
 .forum_topic_name.forum_topic_name,
 .forum_topic_reply_count.forum_topic_reply_count,
 .forumselector.forumselector label,
+.friendPlayerLevel.friendPlayerLevel .friendPlayerLevelNum,
+.game_info_badge_description.game_info_badge_description .name,
+.giftpopup_header.giftpopup_header,
+.giftpopup_header.giftpopup_header h2,
 .group_tab.group_tab.active > span,
 .grouppage_content_area.grouppage_content_area h1,
 .guide_category_tags.guide_category_tags label,
@@ -444,8 +741,24 @@ p.group_body_links.group_body_links {
 .guides_home_view_all_link.guides_home_view_all_link,
 .guides_home_view_all_link.guides_home_view_all_link a,
 .guides_home_view_all_link.guides_home_view_all_link a:visited,
+.item_scrap_holiday_title.item_scrap_holiday_title,
 .joinchat_bg.joinchat_bg .joinchat_button,
+.market_buynow_confirmation_header.market_buynow_confirmation_header,
+.market_confirmation_header.market_confirmation_header,
+.market_dialog_purchase_confirmation_inner_text.market_dialog_purchase_confirmation_inner_text,
+.market_dialog_topinfo.market_dialog_topinfo,
+.market_sell_dialog_field_label.market_sell_dialog_field_label,
+.modal_box.modal_box h2,
+.pending_gift.pending_gift .gift_message,
+.profile_comment_area.profile_comment_area .commentthread_header,
+.profile_customization_header.profile_customization_header,
 .profile_header.profile_header .persona_name,
+.profile_header_badgeinfo.profile_header_badgeinfo .persona_level .friendPlayerLevel .friendPlayerLevelNum,
+.profile_header_valve_employee_desc.profile_header_valve_employee_desc,
+.profile_small_header_avatar.profile_small_header_avatar,
+.profile_small_header_text.profile_small_header_text,
+.showcase_item_detail_title.showcase_item_detail_title,
+.showcase_stat.showcase_stat .value,
 .statsselect_text.statsselect_text,
 .title.title,
 .weblink.weblink a,
@@ -454,8 +767,12 @@ p.group_body_links.group_body_links {
 .workshop_apps_paging_pagelink.workshop_apps_paging_pagelink,
 .workshop_apps_paging_pagelink.workshop_apps_paging_pagelink.active,
 a.apphub_sectionTab.apphub_sectionTab,
+body.clienthoverpage.clienthoverpage a,
+body.clienthoverpage.clienthoverpage a:visited,
 div.statsselect.statsselect,
-h3.apphub_responsive_menu_title.apphub_responsive_menu_title {
+h3.apphub_responsive_menu_title.apphub_responsive_menu_title,
+html:root #BG_top h1,
+html:root #market_sell_buyback_details b {
 	color: var(--ctp-fg);
 }
 
@@ -473,16 +790,20 @@ h3.apphub_responsive_menu_title.apphub_responsive_menu_title {
 .apphub_SectionFilterLabel.apphub_SectionFilterLabel,
 .apphub_UserReviewCardContent.apphub_UserReviewCardContent .review_award_aggregated,
 .detailBox.detailBox .headline a,
+.escrow_explanation_q.escrow_explanation_q,
 .forum_topic_lastpost.forum_topic_lastpost,
 .forum_topic_op.forum_topic_op,
 .group_content_header.group_content_header a,
 .guide_home_category_count.guide_home_category_count,
 .guides_home_section_title.guides_home_section_title,
 .headline.headline a,
+.item_scrap_value.item_scrap_value,
 .membercount.membercount.online,
 .new_items_num.new_items_num,
 .new_items_text.new_items_text,
+.persona.persona.online,
 .profile_private_info.profile_private_info,
+.showcase_stat.showcase_stat.favoritegroup_online .value,
 .workshopItemCollection.workshopItemCollection .workshopItemAuthorLine,
 .workshopItemCollection.workshopItemCollection .workshopItemAuthorName,
 .workshopItemCollection.workshopItemCollection .workshopItemShortDesc,
@@ -493,21 +814,30 @@ div.bb_h2.bb_h2 {
 	color: var(--ctp-link-fg);
 }
 
-/* was #8bc53f, #7cc53f */
+/* was #8bc53f, #799905, #7cc53f */
 .apphub_NumInApp.apphub_NumInApp,
-.membercount.membercount.ingame {
+.economy_popup_msg.economy_popup_msg b,
+.market_item_action_buyback_at_price.market_item_action_buyback_at_price,
+.membercount.membercount.ingame,
+.showcase_stat.showcase_stat.favoritegroup_ingame .value,
+html:root #market_sell_dialog_buyback,
+html:root #market_timecanuse {
 	color: var(--ctp-ready);
 }
 
-/* was #000000 */
+/* was #1a1a1a, #000000 */
+.friendPlayerLevel.friendPlayerLevel.lvl_100,
+.friendPlayerLevel.friendPlayerLevel.lvl_200,
 .mainSectionHeader.mainSectionHeader {
 	text-shadow: none;
 }
 
-/* was #66c0f4, #ffffff */
+/* was #66c0f4, #ffffff, #97c0e3 */
 .pagebtn.pagebtn:not(.disabled):hover,
 a.group_tab.group_tab:hover,
-a.pagebtn.pagebtn:not(.disabled):hover {
+a.pagebtn.pagebtn:not(.disabled):hover,
+a.recommendation_btn.recommendation_btn:hover,
+a.recommendation_imgbtn.recommendation_imgbtn:hover {
 	background-color: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
 }
@@ -517,13 +847,26 @@ a.pagebtn.pagebtn:not(.disabled):hover {
 	background-color: var(--ctp-card);
 }
 
-/* was #75ccff, #333333, #3b5b7f */
+/* was #75ccff, #333333, #434c51 */
+.alertbox_scrollcontrol.alertbox_scrollcontrol .scrollcontrol_button:hover,
 .apphub_ContentGuides.apphub_ContentGuides .workshopItemCollection:hover,
 .forum_topic.forum_topic:hover,
+.friendBlock.friendBlock:hover,
+.games_list_tab.games_list_tab:hover,
+.item_market_action_button_edit.item_market_action_button_edit:hover > span,
+.market_listing_row_action.market_listing_row_action:hover > a,
+.profile_topfriends.profile_topfriends .friendBlock:hover,
 .workshopItemCollection.workshopItemCollection:hover,
+a.games_list_tab.games_list_tab:hover,
 div.filterselect_options.filterselect_options div.option:hover,
 div.statsselect_options.statsselect_options div.option:hover {
 	background-color: var(--ctp-elevated-hover);
+}
+
+/* was #404040, #4f4e4e */
+a.newitem.newitem:hover {
+	background-color: var(--ctp-elevated-hover);
+	border-color: var(--ctp-border);
 }
 
 /* was #1b2b3b, #212f43 */
@@ -552,9 +895,16 @@ div.filterselect.filterselect:hover {
 	color: var(--ctp-brand-fg);
 }
 
-/* was #ffffff */
-.group_comments.group_comments .commentthread_comment:not(.hidden_post):hover {
+/* was #ffffff, #2b475e */
+.game_button.game_button:hover > span,
+.group_comments.group_comments .commentthread_comment:not(.hidden_post):hover,
+.profile_comment_area.profile_comment_area .commentthread_comment:not(.hidden_post):hover {
 	background: var(--ctp-elevated-hover);
+}
+
+/* was #141e29, #2c4056 */
+.games_list_separator.games_list_separator.actionable:hover {
+	background: var(--ctp-elevated);
 }
 
 /* was #1a9fff */
@@ -573,6 +923,11 @@ div.filterselect.filterselect:hover {
 	border-color: var(--ctp-brand);
 }
 
+/* was #85bc3c */
+input.market_dialog_input.market_dialog_input:focus {
+	border-color: var(--ctp-success);
+}
+
 /* was #898989, #86adc6 */
 .apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAppName a,
 .apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAuthorName,
@@ -585,8 +940,9 @@ div.filterselect.filterselect:hover {
 	color: var(--ctp-fg-dim);
 }
 
-/* was #ffffff, #1b1b1b, #ebebeb */
+/* was #ffffff, #ebebeb, #1b1b1b */
 ._2koaVKcU7Tc-._2koaVKcU7Tc-:hover,
+.accepted_gift_info.accepted_gift_info a.underlined:hover,
 .apphub_Card.apphub_Card.interactable:hover .apphub_CardContentAppName,
 .apphub_SectionFilter.apphub_SectionFilter .learnMore a:hover,
 .commentthread_comment_text.commentthread_comment_text a:hover,
@@ -595,7 +951,13 @@ div.filterselect.filterselect:hover {
 .detailBox.detailBox .headline a:hover,
 .formatted_group_summary.formatted_group_summary a:hover,
 .forum_topic.forum_topic:hover .forum_topic_name,
-.guide_home_category_selection.guide_home_category_selection:hover .guide_home_category_count {
+.guide_home_category_selection.guide_home_category_selection:hover .guide_home_category_count,
+.not_tradable_note.not_tradable_note a:hover,
+a.item_action.item_action:hover,
+a.market_dialog_title_cancel.market_dialog_title_cancel:hover,
+a.market_dialog_title_cancel.market_dialog_title_cancel:hover .market_dialog_title_cancel_X,
+body.clienthoverpage.clienthoverpage a:active,
+body.clienthoverpage.clienthoverpage a:hover {
 	color: var(--ctp-fg);
 }
 

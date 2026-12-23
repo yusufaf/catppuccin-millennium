@@ -64,9 +64,49 @@ html:root .wordmark .metacritic:not(#ctp) {
 	color: var(--ctp-fg);
 }
 
-/* was #000000 */
+/* Blue glow behind the title of the account, queue and category pages */
+html:root .page_header_ctn:not(#ctp) {
+	background-image: none;
+}
+
+/* Wishlist link in the store menu, only there when signed in — was white */
+html:root :is(.onHfKWJa1T8-, .WCG-2-OYepA-) a[href*='/wishlist']:not(#ctp),
+html:root :is(.onHfKWJa1T8-, .WCG-2-OYepA-) a[href*='/wishlist'] *:not(#ctp) {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+html:root :is(.onHfKWJa1T8-, .WCG-2-OYepA-) a[href*='/wishlist'] svg *:not(#ctp) {
+	fill: var(--ctp-fg);
+}
+
+/* Side menu of the account pages, only there when signed in — was white on a
+ * navy gradient for the open page */
+html:root .page_content a[href*='steampowered.com/account']:not([class*='btn'], #ctp) {
+	color: var(--ctp-fg);
+}
+
+html:root .page_content a.active[href*='steampowered.com/account']:not(#ctp) {
+	background: var(--ctp-elevated);
+}
+
+/* was #000000, #1f2126 */
+.WaitingForInterFaceReadyContainer.WaitingForInterFaceReadyContainer,
+._6QzykeEsckc-._6QzykeEsckc-,
+._8iddhlHiRHQ-._8iddhlHiRHQ-,
 ._9HaRk8FtAYQ-._9HaRk8FtAYQ-,
-.game_area_details_specs_ctn.game_area_details_specs_ctn {
+.accountTable.accountTable > tbody > tr:nth-child(2n+1),
+.account_table.account_table tr:nth-child(2n),
+.account_table.account_table tr:nth-child(2n+1),
+.game_area_details_specs_ctn.game_area_details_specs_ctn,
+.licenseRow.licenseRow.even,
+.licenseRow.licenseRow.odd,
+.payment_method_box.payment_method_box,
+.transactionRow.transactionRow.even,
+.transactionRow.transactionRow.odd,
+.wallet_alert_table.wallet_alert_table tr:nth-child(2n),
+.wallet_alert_table.wallet_alert_table tr:nth-child(2n+1),
+.wallet_history_table.wallet_history_table tr:nth-child(2n+1) {
 	background-color: var(--ctp-bg-alt);
 }
 
@@ -104,8 +144,24 @@ a.communitylink_points_shop_item.communitylink_points_shop_item.communitylink_ac
 }
 
 /* was #000000 */
-.game_purchase_action_bg.game_purchase_action_bg {
+.FixedHeight.FixedHeight,
+.ScrollList.ScrollList,
+.game_purchase_action_bg.game_purchase_action_bg,
+.grey_overlay.grey_overlay {
 	background-color: var(--ctp-bg-deep);
+}
+
+/* was #000000, #0000ff */
+.VariableHeight.VariableHeight {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-warning);
+}
+
+/* was #ff9900, #000000, #cdcac1 */
+.cancel_purchase_dialog.cancel_purchase_dialog {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-warning);
+	color: var(--ctp-fg-muted);
 }
 
 /* was #ffffff, #000000 */
@@ -120,9 +176,33 @@ html:root #package_savings_bar {
 	color: var(--ctp-ready);
 }
 
-/* was #19232f, #000000 */
+/* was #ffffff, #0197cf, #000000 */
+.account_table.account_table th,
+.license_paginator_next.license_paginator_next,
+.throbber.throbber > div,
+.wallet_history_table.wallet_history_table th,
+a.linkbar_active.linkbar_active,
+a.linkbar_active.linkbar_active:visited {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #19232f, #000000, #24262b */
+.DialogRoundCheckboxField_Control.DialogRoundCheckboxField_Control,
 ._1-sUXu7fTvU-._1-sUXu7fTvU- {
 	background-color: var(--ctp-card);
+}
+
+/* was #4d4b49, #262626 */
+.modal_box.modal_box {
+	background-color: var(--ctp-card);
+	border-color: var(--ctp-border);
+}
+
+/* was #a81a28, #4a0b12 */
+.errormsg.errormsg {
+	background-color: var(--ctp-card);
+	border-color: var(--ctp-danger);
 }
 
 /* was #8f98a0, #25282e, #626366 */
@@ -132,8 +212,35 @@ html:root #package_savings_bar {
 	color: var(--ctp-fg-dim);
 }
 
-/* was #3c3d3e */
-.app_tag_modal_seperator.app_tag_modal_seperator {
+/* was #ffffff, #f0f8ff */
+.account_manage_link.account_manage_link {
+	background-color: var(--ctp-card);
+	color: var(--ctp-fg);
+}
+
+/* was #690009, #ffffff, #ff0000 */
+.A.A,
+.wallet_alert_table.wallet_alert_table th.expired {
+	background-color: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #e1e1e1, #e5e2df, #808f9d */
+.cancel_purchase_button.cancel_purchase_button,
+.marked_ignore_container.marked_ignore_container {
+	background-color: var(--ctp-elevated-active);
+	color: var(--ctp-fg);
+}
+
+/* was #67c1f5, #000000, #3c3d3e */
+#dota_react_root .ModalPosition_Dismiss.ModalPosition_Dismiss .closeButton,
+.C.C,
+.accountTable.accountTable > tbody > tr:nth-child(2n),
+.accountTable.accountTable > thead > tr,
+.app_tag_modal_seperator.app_tag_modal_seperator,
+.redeem_wallet_code_form.redeem_wallet_code_form,
+.registerkey_form.registerkey_form,
+.wallet_entry_highlight.wallet_entry_highlight {
 	background-color: var(--ctp-elevated);
 }
 
@@ -143,7 +250,8 @@ html:root #package_savings_bar {
 	background-image: linear-gradient(to bottom, var(--ctp-elevated), transparent);
 }
 
-/* was #67c1f5, #ffffff, #000000 */
+/* was #ffffff, #000000, #67c1f5 */
+html:root #enter_address input,
 html:root #term {
 	background-color: var(--ctp-elevated);
 	border-color: var(--ctp-border);
@@ -158,8 +266,16 @@ html:root #term {
 	color: var(--ctp-link-fg);
 }
 
-/* was #dfe3e6, #3d4450 */
-._8xhMURZRDBY-._8xhMURZRDBY- {
+/* was #666666, #434953, #555555 */
+.Disabled.Disabled .DialogToggleField_Option.Active,
+.Disabled.Disabled .DialogToggleField_Option.Off.Active {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #dfe3e6, #3d4450, #223d5a */
+._8xhMURZRDBY-._8xhMURZRDBY-,
+.account_header_line.account_header_line {
 	background-color: var(--ctp-elevated);
 	color: var(--ctp-fg);
 }
@@ -172,10 +288,34 @@ a.pagebtn.pagebtn {
 	color: var(--ctp-link-fg);
 }
 
+/* was #00ff00 */
+.B.B {
+	background-color: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #b18d16, #ffffff, #ff9900 */
+.browse_header.browse_header .page_title .blockbg,
+.wallet_alert_table.wallet_alert_table th {
+	background-color: var(--ctp-warning);
+	color: var(--ctp-brand-fg);
+}
+
 /* was #253f60, #67c1f5 */
 .widestore.widestore .game_page_autocollapse_readmore {
 	background: linear-gradient(90deg, transparent, var(--ctp-elevated));
 	color: var(--ctp-link-fg);
+}
+
+/* was #67c1f5 */
+.tabarea.tabarea .tab.active {
+	background: linear-gradient(to bottom, var(--ctp-brand), transparent);
+}
+
+/* was #4a515c, #25282e */
+.DialogContent.DialogContent,
+.DialogContentTransition.DialogContentTransition {
+	background: linear-gradient(to bottom, var(--ctp-card), transparent);
 }
 
 /* was #3a6e8b */
@@ -184,7 +324,11 @@ a.pagebtn.pagebtn {
 }
 
 /* was #000000 */
+.account_setting_block.account_setting_block,
+.account_setting_block_short.account_setting_block_short,
 .bundle_contents_preview.bundle_contents_preview,
+.email_pref_ctn.email_pref_ctn.individual_pref,
+.ignored_app.ignored_app,
 .no_curators_followed.no_curators_followed,
 .queue_ctn.queue_ctn,
 .searchbar.searchbar,
@@ -193,7 +337,31 @@ a.pagebtn.pagebtn {
 	background: var(--ctp-bg-alt);
 }
 
+/* was #28394d, #000000 */
+.redeem_wallet_conversion_box.redeem_wallet_conversion_box,
+.redeem_wallet_conversion_text_box.redeem_wallet_conversion_text_box {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+}
+
+/* was #202226, #2a2d33, #131313 */
+.DialogProgressBar_ProgressBarContainer.DialogProgressBar_ProgressBarContainer,
+.DialogSlider_Slider.DialogSlider_Slider {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+}
+
+/* was #000000, #4f94bc */
+.tabarea.tabarea .tab .tab_browse_option_label,
+.tabarea.tabarea .tab .tab_content {
+	background: var(--ctp-bg-alt);
+	box-shadow: none;
+	color: var(--ctp-link-fg);
+}
+
 /* was #000000, #9099a1, #8f98a0 */
+.account_change_country_content.account_change_country_content,
 .home_page_sign_in_ctn.home_page_sign_in_ctn,
 .package_totals_area.package_totals_area {
 	background: var(--ctp-bg-alt);
@@ -214,17 +382,49 @@ a.pagebtn.pagebtn {
 	color: var(--ctp-link-fg);
 }
 
-/* was #000000 */
+/* was #23262e, #0e141b */
+.DeckVerifiedModalDialog.DeckVerifiedModalDialog .DialogContent._DialogLayout,
+.DeckVerifiedModalDialogClient.DeckVerifiedModalDialogClient .DialogContent._DialogLayout {
+	background: var(--ctp-bg-deep) !important;
+	border-color: var(--ctp-border);
+}
+
+/* was #000000, #131b23 */
 ._-54SS2-Bx9o-._-54SS2-Bx9o-,
+.dq_pos_0.dq_pos_0 .dq_item_overlay,
+.dq_pos_1.dq_pos_1 .dq_item_overlay,
+.dq_pos_6.dq_pos_6 .dq_item_overlay,
 .rightcol.rightcol.game_meta_data .block {
 	background: var(--ctp-bg-deep);
 }
 
-/* was #417a9b, #67c1f5, #ffffff */
+/* was #ffffff, #00ccff, #2d73ff */
+.DialogProgressBar_Value.DialogProgressBar_Value,
+.DialogRoundCheckboxField_Control.DialogRoundCheckboxField_Control .DialogRoundCheckboxField_InnerCircle,
+.DialogSlider_Grabber.DialogSlider_Grabber,
+.DialogSlider_Value.DialogSlider_Value,
+.DialogToggleField_Option.DialogToggleField_Option.Active,
 .dropcontainer.dropcontainer ul,
+.licenseLegend.licenseLegend,
 .tab_filter_control.tab_filter_control.checked,
-.tab_filter_control_row.tab_filter_control_row:not(.disabled).checked {
+.tab_filter_control_row.tab_filter_control_row:not(.disabled).checked,
+.transactionLegend.transactionLegend,
+div.ModalPosition_TopBar.ModalPosition_TopBar {
 	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #2c3237, #05060a, #ffffff */
+#dota_react_root .DialogContent.DialogContent,
+#dota_react_root .DialogContentTransition.DialogContentTransition {
+	background: var(--ctp-card);
+	box-shadow: none;
+}
+
+/* was #c44848, #ff6046 */
+#dota_react_root .ModalPosition_TopBar.ModalPosition_TopBar,
+.Destructive.Destructive .ModalPosition_TopBar {
+	background: var(--ctp-danger);
 	color: var(--ctp-brand-fg);
 }
 
@@ -234,19 +434,44 @@ a.pagebtn.pagebtn {
 	color: var(--ctp-fg-dim);
 }
 
-/* was #ffffff, #74858c, #000000 */
+/* was #ffffff, #383d45, #000000 */
+.DialogHBar.DialogHBar,
+.DialogSpanningTable.DialogSpanningTable.BannedUsersTable tr.hoverRow,
+.DialogSpanningTable.DialogSpanningTable.InviteLinksTable tbody tr,
+.DialogSpanningTable.DialogSpanningTable.InvitedUsersTable tr.hoverRow,
 .SaleSectionCtn.SaleSectionCtn .ContentHubTitleCtn,
 ._1wbMyxGnGy8-._1wbMyxGnGy8-,
 ._4fKmv-vjN18-._4fKmv-vjN18-,
 ._5fxF1NcznNc-._5fxF1NcznNc-,
 ._630lLH8fjII-._630lLH8fjII-,
+._7AZI-0r5FAs-._7AZI-0r5FAs- > span,
+._DialogRow._DialogRow._DialogRowBackground,
 .block_rule.block_rule,
+.dq_pos_3.dq_pos_3 .dq_item_overlay,
+.dq_pos_4.dq_pos_4 .dq_item_overlay,
+.dq_pos_5.dq_pos_5 .dq_item_overlay,
 .game_area_dlc_row.game_area_dlc_row.odd,
-.related_items_ctn.related_items_ctn {
+.related_items_ctn.related_items_ctn,
+.singleWindowFocusBar.singleWindowFocusBar,
+.title-area-highlight.title-area-highlight {
 	background: var(--ctp-elevated);
 }
 
+/* was #565656, #1a1a1a, #49494b */
+div.transactions.transactions > div.tx_record_row_holder {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+}
+
+/* was #ffffff, #34404d */
+._7QIKO2z7kiQ-._7QIKO2z7kiQ- {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
 /* was #9ba3ab, #ffffff, #74858c */
+.DialogToggleField_Control.DialogToggleField_Control,
 ._3tTNLTWh51g-._3tTNLTWh51g- {
 	background: var(--ctp-elevated);
 	color: var(--ctp-fg-dim);
@@ -259,11 +484,20 @@ a.pagebtn.pagebtn {
 }
 
 /* was #ffffff, #e2f4ff, #546b73 */
+.DialogToggleField_Option.DialogToggleField_Option.Off.Active,
 .block.block .block_header,
 .game_area_purchase_game.game_area_purchase_game,
 a._0JhQq90Mrho-._0JhQq90Mrho- {
 	background: var(--ctp-elevated);
 	color: var(--ctp-fg);
+}
+
+/* was #ffffff, #214b6b, #000000 */
+.tabarea.tabarea .tab.active .tab_browse_option_label,
+.tabarea.tabarea .tab.active .tab_content {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+	text-shadow: none;
 }
 
 /* was #67c1f5, #66c0f4 */
@@ -274,19 +508,41 @@ a._0JhQq90Mrho-._0JhQq90Mrho- {
 	color: var(--ctp-link-fg);
 }
 
+/* was #b5df20, #2c3c49 */
+._9pgNwsujvcE-._9pgNwsujvcE- {
+	background: var(--ctp-elevated);
+	color: var(--ctp-ready);
+}
+
 /* was #e1c48a, #827251, #e2c58b */
 .DRM_notice.DRM_notice {
 	background: var(--ctp-elevated);
 	color: var(--ctp-warning-fg);
 }
 
-/* was #626366 */
-.game_language_options.game_language_options tr {
+/* was #98803c, #e2f4ff, #ffffff */
+.contenthub_mature_content_notice.contenthub_mature_content_notice {
+	background: var(--ctp-warning-bg);
+	color: var(--ctp-fg);
+}
+
+/* was #000000, #626366, #8b929a */
+.account_table.account_table tr,
+.game_language_options.game_language_options tr,
+.licenseRow.licenseRow,
+.transactionRow.transactionRow,
+.transactionRowAmountDue.transactionRowAmountDue,
+.transactionRowDueDate.transactionRowDueDate,
+.transactionRowName.transactionRowName,
+.transactionRowUpdateStatus.transactionRowUpdateStatus,
+.wallet_alert_table.wallet_alert_table tr,
+.wht_original_price.wht_original_price::before {
 	border-bottom-color: var(--ctp-border);
 }
 
-/* was #ffffff */
-.block_content.block_content {
+/* was #ffffff, #2c405b */
+.block_content.block_content,
+.wallet_history_table.wallet_history_table {
 	border-color: var(--ctp-border);
 }
 
@@ -294,6 +550,24 @@ a._0JhQq90Mrho-._0JhQq90Mrho- {
 h2 span.note.note {
 	border-color: var(--ctp-border);
 	color: var(--ctp-fg);
+}
+
+/* was #00ffff */
+.form.form {
+	border-color: var(--ctp-warning);
+}
+
+/* was #ffffff, #ff8800 */
+.innerwidth.innerwidth {
+	border-color: var(--ctp-warning);
+	color: var(--ctp-fg);
+}
+
+/* was #2c405b, #7092a5, #9f9f9f */
+td.wht_wallet_change.wht_wallet_change,
+td.wht_wallet_pending.wht_wallet_pending {
+	border-inline-start-color: var(--ctp-border);
+	color: var(--ctp-fg-dim);
 }
 
 /* was #000000 */
@@ -306,20 +580,45 @@ h2 span.note.note {
 	border-top-color: var(--ctp-brand);
 }
 
-/* was #c85e2d, #c15755 */
+/* was #010101 */
+.DialogRoundCheckboxField_OuterCircle.DialogRoundCheckboxField_OuterCircle {
+	box-shadow: none;
+}
+
+/* was #c85e2d, #c15755, #ff0000 */
 .DialogRequirementLabel.DialogRequirementLabel,
-.game_review_summary.game_review_summary {
+.game_review_summary.game_review_summary,
+span.disown_button.disown_button {
 	color: var(--ctp-danger);
 }
 
-/* was #8f98a0, #61686d, #9099a1 */
+/* was #8f98a0, #626366, #808891 */
+.DialogHeaderSubtitle.DialogHeaderSubtitle,
+.DialogLabelExplainer.DialogLabelExplainer,
+.DialogToggle_Description.DialogToggle_Description,
+.Disabled.Disabled .DialogToggleField_Option,
+.ModalPosition_Content.ModalPosition_Content,
+._0uIJq8Pia8Q-._0uIJq8Pia8Q-,
 ._1jp-rCKW9iQ-._1jp-rCKW9iQ-,
+.accountInfoBlock.accountInfoBlock .block_content,
+.accountTable.accountTable th,
+.account_preferences.account_preferences input[type="checkbox"]:disabled + label,
+.account_setting_parenthetical.account_setting_parenthetical,
+.account_setting_sub_block.account_setting_sub_block,
+.account_setting_sub_block_1-2.account_setting_sub_block_1-2,
+.account_setting_sub_block_2-3.account_setting_sub_block_2-3,
+.account_setting_sub_block_full.account_setting_sub_block_full,
+.account_setting_sub_block_long.account_setting_sub_block_long,
 .app_tag_modal_tooltip.app_tag_modal_tooltip,
 .block.block .block_title,
 .breadcrumbs.breadcrumbs,
 .breadcrumbs.breadcrumbs a,
+.browse_links.browse_links a.linkbar .rightblock,
 .bundle_label.bundle_label .bundle_label_tooltip,
+.cached_payment_method_description.cached_payment_method_description,
 .details_block.details_block i,
+.disabled.disabled .DialogLabel.DialogLabelStrong,
+.disabled.disabled .DialogLabelStrong .DialogLabel,
 .game_area_purchase_game.game_area_purchase_game p.package_contents,
 .game_area_sys_req.game_area_sys_req ul li strong,
 .game_area_sys_req_note.game_area_sys_req_note strong,
@@ -338,8 +637,16 @@ h2 span.note.note {
 .searchbar.searchbar .label,
 .tab_filter_control_count.tab_filter_control_count,
 .tab_item_details.tab_item_details,
+.tab_video_desc.tab_video_desc,
+.top_video_capsule.top_video_capsule,
+.transactionRowItems.transactionRowItems .itemSubtext,
+.wht_original_price.wht_original_price,
+.wth_item_refunded.wth_item_refunded,
+.wth_payment.wth_payment,
 html:root #EmbedModal textarea,
-html:root #game_area_legal {
+html:root #game_area_legal,
+td.wht_date.wht_date,
+td.wht_wallet_balance.wht_wallet_balance {
 	color: var(--ctp-fg-dim);
 }
 
@@ -351,78 +658,148 @@ html:root #term::placeholder {
 	text-shadow: none;
 }
 
-/* was #acb2b8, #bcc6cd, #b0aeac */
+/* was #acb2b8, #b0aeac, #9fbbcb */
+.DialogBodyText.DialogBodyText,
+.DialogBodyText.DialogBodyText p a,
 .DialogLabel.DialogLabel,
+.DialogLabelStrong.DialogLabelStrong,
 ._6iUHDist0Jc-._6iUHDist0Jc-,
+.accountData.accountData a,
+.account_preferences.account_preferences input[type="checkbox"],
+.account_preferences.account_preferences label,
+.browse_links.browse_links a,
 .game_area_dlc_row.game_area_dlc_row,
 .game_area_purchase_game.game_area_purchase_game p.package_contents a,
 .game_area_sys_req.game_area_sys_req strong,
 .game_description_column.game_description_column,
 .game_language_options.game_language_options th,
+.opt_out_description.opt_out_description,
+.payment_method_box.payment_method_box a,
 .range_display.range_display,
 .rightcol.rightcol.game_meta_data .block.recommendation_noinfo,
 .tab_filter_control.tab_filter_control,
-.widestore.widestore .game_area_sys_req strong {
+.widestore.widestore .game_area_sys_req strong,
+.youraccount_tab.youraccount_tab,
+a.linkbar.linkbar,
+div.transactions.transactions div.tx_record_row_activity {
 	color: var(--ctp-fg-muted);
 }
 
-/* was #ffffff, #c6d4df, #c7d5e0 */
+/* was #ffffff */
+.redeem_wallet_code_upsell_header.redeem_wallet_code_upsell_header,
+.registerkey_instructions_header.registerkey_instructions_header {
+	color: var(--ctp-fg) !important;
+}
+
+/* was #ffffff, #c6d4df, #dedede */
+.DialogHeader.DialogHeader,
+.DialogLabel.DialogLabel.DialogLabelStrong,
+.DialogLabelStrong.DialogLabelStrong .DialogLabel,
+.DialogListBuilderInput_Input.DialogListBuilderInput_Input,
+.DialogSubHeader.DialogSubHeader,
 .SaleSectionCtn.SaleSectionCtn .ContentHubTitle,
+.SettingsDialogSubHeader.SettingsDialogSubHeader,
 ._-9JAw4yXGvk-._-9JAw4yXGvk-,
 ._2Z4Swl30C0M-._2Z4Swl30C0M-,
 ._3tTNLTWh51g-._3tTNLTWh51g- ._0J6O0kq9Hts-,
 ._61kArL09wi4-._61kArL09wi4-,
 ._68SYvTNlZNs-._68SYvTNlZNs-,
+._8SeGvT1Jess-._8SeGvT1Jess- button,
+.account_data_field.account_data_field,
+.account_manage_subtitle.account_manage_subtitle,
+.account_setting_sub_block.account_setting_sub_block .cached_payment_method_description,
 .anticheat_name.anticheat_name,
+.cached_payment_method_exists.cached_payment_method_exists,
 .dropcontainer.dropcontainer ul a,
 .game_area_dlc_price.game_area_dlc_price,
 .game_area_purchase_game.game_area_purchase_game h1,
 .game_area_purchase_game.game_area_purchase_game h2.title.title,
 .game_description_column.game_description_column h2,
+.header_early_access.header_early_access h1,
 .home_page_sign_in_ctn.home_page_sign_in_ctn .signin_join_link a,
 .home_section_title.home_section_title,
 .home_tab_button.home_tab_button,
 .home_title_ctn.home_title_ctn .home_title,
+.ignored_app.ignored_app .remove,
+.paged_items_paging_controls.paged_items_paging_controls .commentthread_pagelink.active,
+.paged_items_paging_pagelink.paged_items_paging_pagelink.active,
+.redeem_wallet_code_upsell.redeem_wallet_code_upsell div b,
+.redeem_wallet_conversion_text.redeem_wallet_conversion_text,
 .see_more_link.see_more_link,
+.subscription_header_info.subscription_header_info,
 .tab_filter_control_row.tab_filter_control_row:not(.disabled).checked .tab_filter_control,
 .tab_item_name.tab_item_name,
 .tab_item_title.tab_item_title,
 .tab_preview.tab_preview .tags > a,
 .tab_title.tab_title,
+.textLink.textLink,
+.updateSubscriptionOption.updateSubscriptionOption,
+.updateSubscriptionTitle.updateSubscriptionTitle,
+.whiteText.whiteText,
+.youraccount_tab.youraccount_tab.active,
+button.TextButton.TextButton,
+button.TextButton.TextButton.gpfocus,
 h2 .note.note em,
-html:root #search_results_loading {
+html:root #search_results_loading,
+td.wht_wallet_balance.wht_wallet_balance.wallet_entry_highlight,
+td.wht_wallet_change.wht_wallet_change.wallet_entry_highlight {
 	color: var(--ctp-fg);
 }
 
-/* was #ffffff, #000000 */
+/* was #000000, #ffffff, #dfe3e6 */
 ._3UOHJT6J-L4-._3UOHJT6J-L4-,
+._7AZI-0r5FAs-._7AZI-0r5FAs-,
 button._2U8ldyeSqVI-._2U8ldyeSqVI- {
 	color: var(--ctp-fg);
 	text-shadow: none;
 }
 
-/* was #67c1f5, #66c0f4, #3b6e8c */
+/* was #3b6e8c, #67c1f5, #66c0f4 */
+.DialogBody.DialogBody a,
+.DialogBodyNotificationBar.DialogBodyNotificationBar,
+.DialogHighlight.DialogHighlight,
 .LoadingWrapper.LoadingWrapper .LoadingText,
+.accountData.accountData.price a,
+.accountRow.accountRow.accountBalance,
+.account_row.account_row.account_balance,
+.account_setting_sub_block.account_setting_sub_block .payment_method_box a,
 .all_languages.all_languages,
 .bundle_label.bundle_label,
+.copiedAnimation.copiedAnimation,
 .details_block.details_block a,
 .game_language_options.game_language_options td span,
 .game_page_autocollapse_readmore.game_page_autocollapse_readmore,
 .game_review_summary.game_review_summary.positive,
 .package_totals_row.package_totals_row.highlight,
 .package_totals_row.package_totals_row.highlight .price,
+.paged_items_paging_controls.paged_items_paging_controls .commentthread_pagelink,
+.paged_items_paging_pagelink.paged_items_paging_pagelink,
+.paged_items_paging_size_item.paged_items_paging_size_item:not(.size_selected),
+.paged_items_paging_size_title.paged_items_paging_size_title,
+.paged_items_paging_summary.paged_items_paging_summary,
+.redeem_wallet_code_upsell.redeem_wallet_code_upsell a,
 .search_pagination_left.search_pagination_left,
 .search_pagination_right.search_pagination_right .pagebtn,
 .search_pagination_right.search_pagination_right a,
 .see_all_expander.see_all_expander,
 .sysreq_tab.sysreq_tab,
+.wallet_history_click_hint.wallet_history_click_hint,
 a.game_area_details_specs_ctn.game_area_details_specs_ctn .label {
 	color: var(--ctp-link-fg);
 }
 
 /* was #8bc53f */
-.game_area_purchase_game.game_area_purchase_game b {
+.game_area_purchase_game.game_area_purchase_game b,
+.updateSubscriptionOptionPrice.updateSubscriptionOptionPrice {
 	color: var(--ctp-ready);
+}
+
+/* was #ff9900, #b89c50, #ff5500 */
+.disabledNotice.disabledNotice,
+.tempText.tempText,
+.transactionRowName.transactionRowName .itemSubtext,
+.transactions.transactions .transactionRow .transactionRowAmountDue {
+	color: var(--ctp-warning-fg);
 }
 
 /* was #aaaaaa */
@@ -435,11 +812,22 @@ a.game_area_details_specs_ctn.game_area_details_specs_ctn .label {
 	fill: var(--ctp-fg);
 }
 
-/* was #20b6dd, #189cff */
+/* was #20b6dd, #189cff, #52b8e0 */
 .CarouselBtnLeft.CarouselBtnLeft polygon,
 .CarouselBtnRight.CarouselBtnRight polygon,
+.DialogBodyNotificationBar.DialogBodyNotificationBar .SVGIcon_Lock .topLock,
 .DialogDropDown_Arrow.DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
 	fill: var(--ctp-link-fg);
+}
+
+/* was #788a92 */
+.title-area-icon.title-area-icon .SVGIcon_X_Line line {
+	stroke: var(--ctp-fg-dim);
+}
+
+/* was #52b8e0 */
+.DialogBodyNotificationBar.DialogBodyNotificationBar .SVGIcon_Lock .baseLock {
+	stroke: var(--ctp-link-fg);
 }
 
 /* was #000000 */
@@ -447,16 +835,38 @@ a.game_area_details_specs_ctn.game_area_details_specs_ctn .label {
 	text-shadow: none;
 }
 
-/* was #417a9b, #ffffff */
-.game_area_dlc_row.game_area_dlc_row.odd:hover {
+/* was #ffffff, #000000, #66c0f4 */
+.game_area_dlc_row.game_area_dlc_row.odd:hover,
+a.linkbar_active.linkbar_active:active,
+a.linkbar_active.linkbar_active:hover,
+html:root #load_more_button:hover {
 	background-color: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
 }
 
-/* was #ffffff, #000000 */
+/* was #3d4450, #dcdedf */
+._8SeGvT1Jess-._8SeGvT1Jess- button:hover {
+	background-color: var(--ctp-elevated-active);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #ffffff, #393d46, #a8b7c4 */
+#dota_react_root .ModalPosition_Dismiss.ModalPosition_Dismiss .closeButton:hover,
+.DialogSpanningTable.DialogSpanningTable tr.hoverRow:hover,
+.wallet_history_table.wallet_history_table tr:hover {
+	background-color: var(--ctp-elevated-hover);
+}
+
+/* was #ffffff, #000000, #f0f8ff */
+.account_manage_link.account_manage_link:hover,
 .settings_tab.settings_tab:hover {
 	background-color: var(--ctp-elevated-hover);
 	color: var(--ctp-fg);
+}
+
+/* was #1e1f23 */
+.DialogRoundCheckboxField_Container.DialogRoundCheckboxField_Container:hover .DialogRoundCheckboxField_OuterCircle {
+	background-color: var(--ctp-elevated);
 }
 
 /* was #ffffff, #253f60 */
@@ -470,6 +880,8 @@ a.game_area_details_specs_ctn.game_area_details_specs_ctn .label {
 .block.block a.linkbar:hover,
 .dselect_container.dselect_container button.trigger:hover,
 .game_description_column.game_description_column .block .block_header .right a:hover,
+.tabarea.tabarea .tab .tab_browse_option_label:hover,
+.tabarea.tabarea .tab .tab_content:hover,
 a.game_area_details_specs_ctn.game_area_details_specs_ctn:hover .label {
 	background: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
@@ -485,6 +897,22 @@ a.game_area_details_specs_ctn.game_area_details_specs_ctn:hover .label {
 	background: var(--ctp-card);
 	border-color: var(--ctp-brand);
 	color: var(--ctp-fg);
+}
+
+/* was #e22a27, #ffffff, #de3618 */
+.DesktopUI.DesktopUI .title-area-icon.closeButton:hover,
+._7AZI-0r5FAs-._7AZI-0r5FAs-:hover > span,
+.friendsui-container.friendsui-container .title-area-icon.closeButton:hover {
+	background: var(--ctp-danger);
+	color: var(--ctp-brand-fg);
+}
+
+/* was #3d4450, #ffffff, #464d58 */
+.DesktopUI.DesktopUI .title-area-icon:hover,
+.DialogToggleField_Option.DialogToggleField_Option:hover:not(.Active),
+.friendsui-container.friendsui-container .title-area-icon:hover,
+.ignored_app.ignored_app:hover {
+	background: var(--ctp-elevated-hover);
 }
 
 /* was #ffffff */
@@ -512,19 +940,42 @@ h2 span.note.note:hover {
 	border-color: var(--ctp-brand);
 }
 
-/* was #ffffff */
+/* was #555555 */
+.Disabled.Disabled .DialogToggleField_Option:hover:not(.Active) {
+	color: var(--ctp-fg-dim);
+}
+
+/* was #ffffff, #d6d7d8 */
+.DialogBodyText.DialogBodyText p a:hover,
+.DialogToggleField_Option.DialogToggleField_Option:hover,
+.accountTable.accountTable tr.long_values:hover,
+.account_setting_sub_block.account_setting_sub_block .payment_method_box a:hover,
+.account_table.account_table a:hover,
 .all_languages.all_languages:hover,
 .breadcrumbs.breadcrumbs a:hover,
+.cancel_purchase_button.cancel_purchase_button:hover,
 .details_block.details_block a:hover,
 .game_page_autocollapse_readmore.game_page_autocollapse_readmore:hover,
 .home_tab_button.home_tab_button:hover,
 .home_tab_button.home_tab_button:hover:not(.active),
+.redeem_wallet_code_upsell.redeem_wallet_code_upsell a:hover,
+.related_tag_see_more.related_tag_see_more:hover,
 .search_pagination_right.search_pagination_right .pagebtn:hover,
-.sysreq_tab.sysreq_tab:hover {
+.sysreq_tab.sysreq_tab:hover,
+.wallet_alert_table.wallet_alert_table a:hover,
+.youraccount_tab.youraccount_tab:hover,
+a.linkbar.linkbar:hover,
+a.pagelink.pagelink:hover,
+button.TextButton.TextButton:hover {
 	color: var(--ctp-fg);
 }
 
-/* was #67c1f5 */
+/* was #67c1f5, #66c0f4, #b0e9ff */
+.DialogBody.DialogBody a:hover,
+.accountData.accountData.price a:hover,
+.paged_items_paging_controls.paged_items_paging_controls .commentthread_pagelink:hover,
+.paged_items_paging_pagelink.paged_items_paging_pagelink:hover,
+.paged_items_paging_size_item.paged_items_paging_size_item:not(.size_selected):hover,
 .search_pagination_right.search_pagination_right a:hover {
 	color: var(--ctp-link-fg);
 }
