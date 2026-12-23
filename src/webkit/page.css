@@ -1,0 +1,302 @@
+/*
+ * What every Steam web page shares: variables, page frame, links, form
+ * fields, buttons, prices and footer. Page content is in store.css,
+ * community.css and components.css.
+ *
+ * Selectors are written to outrank Steam's by specificity, because its sheets
+ * can load after this one.
+ */
+
+:root:root,
+html:root body:not(#ctp) {
+	/* Store home */
+	--page-background: var(--ctp-bg);
+	--dark-ctn-bg: var(--ctp-bg-alt);
+	--dark-ctn-bg-gradient: var(--ctp-bg-alt);
+	--mid-ctn-bg: var(--ctp-elevated);
+	--light-ctn-bg: var(--ctp-card);
+	--light-ctn-bg-hover: var(--ctp-elevated);
+	--light-ctn-bg-gradient-top-color: var(--ctp-card);
+	--light-fg: var(--ctp-fg-muted);
+	--midlight-fg: var(--ctp-fg-dim);
+	--price-dark-bg: var(--ctp-bg-deep);
+	--blue: var(--ctp-brand);
+	--blue-translucent: var(--ctp-border);
+	--blue-gradient-bg-muted-opaque: var(--ctp-bg-alt);
+	--bright-teal: var(--ctp-brand);
+	--green: var(--ctp-ready);
+	--color-green-11: var(--ctp-ready);
+	--multi-color-bg-gradient-1: var(--ctp-card);
+	--multi-color-bg-gradient-2: var(--ctp-card);
+
+	/* Game page, profile, sale pages and points shop */
+	--summary-title-text-color: var(--ctp-fg-dim);
+	--gradient-background: var(--ctp-bg);
+	--gpStoreLighterGrey: var(--ctp-fg-dim);
+	--footer-bg-color: var(--ctp-bg-deep);
+	--main-text-color: var(--ctp-fg);
+	--popover-background: var(--ctp-elevated);
+	--required-tag-color: var(--ctp-ready);
+	--excluded-tag-color: var(--ctp-warning-fg);
+}
+
+:root .seasonal_sale.seasonal_sale {
+	--light-ctn-bg-gradient-top-color: var(--ctp-card);
+	--multi-color-bg-gradient-1: var(--ctp-card);
+	--multi-color-bg-gradient-2: var(--ctp-card);
+}
+
+/* Page — was #1b2838, #262b34, #0f1924 and #000 */
+html:root {
+	/* Steam sets this one with !important */
+	--store-body-background: var(--ctp-bg) !important;
+	background-color: var(--ctp-bg);
+}
+
+/* The points shop and the About page draw their own art and stay stock */
+html:root body:not(#ctp, .rewards) {
+	background: var(--ctp-bg);
+	color: var(--ctp-fg-muted);
+}
+
+/* Steam's blue artwork and each game's own picture behind the page, which text
+ * cannot stay readable on in every flavor. The picture is an inline style. */
+html:root :is(.game_page_background, .game_background_glow, .game_background_lighten, .game_page_background_ctn, #game_highlights, .page_header_ctn.search, .apphub_background, .SaleBackground > div):not(#ctp),
+html:root .yci7xr-uP44-::before {
+	background: none !important;
+}
+
+html:root .game_page_background_ctn :is(.gameTexture, .gameColor) {
+	display: none;
+}
+
+/* Links */
+html a:where(:not(.noOpinionatedGlobalStyles a)) {
+	color: var(--ctp-fg);
+}
+
+html a:hover:where(:not(.noOpinionatedGlobalStyles a)) {
+	color: var(--ctp-link);
+}
+
+html:root body:not(.rewards) :is(.page_content_ctn, .page_content) :is(h2, h3) {
+	color: var(--ctp-fg);
+	text-shadow: none;
+}
+
+/* Blue line under a heading, and the fade at the end of a folded section */
+html:root .game_description_column.game_description_column h2 {
+	background: linear-gradient(to right, var(--ctp-border), transparent) no-repeat 0 100% / 100% 1px;
+}
+
+html:root .game_page_autocollapse_fade.game_page_autocollapse_fade {
+	background: linear-gradient(transparent, var(--ctp-bg));
+}
+
+/* Form fields — were #1d1d1d, #2a3f5a, #3b3f48 and black at 20% */
+html:root input:is([type='text'], [type='search'], [type='password'], [type='number'], :not([type])),
+html:root textarea,
+html:root .DialogInput.DialogTextInputBase,
+html:root .DialogInput.DialogTextInputBase:is(:hover, :focus),
+html:root ._DialogInputContainer {
+	background: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+	border-color: var(--ctp-border);
+	box-shadow: none;
+	text-shadow: none;
+}
+
+html:root select {
+	/* background-color only: the arrow is a background picture */
+	background-color: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+	border-color: var(--ctp-border);
+}
+
+html:root :is(input, textarea)::placeholder {
+	color: var(--ctp-fg-placeholder);
+	text-shadow: none;
+}
+
+html:root input:is([type='checkbox'], [type='radio']) {
+	accent-color: var(--ctp-brand);
+}
+
+html:root .DialogCheckbox.DialogCheckbox:not(.Disabled) {
+	background-color: var(--ctp-bg-deep);
+	box-shadow: none;
+	border: 1px solid var(--ctp-border-strong);
+}
+
+html:root .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+	fill: var(--ctp-brand);
+}
+
+/* Main action: buy, play, install, sign in — was green, and stays a green */
+html:root :is(.btn_green_steamui, .btn_green_white_innerfade, .btnv6_green_white_innerfade, .btn_addtocart > a, .header_installsteam_btn_green):not(#ctp) {
+	background: var(--ctp-ready);
+	color: var(--ctp-brand-fg) !important;
+	text-shadow: none;
+}
+
+html:root :is(.btn_green_steamui, .btn_green_white_innerfade, .btnv6_green_white_innerfade):not(#ctp) > span {
+	background: none;
+	color: inherit;
+}
+
+html:root :is(.btn_green_steamui, .btn_green_white_innerfade, .btnv6_green_white_innerfade):not(#ctp, :disabled, .Disabled, .btn_disabled):hover {
+	background: color-mix(in srgb, var(--ctp-ready) 85%, var(--ctp-fg));
+}
+
+/* Accent buttons — were blue gradients */
+html:root :is(.btn_blue_steamui, .btn_darkblue_white_innerfade, .btnv6_blue_blue_innerfade, .btn_blue_white_innerfade, .DialogButton.Primary):not(#ctp) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg) !important;
+	text-shadow: none;
+}
+
+html:root :is(.btn_blue_steamui, .btn_darkblue_white_innerfade, .btnv6_blue_blue_innerfade, .btn_blue_white_innerfade):not(#ctp) > span {
+	background: none;
+	color: inherit;
+	box-shadow: none;
+}
+
+html:root :is(.btn_blue_steamui, .btn_darkblue_white_innerfade, .btnv6_blue_blue_innerfade, .btn_blue_white_innerfade, .DialogButton.Primary):not(#ctp, :disabled, .Disabled, .btn_disabled):hover {
+	background: color-mix(in srgb, var(--ctp-brand) 85%, var(--ctp-fg));
+}
+
+/* Plain buttons — were blue at 20%, near-black and light grey */
+html:root :is(.btnv6_blue_hoverfade, .btnv6_grey_black, .btnv6_white_transparent, .btn_grey_black, .btn_grey_grey, .btn_grey_grey_outer_bevel, .btnv6_lightblue_blue, button.DialogButton:not(.Primary)):not(#ctp) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg) !important;
+	text-shadow: none;
+}
+
+html:root :is(.btnv6_blue_hoverfade, .btnv6_grey_black, .btnv6_white_transparent, .btn_grey_black, .btn_grey_grey, .btn_grey_grey_outer_bevel, .btnv6_lightblue_blue):not(#ctp) > span {
+	background: none;
+	color: inherit;
+	border-color: var(--ctp-border);
+}
+
+html:root :is(.btnv6_blue_hoverfade, .btnv6_grey_black, .btnv6_white_transparent, .btn_grey_black, .btn_grey_grey, .btn_grey_grey_outer_bevel, .btnv6_lightblue_blue, button.DialogButton:not(.Primary)):not(#ctp, :disabled, .Disabled, .btn_disabled):hover {
+	background: var(--ctp-elevated-hover);
+}
+
+/* Buttons that can't be used yet */
+html:root :is(.DialogButton, [class*='btn_'], [class*='btnv6_']):is(:disabled, .Disabled, .btn_disabled):not(#ctp),
+html:root :is([class*='btn_'], [class*='btnv6_']):is(:disabled, .btn_disabled):not(#ctp) > span {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-disabled) !important;
+}
+
+/* Prices — were #beee11 on #4c6b22, white on black */
+html:root :is(.discount_pct, .bundle_base_discount):not(#ctp) {
+	background: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+}
+
+html:root :is(.discount_prices, .game_purchase_action_bg, .game_purchase_price):not(#ctp) {
+	background: var(--ctp-bg-deep);
+	color: var(--ctp-fg);
+}
+
+html:root .discount_final_price:not(#ctp) {
+	color: var(--ctp-fg);
+}
+
+html:root .discount_original_price:not(#ctp) {
+	color: var(--ctp-fg-dim);
+}
+
+html:root .discount_original_price:not(#ctp)::before {
+	border-color: var(--ctp-fg-dim);
+	box-shadow: none;
+}
+
+/* Review scores keep their meaning */
+html:root .game_review_summary {
+	color: var(--ctp-danger);
+}
+
+html:root .game_review_summary.mixed {
+	color: var(--ctp-warning-fg);
+}
+
+html:root .game_review_summary.positive {
+	color: var(--ctp-link);
+}
+
+html:root .game_review_summary.not_enough_reviews {
+	color: var(--ctp-fg-dim);
+}
+
+/* White icon pictures. Blending white by difference gives the inverse of what
+ * is behind it, so they turn dark on Latte without a rule per flavor. */
+html:root :is(.platform_img, .ico16, .settings_tab, .game_area_details_specs_ctn img.category_icon, .searchtag a.btn) {
+	mix-blend-mode: difference;
+}
+
+html:root span.platform_img svg {
+	fill: white;
+}
+
+/* Arrows drawn in white */
+html:root svg:is(#base, #arrowBase) :is(polyline, polygon) {
+	stroke: var(--ctp-fg-dim);
+}
+
+/* Arrow at each side of a carousel: a white picture, redrawn as a shape */
+html:root .arrow:is(.left, .right) > div:not(#ctp) {
+	background: var(--ctp-fg-dim);
+	clip-path: polygon(0 0, 0 26%, 49% 50%, 0 74%, 0 100%, 100% 50%);
+}
+
+/* Checkbox of a search filter: a white picture, redrawn. A checked row is filled
+ * with the accent, so its mark takes the text color used on that fill. */
+html:root .tab_filter_control_checkbox:not(#ctp) {
+	background: none;
+	box-shadow: inset 0 0 0 1px var(--ctp-fg-dim);
+}
+
+html:root .tab_filter_control_row.checked .tab_filter_control_checkbox:not(#ctp) {
+	background: linear-gradient(var(--ctp-brand-fg), var(--ctp-brand-fg)) center / 50% 50% no-repeat;
+	box-shadow: inset 0 0 0 1px var(--ctp-brand-fg);
+}
+
+/* Dots under a carousel */
+html:root .carousel_container .carousel_thumbs > div:not(#ctp) {
+	background-color: var(--ctp-elevated-hover);
+}
+
+html:root .carousel_container .carousel_thumbs > div.focus:not(#ctp) {
+	background-color: var(--ctp-brand);
+}
+
+/* Text on a fill of the accent */
+html:root :is(.tab_filter_control_row.checked .tab_filter_control, .tab_filter_control_row.checked .tab_filter_control_label, .tab_filter_control_row.checked .tab_filter_control_count, .group_tab.active > span):not(#ctp) {
+	color: var(--ctp-brand-fg);
+}
+
+/* Price slider */
+html:root .range_input::-webkit-slider-runnable-track {
+	background: var(--ctp-brand);
+	box-shadow: none;
+}
+
+html:root .range_input::-webkit-slider-thumb {
+	background: var(--ctp-fg);
+	box-shadow: none;
+}
+
+/* Footer — was #171a21 and black */
+html:root #footer:not(.x),
+html:root #footer:not(.x) .footer_content.footer_content.footer_content,
+html:root footer {
+	background: var(--ctp-bg-deep);
+	color: var(--ctp-fg-dim);
+}
+
+html:root div#footer.compact .footer_content #footerText,
+html:root div#footer.compact .footer_content #footerText * {
+	color: var(--ctp-fg-dim);
+}

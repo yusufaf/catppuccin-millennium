@@ -16,9 +16,9 @@ Soothing pastel theme for the **Steam desktop client**, built for the
 all fourteen accents, switchable from Steam's own settings.
 
 > [!WARNING]
-> **Early work in progress.** The main window, library, settings, friends and
-> chat are themed. The store and community pages and the less-used windows are
-> only partly themed or still stock Steam. Screenshots are pending. See [Status](#status).
+> **Early work in progress.** The main window, library, settings, friends,
+> chat, and the store and community pages are themed. The less-used windows are
+> still stock Steam. Screenshots are pending. See [Status](#status).
 
 ## Requirements
 
@@ -63,8 +63,9 @@ links, focus and primary actions.
 | Library news viewer | themed, needs verification |
 | Settings, downloads, storage manager, game properties | themed |
 | Main and context menus, notification toasts and tray, small dialogs | themed, needs verification |
-| Store & Community, older pages | first pass, needs verification |
-| Store & Community, newer pages (cart, charts, market, workshop) | not started |
+| Store & Community, older pages | themed, needs verification |
+| Store & Community, newer pages (cart, charts, news, sales, market, workshop) | themed, may break when Steam rebuilds them |
+| Points shop and About page | stock, they are mostly artwork |
 | Recordings, soundtrack player, overlay, controller layouts, sign-in | not started, planned after 1.0 |
 | Big Picture Mode | not started (tokens only) |
 
@@ -109,7 +110,7 @@ webkit.css               entrypoint: store and community web views
 bigpicture.custom.css    entrypoint: Big Picture (tokens only for now)
 src/core/                tokens, base, window, surfaces, controls, fields, menus, popovers, text, Steam variables
 src/client/              shell, library, library-list, library-home, game-page, achievements, news, friends, chat, voice, settings, notifications, downloads, storage, properties, dialogs
-src/webkit/              store and community
+src/webkit/              page, store, community, components
 ```
 
 Two rules keep flavor switching working:
