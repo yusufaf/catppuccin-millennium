@@ -103,11 +103,12 @@ html:root .inventory_page_right .Bj8vGJI7AGo- .ZRy341OHOcI-:is([style*='; color:
 	background: color-mix(in srgb, black 80%, transparent);
 }
 
-/* Inventory: the logo of the game, often white */
-#inventory_applogo#inventory_applogo {
+/* Inventory: the logo of the game, often white. Until one loads, the image is
+ * an empty trans.gif */
+#inventory_applogo#inventory_applogo:not([src=''], [src*='trans.gif']) {
 	background: var(--ctp-logo-backing, transparent);
 	border-radius: 2px;
-	box-shadow: 0 0 0 8px var(--ctp-logo-backing, transparent);
+	box-shadow: 0 0 0 6px var(--ctp-logo-backing, transparent);
 }
 
 html:root .filter_tag_button:not(#ctp),
