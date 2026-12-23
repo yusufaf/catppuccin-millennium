@@ -15,4 +15,6 @@ whiskers:
     --ctp-text-lightness: {% if flavor.dark %}1{% else %}0.45{% endif %};
     /* How far the names of away friends fade. Steam uses 0.5. */
     --ctp-away-opacity: {% if flavor.dark %}0.5{% else %}0.9{% endif %};
+    /* Goes behind game logos, which are drawn for a dark page. */
+    --ctp-logo-backing: {% if flavor.dark %}transparent{% else %}var(--ctp-text){% endif %};
 }

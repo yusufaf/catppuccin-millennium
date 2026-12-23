@@ -124,12 +124,17 @@
 	color: var(--ctp-fg-muted);
 }
 
-/* Bar beside an avatar — was #236c39 around #4cb4ff or #67707b */
-.AvatarStatus.AvatarStatus.online {
+/* Bar beside an avatar — was #236c39 around #4cb4ff, #59bf40 or #67707b.
+ * AvatarStatus does not cover two of Steam's copies of it */
+:is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-):is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-).online {
 	background-color: var(--ctp-info);
 }
 
-.AvatarStatus.AvatarStatus.offline {
+:is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-):is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-).ingame {
+	background-color: var(--ctp-success);
+}
+
+:is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-):is(.AvatarStatus, .f0Hsd0awDV4-, .SOvv-GU65aM-).offline {
 	background-color: var(--ctp-fg-dim);
 }
 
@@ -250,4 +255,49 @@
 .Alert.Alert .AlertButton,
 .Alert.Alert .AlertButton:not(.Disabled):hover {
 	color: inherit;
+}
+
+/* Toasts with one line of text — were #0e141b, and #23262e on hover */
+.ShortTemplate.ShortTemplate {
+	background: var(--ctp-card);
+}
+
+.ShortTemplate.ShortTemplate:hover {
+	background: var(--ctp-elevated);
+}
+
+/* The title and its icon, then the message — were #fff and #b8bcbf */
+.ShortTemplate.ShortTemplate :is(.q9vQBNOskjU-, .RZ1644uUH-k-) {
+	color: var(--ctp-fg);
+}
+
+.ShortTemplate.ShortTemplate ._5LTIC-a3DVw- {
+	color: var(--ctp-fg-muted);
+}
+
+/* The green kind — was #fff on #59bf40 into #236c39 */
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE-,
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE-:hover {
+	background: var(--ctp-ready);
+	border-color: var(--ctp-border);
+}
+
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE- :is(.q9vQBNOskjU-, .RZ1644uUH-k-, ._5LTIC-a3DVw-) {
+	color: var(--ctp-brand-fg);
+}
+
+/* Was #fff on #1a9fff */
+.ShortTemplate.ShortTemplate .O5LRQhy5ssE- {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* The accent can be green too */
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE- .O5LRQhy5ssE- {
+	background-color: var(--ctp-bg);
+	color: var(--ctp-fg);
+}
+
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE- .f0Hsd0awDV4- {
+	border-color: var(--ctp-border);
 }
