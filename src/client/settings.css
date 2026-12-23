@@ -39,6 +39,11 @@
 	color: var(--ctp-fg-disabled);
 }
 
+/* Values on the account page, such as the friend code — were #8b929a */
+._3qIXY674NedSZNa-CXtNlt._3qIXY674NedSZNa-CXtNlt {
+	color: var(--ctp-fg-dim);
+}
+
 /* Large buttons on the account page — were #23262e, and #3b3f48 at 50% */
 .FatButton.FatButton.FatButton.DialogButton,
 .SettingsDialogFatButton.SettingsDialogFatButton.SettingsDialogFatButton {

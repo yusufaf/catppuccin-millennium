@@ -364,6 +364,11 @@
 	color: var(--ctp-fg-dim);
 }
 
+/* The asterisk after a nickname — Steam fades it to 0.5 */
+.playerNicknameBracket.playerNicknameBracket {
+	opacity: var(--ctp-away-opacity, 0.5);
+}
+
 .friend.friend.online {
 	color: var(--ctp-presence-online-fg);
 }
@@ -974,19 +979,19 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
  * is mechanical.
  */
 
-/* Status line, online — was #4c91ac, and #6dcff6 on the selected row */
+/* The "zzz" of an away friend, online — was #4c91ac, and #6dcff6 when dimmed */
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.online ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu,
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.online.rpZ9bKyFXYvNQvgtKn5GV ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu {
 	color: var(--ctp-info-text);
 }
 
-/* Status line, in-game — was #91c257, and #a1f410 on the selected row */
+/* In-game — was #91c257, and #a1f410 when dimmed */
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.in-game ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu,
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.in-game.rpZ9bKyFXYvNQvgtKn5GV ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu {
 	color: var(--ctp-success-text);
 }
 
-/* Status line, watching a broadcast — was #c9bdf7, a fourth hue Steam uses to
+/* Watching a broadcast — was #c9bdf7, a fourth hue Steam uses to
  * keep this apart from plain "online" */
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.watchingbroadcast ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu {
 	color: var(--ctp-presence-broadcast-text);
@@ -1007,14 +1012,14 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 .KxAI_M9gWx3OnKSshHOs6.online .SVGIcon_VRIcon path,
 .KxAI_M9gWx3OnKSshHOs6.online .SVGIcon_MobilePhone path,
 .KxAI_M9gWx3OnKSshHOs6.online .SVGIcon_BigPicture path {
-	fill: var(--ctp-info);
+	fill: var(--ctp-info-text);
 }
 
 .KxAI_M9gWx3OnKSshHOs6.ingame .SVGIcon_SteamDeck path,
 .KxAI_M9gWx3OnKSshHOs6.ingame .SVGIcon_VRIcon path,
 .KxAI_M9gWx3OnKSshHOs6.ingame .SVGIcon_MobilePhone path,
 .KxAI_M9gWx3OnKSshHOs6.ingame .SVGIcon_BigPicture path {
-	fill: var(--ctp-success);
+	fill: var(--ctp-success-text);
 }
 
 /* ----------------------------------------------------------------- misc -- */

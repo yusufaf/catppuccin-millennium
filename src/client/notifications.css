@@ -251,3 +251,38 @@
 .Alert.Alert .AlertButton:not(.Disabled):hover {
 	color: inherit;
 }
+
+/* Toasts with one line of text — were #0e141b, and #23262e on hover */
+.ShortTemplate.ShortTemplate {
+	background: var(--ctp-card);
+}
+
+.ShortTemplate.ShortTemplate:hover {
+	background: var(--ctp-elevated);
+}
+
+/* The title and its icon, then the message — were #fff and #b8bcbf */
+.ShortTemplate.ShortTemplate :is(.q9vQBNOskjU-, .RZ1644uUH-k-) {
+	color: var(--ctp-fg);
+}
+
+.ShortTemplate.ShortTemplate ._5LTIC-a3DVw- {
+	color: var(--ctp-fg-muted);
+}
+
+/* The green kind — was #fff on #59bf40 into #236c39 */
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE-,
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE-:hover {
+	background: var(--ctp-ready);
+	border-color: var(--ctp-border);
+}
+
+.ShortTemplate.ShortTemplate.CJ2DTcZBMLE- :is(.q9vQBNOskjU-, .RZ1644uUH-k-, ._5LTIC-a3DVw-) {
+	color: var(--ctp-brand-fg);
+}
+
+/* Was #fff on #1a9fff */
+.ShortTemplate.ShortTemplate .O5LRQhy5ssE- {
+	background-color: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}

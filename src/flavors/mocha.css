@@ -31,4 +31,6 @@
     --ctp-text-lightness: 1;
     /* How far the names of away friends fade. Steam uses 0.5. */
     --ctp-away-opacity: 0.5;
+    /* Goes behind game logos, which are drawn for a dark page. */
+    --ctp-logo-backing: transparent;
 }

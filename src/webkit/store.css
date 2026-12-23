@@ -345,6 +345,28 @@ a.pagebtn.pagebtn {
 	background: var(--ctp-bg-alt);
 }
 
+/* Discovery queue: the customize bar and the activity box — were #17212f, with
+ * a #223c4f border. The text was #61686d, #636a6f, #8e979f and white */
+.discovery_queue_customize_ctn.discovery_queue_customize_ctn,
+.explore_rightcol_box.explore_rightcol_box {
+	background: var(--ctp-bg-alt);
+	border-color: var(--ctp-border);
+	color: var(--ctp-fg-muted);
+}
+
+.explore_rightcol_count.explore_rightcol_count {
+	color: var(--ctp-fg);
+}
+
+:is(.explore_rightcol_header, .explore_rightcol_text, .explore_rightcol_explain):is(.explore_rightcol_header, .explore_rightcol_text, .explore_rightcol_explain) {
+	color: var(--ctp-fg-muted);
+}
+
+/* was #67c1f5 */
+.faq_question.faq_question {
+	color: var(--ctp-fg);
+}
+
 /* was #28394d, #000000 */
 .redeem_wallet_conversion_box.redeem_wallet_conversion_box,
 .redeem_wallet_conversion_text_box.redeem_wallet_conversion_text_box {

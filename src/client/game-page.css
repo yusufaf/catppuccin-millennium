@@ -864,6 +864,11 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 	background-color: var(--ctp-elevated-hover);
 }
 
+/* Time played recently. Steam's gray is !important */
+.E6PH4y7-F5w-.E6PH4y7-F5w- .Ehg1my8PbA4- {
+	color: var(--ctp-fg-dim) !important;
+}
+
 /* Was #b5ffff on blue */
 .PlaytimeSection.PlaytimeSection {
 	background: var(--ctp-card);
