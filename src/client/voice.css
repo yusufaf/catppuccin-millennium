@@ -28,13 +28,13 @@
 
 :is(.activeVoiceControls.activeVoiceControls, .chatRoomVoiceChannel) .connectionStatusLabels,
 .activeVoiceLabels.activeVoiceLabels :is(.activeVoiceHeader, .activeVoiceName) {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* Steam sets this one with !important — was #0ee720 */
 a.connectionStatus.connectionStatus,
 a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
-	color: var(--ctp-ready) !important;
+	color: var(--ctp-ready-text) !important;
 }
 
 .activeVoiceLabels.activeVoiceLabels .activeVoiceName:hover {
@@ -60,7 +60,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 
 /* Buttons for the microphone, sound and hanging up — were #c8f1c2 on #61fd97 */
 .VoiceIconCtn.VoiceIconCtn {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .VoiceIconCtn.VoiceIconCtn:hover,
@@ -100,7 +100,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 .VoiceControlPanelButton.VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone .SVGIcon_Microphone,
 .ChatMessageEntryVoice.ChatMessageEntryVoice.Active .VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone SVG,
 .VoiceIconCtn.VoiceIconCtn .NoMicrophone SVG {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .VoiceControlPanelButton.VoiceControlPanelButton.ToggleMicrophoneButton.NoMicrophone .SVGIcon_Microphone .MicStrike {
@@ -131,7 +131,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 }
 
 .activeVoicePushToTalk.activeVoicePushToTalk.pushToTalkKeyDown {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* ------------------------------------------------------------ composer -- */
@@ -161,7 +161,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 
 .ChatMessageEntryVoice.ChatMessageEntryVoice .activeVoicePushToTalk.pushToTalkKeyDown,
 .chatEntry.chatEntry.compactView .ChatMessageEntryVoice .activeVoicePushToTalk.pushToTalkKeyDown {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* ---------------------------------------------------------- one on one -- */
@@ -177,7 +177,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 }
 
 .OneOnOneVoiceActive.OneOnOneVoiceActive .OneOnOneVoiceStatusLabel {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .OneOnOneVoiceClose.OneOnOneVoiceClose {
@@ -269,7 +269,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 }
 
 .ChatRoomAddRoomBtn.ChatRoomAddRoomBtn {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .ChatRoomAddRoomBtn.ChatRoomAddRoomBtn .SVGIcon_PlusCircle {
@@ -441,7 +441,7 @@ a.connectionStatus.connectionStatus:is(:hover, :active, :visited) {
 }
 
 .voicestatusIcon.voicestatusIcon.voicestatusIcon:is(.voiceStatusMic, .voiceStatusOutput) {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .no_mic_for_session.no_mic_for_session .voicestatusIcon.voiceStatusMic .SVGIcon_Button {

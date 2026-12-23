@@ -131,7 +131,7 @@
 .AccountMenu.AccountMenu.online,
 .AccountMenuPopup.AccountMenuPopup .AccountName,
 .AccountMenuPopup.AccountMenuPopup .WalletBalance {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* While in a game — was #c2ffb3 on #5c7e10 at 50% */
@@ -183,7 +183,7 @@
 }
 
 .BrowserWrapper.BrowserWrapper.BrowserWrapper .URLBar :is(svg.CertError, .URLBarText .URL.CertError) {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Edge of every window, and the line along the top of the focused one. The hash
@@ -219,7 +219,7 @@
 
 /* Heading above the list, and the hairlines in it — were #1a9fff and #3d4450 */
 .PagedSettingsDialog_Title.PagedSettingsDialog_Title {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .PageListSeparator.PageListSeparator {

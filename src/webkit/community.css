@@ -590,7 +590,7 @@ html:root #goo_exchange_dialog {
 html:root #market_buyback_warning,
 html:root #market_sell_dialog_buyback input[type="text"] {
 	border-color: var(--ctp-success);
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* was #d8753b */
@@ -635,14 +635,14 @@ html:root #market_sell_dialog_buyback input[type="text"] {
 
 /* was #b658c4 */
 .showcase_completion_ribbon_group.showcase_completion_ribbon_group.dlc {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* was #bd4847, #ff0000, #a94847 */
 .fraud_warning.fraud_warning,
 .goo_exchange_dialog_error.goo_exchange_dialog_error,
 .profile_ban_status.profile_ban_status {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* was #8f98a0, #767676, #636363 */
@@ -887,7 +887,7 @@ div.bb_h2.bb_h2 {
 .showcase_stat.showcase_stat.favoritegroup_ingame .value,
 html:root #market_sell_dialog_buyback,
 html:root #market_timecanuse {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* was #ffc53d, #d5af44 */

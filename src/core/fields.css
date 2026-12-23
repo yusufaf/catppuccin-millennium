@@ -85,9 +85,9 @@
 /* Links — were #dcdedf and #1a9fff, #fff when hovered */
 .SettingsLink.SettingsLink.SettingsLink,
 .SettingsDialogLink.SettingsDialogLink.SettingsDialogLink {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .SettingsLink.SettingsLink.SettingsLink:hover {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }

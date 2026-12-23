@@ -17,7 +17,7 @@ html:root :is(.uvMq4Z5tbyE-, .PgQLUbneMyk-, .Fn08FaIrTv4-) {
 
 /* was #9dc473 */
 html:root .ycVqcJP-LMc-:not(#ctp) {
-	--text-color: var(--ctp-ready);
+	--text-color: var(--ctp-ready-text);
 }
 
 /* was white at 20% and #3b3d40 */
@@ -102,7 +102,7 @@ html:root :is(.KoUJweWUwjY-:hover .XAGO1LWGig0-, .vlV-ugrnJq4-:hover .dbXwRg0gpX
 
 /* Tabs of a sale page under the pointer — were rgb(206, 220, 144), set per sale */
 html:root .lCddIzY8s9c-:hover .IfKYdvlkwj4-:not(#ctp) {
-	color: var(--ctp-brand) !important;
+	color: var(--ctp-brand-text) !important;
 }
 
 
@@ -130,7 +130,7 @@ html:root :is(.U3ndjc3qoW8-.-bFWpSZUw-0-, .Vy3rNuKLunU-._8hEc07LCoLU-):hover:not
 	color: var(--ctp-brand-fg);
 }
 
-/* Sale price on the wishlist and in game lists — was #ffffff on #000000 */
+/* Sale price in game lists — was #ffffff on #000000 */
 html:root .QYFii1vIT5Q-:not(#ctp) {
 	color: var(--ctp-fg);
 	text-shadow: none;
@@ -814,7 +814,7 @@ html.client.client .XLbP8xOkCYw- {
 ._0uIJq8Pia8Q-._0uIJq8Pia8Q-.hbW8A859huY-,
 .ar-Pie428S4-.ar-Pie428S4-,
 .xSTBvIaoqLM-.xSTBvIaoqLM- {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* was #6b8aaa, #ffffff, #8b929a */
@@ -1065,7 +1065,7 @@ svg.Tg0pxtzBwV4-.Tg0pxtzBwV4- {
 .rsMD9WnTopA-.rsMD9WnTopA-,
 .sNExYpOoTBo-.sNExYpOoTBo- .aiiAQfGUCCo-,
 .tEaZ3IqY0Nk-.tEaZ3IqY0Nk- .k1TOwivfAZk- {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 /* was #ffc82c, #ffc53d */
@@ -1407,4 +1407,33 @@ html:root :where(.ky8eYh-thLM-) a:hover {
 /* was #ffffff */
 ._1-sUXu7fTvU-._1-sUXu7fTvU- .WvKwdkLJAUg-:hover polyline {
 	stroke: var(--ctp-fg);
+}
+
+/* Prices on the wishlist, which Steam colors through inline variables */
+html:root .-OkCLv-56oQ- .-HQzBzl6lqI-:not(#ctp) {
+	color: var(--ctp-fg);
+}
+
+html:root .-OkCLv-56oQ- ._9Rf9BwU0xAQ-:not(#ctp) {
+	color: var(--ctp-fg-dim);
+}
+
+html:root .-OkCLv-56oQ- ._9Rf9BwU0xAQ-:not(#ctp)::before {
+	border-color: var(--ctp-fg-dim);
+	box-shadow: none;
+}
+
+/* Add to cart on the wishlist — was #d2efa9 on #75b022 to #588a1b */
+html:root .LrqeL6o22aQ-:not(#ctp) {
+	--basebuttons-green-label-background: var(--ctp-ready);
+	color: var(--ctp-brand-fg);
+	text-shadow: none;
+}
+
+html:root .LrqeL6o22aQ-:not(#ctp, :disabled):hover {
+	--basebuttons-green-label-background: color-mix(in srgb, var(--ctp-ready) 85%, var(--ctp-fg));
+}
+
+html:root .LrqeL6o22aQ-:not(#ctp):disabled {
+	color: var(--ctp-fg-disabled);
 }

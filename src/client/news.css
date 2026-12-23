@@ -59,7 +59,7 @@
 
 /* Was #289cff */
 .EventTypeAndTimeRow.EventTypeAndTimeRow .TimeandPostedBy .Udzrpqr8534T5DvVZveNP {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .EventTypeAndTimeRow.EventTypeAndTimeRow.WithReminder {
@@ -73,7 +73,7 @@
 }
 
 .A_A2B6fTn_MPLlGCmsLtd.A_A2B6fTn_MPLlGCmsLtd a:not(.LinkButton, .WidgetTag) {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .A_A2B6fTn_MPLlGCmsLtd.A_A2B6fTn_MPLlGCmsLtd a:not(.LinkButton, .WidgetTag):hover {

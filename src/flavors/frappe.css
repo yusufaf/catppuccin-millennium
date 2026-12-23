@@ -26,4 +26,9 @@
     --ctp-base: #303446;
     --ctp-mantle: #292c3c;
     --ctp-crust: #232634;
+
+    /* Lightest that text may be, as OKLCH lightness. 1 leaves every color as it is. */
+    --ctp-text-lightness: 1;
+    /* How far the names of away friends fade. Steam uses 0.5. */
+    --ctp-away-opacity: 0.5;
 }

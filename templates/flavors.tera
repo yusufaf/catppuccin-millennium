@@ -10,4 +10,9 @@ whiskers:
 {%- for id, color in flavor.colors %}
     --ctp-{{ id }}: #{{ color.hex }};
 {%- endfor %}
+
+    /* Lightest that text may be, as OKLCH lightness. 1 leaves every color as it is. */
+    --ctp-text-lightness: {% if flavor.dark %}1{% else %}0.45{% endif %};
+    /* How far the names of away friends fade. Steam uses 0.5. */
+    --ctp-away-opacity: {% if flavor.dark %}0.5{% else %}0.9{% endif %};
 }

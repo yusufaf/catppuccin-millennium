@@ -79,8 +79,9 @@ the details for each area.
   `Core_ChangeCondition` writes config without propagating the change, so those
   views keep the flavor that was active at startup. The client itself updates
   immediately.
-- Latte needs more contrast work outside the library — Steam hardcodes
-  near-white text in many places, which only breaks visibly on a light flavor.
+- On Latte, labels on accent buttons are below 4.5:1 with every accent except
+  Mauve and Red, because the fill keeps the exact palette color. Text in the
+  accent color is darkened instead, so it is not affected.
 - Rules that target Steam's generated class names will break when Steam
   regenerates them. Each such rule records the color it replaces, so re-mapping
   after a Steam update is mechanical. Selectors were last checked against

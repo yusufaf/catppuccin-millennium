@@ -177,7 +177,7 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 .CloudStatusLabel.CloudStatusLabel :is(.CloudStatusDownloading, .CloudStatusUploading),
 .RecentlyUpdated.RecentlyUpdated .RecentlyUpdatedText,
 :is(.SharedLibrary.SharedLibrary, .OldSharingWarning) .ChooseButton {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .RecentlyUpdated.RecentlyUpdated .RecentlyUpdatedIcon {
@@ -275,7 +275,7 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 
 /* Was #4297f8 */
 ._27mfPohuGzwxwaotA5Pk9._27mfPohuGzwxwaotA5Pk9 {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* Activity feed: day headings and the loading states — were #8a8a8a, #616970 */
@@ -433,7 +433,7 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 /* Was #289cff */
 .PartnerEventTypeUpdate.PartnerEventTypeUpdate,
 .PartnerEventTextOnly_Time.PartnerEventTextOnly_Time {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 	text-shadow: none;
 }
 
@@ -531,7 +531,7 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 
 .RatingBar.RatingBar :is(.LikeIcon, ._1R6Oubrk1mRaGQf56EQwd4, .ReactionIcon) ._2AVfXlAuHy0YQ4h1B3Kk2R.UserRated,
 .ActivityCommentThread.ActivityCommentThread .Comment .CommentBody .CommentControls .CommentRatingButton .CommentRating .ThumbsUpComment.UserRated {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 	fill: var(--ctp-brand);
 	stroke: var(--ctp-brand);
 }
@@ -577,7 +577,7 @@ button.DialogButton.DialogButton.ClickablePlayBarItem:hover {
 }
 
 .ActivityCommentThread.ActivityCommentThread .Comment .CommentBody .CommentText a {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .ActivityCommentThread.ActivityCommentThread .Comment .CommentBody .CommentText a:hover {
@@ -849,7 +849,7 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 }
 
 ._37Lk82ESPo7El4__sqZgOV._37Lk82ESPo7El4__sqZgOV ._2KA0p5xYePYygXUbjjsPzA .YouUnlocked {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* Friends who play. The green is Steam's in-game color */
@@ -888,7 +888,7 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 }
 
 .CardsLeft.CardsLeft.BadgeMaxed {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .Card.Card:is(._1A6NCTdU46HX1K7YgrP5Wt, ._2ZOgNy8yeAD0UVe25xzl76) .CardContainer {
@@ -952,7 +952,7 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 }
 
 .FeaturedItem.FeaturedItem .FeaturedItemDetailsContainer .FeaturedItemHeader {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .FeaturedItem.FeaturedItem .ItemActionButton {

@@ -227,7 +227,7 @@
 }
 
 .friendSearchNoResultsContainer.friendSearchNoResultsContainer a {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 /* What's new in the friends list — was #888 with a #e64a35 dot */
@@ -260,7 +260,7 @@
 }
 
 .changeLogPage.changeLogPage .changeLogItem:before {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* Shading where the list scrolls under the bars — was #000 at 40% */
@@ -278,7 +278,7 @@
 
 .betaFeedbackAnchor.betaFeedbackAnchor,
 .betaFeedbackAnchor.betaFeedbackAnchor:hover {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 .friendListFooter.friendListFooter,
@@ -339,7 +339,7 @@
  * #a0a0a0. Pulled toward the text color, because a name has to stay readable
  * on Latte's light background. */
 .ingame .playerName.playerName {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .online .playerName.playerName {
@@ -369,7 +369,7 @@
 }
 
 .friend.friend.ingame {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .friend.friend.watchingbroadcast {
@@ -381,13 +381,20 @@
 }
 
 .friend.friend.ingame .status {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
+}
+
+/* Away friends fade less on Latte — was 0.5. Steam doesn't fade them at all in
+ * the places left out here. */
+.friend.awayOrSnooze:not(.ingame, :is(.GamepadMode, .friendInviteContainer, .chatTab, ._DialogLayout, .FriendPicker_Suggestions) *) .labelHolder,
+.friend.friend.awayOrSnooze .playerNameQuickAccessContainer {
+	opacity: var(--ctp-away-opacity, 0.5);
 }
 
 /* What a friend is doing — was #c34a48 for blocked people, and the presence
  * colors one step darker for everyone else */
 .VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d.VTxPkslK1CSpKNFMgKg7d .richPresenceLabel {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .ingame.ingame .richPresenceLabel,
@@ -397,7 +404,7 @@
 .ingame.ingame.awayOrSnooze .richPresenceLabel,
 .ingame.ingame ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel,
 .ingame.ingame ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .online.online .richPresenceLabel,
@@ -420,7 +427,7 @@
 }
 
 .ingame.ingame ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a:is(:hover, :active) {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .online.online ._1cB0qtF0paHWWyj1XNcnbG.richPresenceLabel a:is(:hover, :active) {
@@ -534,7 +541,7 @@
 .SteamPlayerGroupFooter.SteamPlayerGroupFooter,
 .SteamPlayerGroupFooterLabel.SteamPlayerGroupFooterLabel,
 .SteamPlayerGroupFooterCount.SteamPlayerGroupFooterCount .count {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .SteamPlayerGroupFooterCount.SteamPlayerGroupFooterCount {
@@ -597,7 +604,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 }
 
 .ChatRoomList_Empty.ChatRoomList_Empty a {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 /* Unread message count — was a translucent amber, rgba(218,149,0,.35), with a
@@ -688,7 +695,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 .friendInviteButton.friendInviteButton:not(.bright).declineFriendInvite:hover {
 	--friends-invite-decline-icon-stroke: var(--ctp-danger);
 	border-color: var(--ctp-danger);
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .friendInviteButton.friendInviteButton.bright.acceptFriendInvite .SVGIcon_Check polyline {
@@ -933,7 +940,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 
 /* Members online and in a game — were #6dcff6 and #a1f410 */
 .statMembersInGame.statMembersInGame {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .statMembersInGame.statMembersInGame .statCircle {
@@ -970,19 +977,19 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 /* Status line, online — was #4c91ac, and #6dcff6 on the selected row */
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.online ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu,
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.online.rpZ9bKyFXYvNQvgtKn5GV ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu {
-	color: var(--ctp-info);
+	color: var(--ctp-info-text);
 }
 
 /* Status line, in-game — was #91c257, and #a1f410 on the selected row */
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.in-game ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu,
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.in-game.rpZ9bKyFXYvNQvgtKn5GV ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 /* Status line, watching a broadcast — was #c9bdf7, a fourth hue Steam uses to
  * keep this apart from plain "online" */
 ._1DsumfIa3MlkzUV9EXY5W9._1DsumfIa3MlkzUV9EXY5W9.watchingbroadcast ._2n0EiKMGRP-r_BI5tDtttu._2n0EiKMGRP-r_BI5tDtttu {
-	color: var(--ctp-presence-broadcast);
+	color: var(--ctp-presence-broadcast-text);
 }
 
 /* Avatar status ring — was #6dcff6 online, #bff02b in-game */
@@ -1114,7 +1121,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 
 .friend.friend.editNickname.nickNamed.ingame .labelHolder .mediumName:not(.asNickName),
 :is(.Dialog_EditNickName.Dialog_EditNickName, .Dialog_ChangePersonaName) .friend.ingame .DialogTextInputBase {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .friend.friend.editNickname.nickNamed.online .labelHolder .mediumName:not(.asNickName),
@@ -1128,7 +1135,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 }
 
 .nicknameError.nicknameError {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* Rows of the friends settings — were #434953 at 30% */
@@ -1144,7 +1151,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 }
 
 .notSelectable.notSelectable {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 /* A friend's menu: the game they are in, and notes about them */
@@ -1166,7 +1173,7 @@ body.in_global_drag.in_global_drag:is(.drag_type_friend, .drag_type_chatroomgrou
 }
 
 .contextMenuGameOptions.contextMenuGameOptions.contextMenuPartyBeacon {
-	color: var(--ctp-ready);
+	color: var(--ctp-ready-text);
 }
 
 .contextMenuGameOptions.contextMenuGameOptions .SVGIcon_Play {

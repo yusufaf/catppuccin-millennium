@@ -55,7 +55,7 @@
 }
 
 .FatButton.FatButton.FatButton .Highlight {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .FatButton.FatButton.FatButton .Details {
@@ -103,7 +103,7 @@
 /* Buttons on the notifications page — text was #1a9fff on #3b3f48 at 50% */
 .NotificationSection.NotificationSection button.DialogButton.DialogButton {
 	background-color: var(--ctp-elevated);
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 .NotificationSection.NotificationSection button.DialogButton.DialogButton:hover {
@@ -114,7 +114,7 @@
 /* Connection state — were #59bf40, #ffc82c and #ad66bb. The hash is
  * NetworkWarning on this page. */
 .StatusConnected.StatusConnected {
-	color: var(--ctp-success);
+	color: var(--ctp-success-text);
 }
 
 .StatusDisconnected.StatusDisconnected,
@@ -137,7 +137,7 @@
 }
 
 ._3AB0rTPFr7ZY33tvnKJDm4._3AB0rTPFr7ZY33tvnKJDm4 .DialogButton.DialogButton._DialogLayout.Secondary svg {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .RewardsDisclaimer.RewardsDisclaimer {
@@ -156,7 +156,7 @@
 
 /* Link to a help page. The hash is LearnMore — was #dcdedf */
 a._1ApAAvLebqhw20EWJ8lPQD._1ApAAvLebqhw20EWJ8lPQD {
-	color: var(--ctp-link);
+	color: var(--ctp-link-text);
 }
 
 /*
@@ -225,7 +225,7 @@ a._1ApAAvLebqhw20EWJ8lPQD._1ApAAvLebqhw20EWJ8lPQD {
 }
 
 .NewLabel.NewLabel {
-	color: var(--ctp-brand);
+	color: var(--ctp-brand-text);
 }
 
 /* Time fields in its dialogs — were #fff at 10% and 15% */
@@ -275,7 +275,7 @@ div.TrashButton.TrashButton svg {
 .EstimationWarning.EstimationWarning,
 .BackgroundDiskSpace.BackgroundDiskSpace .F0pWKDM9f53LhtDYnOQyF.Invalid,
 .LowDiskSpaceWarning.LowDiskSpaceWarning :is(.LowDiskSpaceHeader, .LowDiskSpaceIcon) {
-	color: var(--ctp-danger);
+	color: var(--ctp-danger-text);
 }
 
 .LowDiskSpaceWarning.LowDiskSpaceWarning {
