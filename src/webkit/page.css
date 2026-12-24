@@ -236,6 +236,13 @@ html:root :is(.platform_img, .ico16, .settings_tab, .game_area_details_specs_ctn
 	mix-blend-mode: difference;
 }
 
+/* Icon after an outside link: a #c4c2c1 picture, redrawn in the color of the text */
+html:root .linkbar > img[src*="ico_external_link"] {
+	background: currentColor;
+	clip-path: path("M0 2h3v1h-2v4h4v-2h1v3h-6zM4 0h4v4h-1v-2.3l-3.2 3.2l-.7 -.7l3.2 -3.2h-2.3z");
+	object-position: -99px;
+}
+
 html:root span.platform_img svg {
 	fill: white;
 }
