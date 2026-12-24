@@ -1,0 +1,15 @@
+/* The store and community half of src/tweaks/corners-rounded.css, which imports it. */
+
+/* Store and community buttons. They color an inner span, so both are rounded. */
+html:root :is([class*='btnv6_'], [class*='btn_green_'], [class*='btn_blue_'], [class*='btn_darkblue_'], [class*='btn_darkred_'], [class*='btn_grey_'], .btn_black, .btn_teal, .btn_royal_blue, .btn_plum):is(a, button, div, span),
+html:root :is([class*='btnv6_'], [class*='btn_green_'], [class*='btn_blue_'], [class*='btn_darkblue_'], [class*='btn_darkred_'], [class*='btn_grey_'], .btn_black, .btn_teal, .btn_royal_blue, .btn_plum) > span {
+	border-radius: 6px;
+}
+
+html:root :is(.game_purchase_action_bg, .btnv6_border_2px, .pagebtn, .page_current, .pagelink, .searchbox, .app_tag, .notice_box_content, .bb_blockquote, .bb_code, .dselect_container button.trigger) {
+	border-radius: var(--ctp-radius-sm);
+}
+
+html:root :is(.game_area_purchase_game, .game_area_comingsoon, .game_purchase_area_owned_by_family, .franchise_notice, .promo_rightcol, .main_content_ctn, .newmodal, .miniprofile_content) {
+	border-radius: var(--ctp-radius);
+}

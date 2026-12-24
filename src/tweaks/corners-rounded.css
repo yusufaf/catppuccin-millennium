@@ -2,64 +2,56 @@
  * Corners: Rounded. Steam's own corners are mostly 2px to 4px.
  * Options load before the rest of the theme, hence `html:root`. Menus and
  * dialogs of the client are windows of their own, so Windows shapes those.
+ * Big Picture (.BasicUI) keeps Steam's corners.
  */
+@import "../webkit/corners-rounded.css";
 
 /* Buttons, text fields and scrollbars read these */
 html:root {
 	--ctp-radius-sm: 8px;
 	--ctp-radius: 12px;
-	--ctp-radius-lg: 16px;
+}
+
+/* The values from tokens.css */
+html:root .BasicUI {
+	--ctp-radius-sm: 4px;
+	--ctp-radius: 8px;
 }
 
 /* Client. The first hash is MenuButton, a name four parts of Steam share, and
  * the second is the Container of the search box over the game list. */
-html:root :is(
-	._DialogInputContainer,
-	.ShutdownAppButton,
-	._3qDWQGB0rtwM3qpXTb11Q-,
-	.GameInfoButton,
-	._20QAC4WMXm8qFE8waUT5oo,
-	.SearchInput,
-	.TextToolTip,
-	.FilterStoreTag,
-	.PagedSettingsDialog_PageListItem
-) {
+html:root ._DialogInputContainer:not(.BasicUI *),
+html:root .ShutdownAppButton:not(.BasicUI *),
+html:root ._3qDWQGB0rtwM3qpXTb11Q-:not(.BasicUI *),
+html:root .GameInfoButton:not(.BasicUI *),
+html:root ._20QAC4WMXm8qFE8waUT5oo:not(.BasicUI *),
+html:root .SearchInput:not(.BasicUI *),
+html:root .TextToolTip:not(.BasicUI *),
+html:root .FilterStoreTag:not(.BasicUI *),
+html:root .PagedSettingsDialog_PageListItem:not(.BasicUI *) {
 	border-radius: var(--ctp-radius-sm);
 }
 
-html:root :is(.AppDetailsSectionContainer, .PartnerEventRowCapsule_MainImageContainer) {
+html:root .AppDetailsSectionContainer:not(.BasicUI *),
+html:root .PartnerEventRowCapsule_MainImageContainer:not(.BasicUI *) {
 	border-radius: var(--ctp-radius);
 }
 
 /* Play, which shares its right edge with the streaming arrow when there is one */
-html:root ._3ydigb6zZAjJ0JCDgHwSYA {
+html:root ._3ydigb6zZAjJ0JCDgHwSYA:not(.BasicUI *) {
 	border-radius: var(--ctp-radius-sm);
 }
 
-html:root .ShowingStreaming ._3ydigb6zZAjJ0JCDgHwSYA {
+html:root .ShowingStreaming ._3ydigb6zZAjJ0JCDgHwSYA:not(.BasicUI *) {
 	border-radius: var(--ctp-radius-sm) 0 0 var(--ctp-radius-sm);
 }
 
-html:root .StreamingSelector {
+html:root .StreamingSelector:not(.BasicUI *) {
 	border-radius: 0 var(--ctp-radius-sm) var(--ctp-radius-sm) 0;
 }
 
 /* Game covers. The box is not clipped, so the picture is rounded as well. */
-html:root .LibraryItemBox:not(.InFriendsActivity),
-html:root .LibraryItemBox:not(.InFriendsActivity) img {
+html:root .LibraryItemBox:not(.InFriendsActivity, .BasicUI *),
+html:root .LibraryItemBox:not(.InFriendsActivity, .BasicUI *) img {
 	border-radius: var(--ctp-radius-sm);
-}
-
-/* Store and community buttons. They color an inner span, so both are rounded. */
-html:root :is([class*='btnv6_'], [class*='btn_green_'], [class*='btn_blue_'], [class*='btn_darkblue_'], [class*='btn_darkred_'], [class*='btn_grey_'], .btn_black, .btn_teal, .btn_royal_blue, .btn_plum):is(a, button, div, span),
-html:root :is([class*='btnv6_'], [class*='btn_green_'], [class*='btn_blue_'], [class*='btn_darkblue_'], [class*='btn_darkred_'], [class*='btn_grey_'], .btn_black, .btn_teal, .btn_royal_blue, .btn_plum) > span {
-	border-radius: 6px;
-}
-
-html:root :is(.game_purchase_action_bg, .btnv6_border_2px, .pagebtn, .page_current, .pagelink, .searchbox, .app_tag, .notice_box_content, .bb_blockquote, .bb_code, .dselect_container button.trigger) {
-	border-radius: var(--ctp-radius-sm);
-}
-
-html:root :is(.game_area_purchase_game, .game_area_comingsoon, .game_purchase_area_owned_by_family, .franchise_notice, .promo_rightcol, .main_content_ctn, .newmodal, .miniprofile_content) {
-	border-radius: var(--ctp-radius);
 }
