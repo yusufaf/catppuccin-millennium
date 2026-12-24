@@ -946,6 +946,7 @@ html:root #load_more_button:hover {
 .app_tag.app_tag:hover,
 .block.block a.linkbar:hover,
 .dselect_container.dselect_container button.trigger:hover,
+.dselect_container.dselect_container button.activetrigger.activetrigger,
 .game_description_column.game_description_column .block .block_header .right a:hover,
 .tabarea.tabarea .tab .tab_browse_option_label:hover,
 .tabarea.tabarea .tab .tab_content:hover,
