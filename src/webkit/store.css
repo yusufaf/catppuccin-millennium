@@ -1226,7 +1226,7 @@ html:root .queue_btn_menu > .queue_menu_arrow:not(#ctp) {
 }
 
 html:root .queue_btn_menu:hover > .queue_menu_arrow:not(#ctp),
-html:root .queue_btn_menu > .queue_menu_arrow:not(#ctp):is(:hover, .queue_btn_active) {
+html:root .queue_btn_menu > .queue_menu_arrow:not(#ctp):hover {
 	background: var(--ctp-elevated-hover);
 }
 
