@@ -1452,3 +1452,9 @@ html:root .LrqeL6o22aQ-:not(#ctp, :disabled):hover {
 html:root .LrqeL6o22aQ-:not(#ctp):disabled {
 	color: var(--ctp-fg-disabled);
 }
+
+/* Logo beside "Steam Deck Top Played" on a store page: a white picture, redrawn */
+.uUIKAMUoP2Y-.uUIKAMUoP2Y- {
+	background: var(--ctp-fg);
+	clip-path: path("M3.65 3a5.35 5.35 0 0 1 0 10.7v3a8.35 8.35 0 0 0 0 -16.7zM0 8.35a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0z");
+}
