@@ -1142,3 +1142,9 @@ button.TextButton.TextButton._34gmVq6C3FNtdHqDLa3-XR:hover {
 .ReviewReminderBox.ReviewReminderBox {
 	border-color: var(--ctp-brand);
 }
+
+/* Share icon in the corner of a screenshot. It sits on the picture, so it stays
+ * white on every flavor instead of taking the text color. */
+.ScreenshotShareIcon.ScreenshotShareIcon {
+	color: white;
+}
