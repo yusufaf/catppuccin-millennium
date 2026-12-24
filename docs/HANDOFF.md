@@ -8,8 +8,8 @@ There is also a longer planning document kept **outside** the repo (architecture
 the Millennium mechanics verified against Millennium's own source, milestones
 M0–M7). If you don't have it, the README plus this file are enough to continue.
 
-State: M0/M1 complete, M2 partly complete. Goal is eventual transfer to the
-`catppuccin` org as `catppuccin/millennium`.
+What is done is listed under Status in the README. The goal is an eventual
+transfer to the `catppuccin` org as `catppuccin/millennium`.
 
 ---
 

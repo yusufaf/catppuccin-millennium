@@ -129,6 +129,17 @@ Palette CSS is generated from the official palette with
 [whiskers](https://github.com/catppuccin/whiskers); do not edit
 `src/flavors/` or `src/accents/` by hand.
 
+You need these on your `PATH`:
+
+- [just](https://github.com/casey/just) and [ripgrep](https://github.com/BurntSushi/ripgrep).
+  `just check` also uses Perl, which Git for Windows and most Linux
+  distributions include. On Windows, run `just` from Git Bash.
+- whiskers 2.9.0, the version the
+  [workflow](.github/workflows/check.yml) uses. Download it from its
+  [release page](https://github.com/catppuccin/whiskers/releases/tag/v2.9.0) and
+  name the file `whiskers` (`whiskers.exe` on Windows), or build it with
+  `cargo install catppuccin-whiskers --version 2.9.0 --locked`.
+
 ```bash
 just build      # regenerate flavor + accent CSS
 just check      # no stray palette variables or hardcoded colors
@@ -137,6 +148,9 @@ just coverage   # selectors Steam no longer has, and what is left to theme
 
 `just coverage` needs Node, Steam and Millennium installed. It compares selectors
 with the CSS Steam ships, so it cannot tell you whether something looks right.
+
+GitHub runs `just check` on every pull request, and fails if the generated CSS is
+not what `just build` produces. It cannot run `just coverage`, so do that yourself.
 
 Everything else is hand-written vanilla CSS. Layout:
 
