@@ -1,0 +1,7 @@
+/*
+ * Accent Play Button: Play takes the accent in place of green.
+ * Options load before the rest of the theme, hence `html:root`.
+ */
+html:root {
+	--ctp-play: var(--ctp-brand);
+}

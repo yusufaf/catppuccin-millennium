@@ -1,0 +1,7 @@
+/*
+ * Hide What's New: removes the shelf at the top of the library home, and the
+ * large update banner Steam sometimes shows in its place. Big Picture keeps both.
+ */
+html:root :is(.UpdatesContainer, .LibraryHomeMajorUpdates):not(.BasicUI *) {
+	display: none;
+}

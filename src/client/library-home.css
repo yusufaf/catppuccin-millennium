@@ -442,7 +442,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 .LibraryItemActionButton.LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs),
 .FeaturedCapsule.FeaturedCapsule .LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs),
 ._54PuCatl_tYG836TOs4Mv._54PuCatl_tYG836TOs4Mv .LibraryItemActionButton._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs):hover {
-	background: var(--ctp-ready);
+	background: var(--ctp-play);
 }
 
 .LibraryItemActionButton.LibraryItemActionButton .SVGIcon_Play,

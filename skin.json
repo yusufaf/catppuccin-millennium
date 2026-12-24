@@ -51,6 +51,36 @@
 				"Blue": { "TargetCss": { "affects": [".*"], "src": "src/accents/blue.css" } },
 				"Lavender": { "TargetCss": { "affects": [".*"], "src": "src/accents/lavender.css" } }
 			}
+		},
+		"Accent Play Button": {
+			"description": "Use the accent color for Play instead of green.",
+			"tab": "Appearance",
+			"section": "Colors",
+			"default": "no",
+			"values": {
+				"yes": { "TargetCss": { "affects": [".*"], "src": "src/tweaks/accent-play-button.css" } },
+				"no": {}
+			}
+		},
+		"Corners": {
+			"description": "Shape of buttons, fields, game covers and store boxes.",
+			"tab": "Appearance",
+			"section": "Layout",
+			"default": "Default",
+			"values": {
+				"Default": {},
+				"Rounded": { "TargetCss": { "affects": [".*"], "src": "src/tweaks/corners-rounded.css" } }
+			}
+		},
+		"Hide What's New": {
+			"description": "Remove the What's New shelf from the library home page.",
+			"tab": "Appearance",
+			"section": "Layout",
+			"default": "no",
+			"values": {
+				"yes": { "TargetCss": { "affects": [".*"], "src": "src/tweaks/hide-whats-new.css" } },
+				"no": {}
+			}
 		}
 	}
 }

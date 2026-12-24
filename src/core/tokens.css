@@ -56,6 +56,9 @@
 	 * Latte, so a label on it stays readable */
 	--ctp-ready: oklch(from color-mix(in srgb, var(--ctp-success) 75%, var(--ctp-fg)) min(l, calc(var(--ctp-text-lightness, 1) + 0.07)) calc(c * min(1, calc(var(--ctp-text-lightness, 1) + 0.07) / l)) h);
 
+	/* The Play button. The Accent Play Button option points it at the accent. */
+	--ctp-play: var(--ctp-ready);
+
 	/* The accent and status colors as text. The plain ones are for fills, icons and
 	 * borders. */
 	--ctp-brand-text: oklch(from var(--ctp-brand) min(l, var(--ctp-text-lightness, 1)) calc(c * min(1, var(--ctp-text-lightness, 1) / l)) h);
@@ -100,7 +103,7 @@
 	/* Warning text on the page, pulled toward the text color for Latte */
 	--ctp-warning-fg: color-mix(in srgb, var(--ctp-warning-text) 45%, var(--ctp-fg));
 
-	/* Shape — kept as tokens so a slider condition can drive them later */
+	/* Shape. The Corners option raises these. */
 	--ctp-radius-sm: 4px;
 	--ctp-radius: 8px;
 	--ctp-radius-lg: 12px;

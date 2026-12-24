@@ -76,6 +76,10 @@ In **Steam → Millennium → Themes**, open the menu next to Catppuccin and cho
 
 - **Flavor** — Latte, Frappé, Macchiato, Mocha (default: Mocha)
 - **Accent** — all fourteen accent colors (default: Mauve)
+- **Accent Play Button** — use the accent for Play instead of green (default: off)
+- **Corners** — Default, or Rounded for softer buttons, fields, game covers and
+  store boxes (default: Default)
+- **Hide What's New** — remove the shelf from the library home page (default: off)
 
 When you go back, Millennium asks to reload the Steam interface, which applies
 the change.
@@ -144,7 +148,11 @@ bigpicture.custom.css    entrypoint: Big Picture (tokens only for now)
 src/core/                tokens, base, window, surfaces, controls, fields, menus, popovers, text, Steam variables
 src/client/              shell, library, library-list, library-home, game-page, achievements, news, friends, chat, voice, settings, notifications, downloads, storage, properties, dialogs
 src/webkit/              page, store, community, components
+src/tweaks/              the optional extras, one file per option
 ```
+
+Millennium saves each choice under the option's name in `skin.json`. Renaming an
+option or one of its values resets it for everyone, so only add new ones.
 
 Two rules keep flavor switching working:
 
