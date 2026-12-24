@@ -19,10 +19,13 @@ Soothing pastel theme for the **Steam desktop client**, built for the
 [Millennium](https://steambrew.app/) modding framework. All four flavors and
 all fourteen accents, switchable from Millennium's settings.
 
-> [!WARNING]
-> **Not released yet.** The main window, library, settings, friends, chat, and
-> the store and community pages are themed. Some less-used windows are still
-> stock Steam. See [Status](#status).
+> [!NOTE]
+> **This is a preview of 1.0.** The main window, library, settings, friends,
+> chat, and the store and community pages are themed. Some less-used windows are
+> still stock Steam, and a few themed parts have not been checked in a running
+> client yet. See [Status](#status), and please
+> [report](https://github.com/yusufaf/catppuccin-millennium/issues) anything that
+> looks wrong.
 
 ## Previews
 
@@ -52,8 +55,7 @@ all fourteen accents, switchable from Millennium's settings.
 
 ## Installation
 
-There is no published release yet. To try the current state, clone this
-repository into Millennium's themes folder.
+Clone this repository into Millennium's themes folder.
 
 Windows, in PowerShell:
 
@@ -66,6 +68,10 @@ Linux:
 ```bash
 git clone https://github.com/yusufaf/catppuccin-millennium ~/.steam/steam/millennium/themes/Catppuccin
 ```
+
+Without git, download the source code of the
+[latest release](https://github.com/yusufaf/catppuccin-millennium/releases/latest)
+and extract it into the same `themes` folder.
 
 Then open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
 
