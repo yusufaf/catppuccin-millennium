@@ -69,10 +69,18 @@ Linux:
 git clone https://github.com/yusufaf/catppuccin-millennium ~/.steam/steam/millennium/themes/Catppuccin
 ```
 
-Without git, download the source code of the
-[latest release](https://github.com/yusufaf/catppuccin-millennium/releases/latest)
-and extract it into the same `themes` folder. Millennium cannot update a copy
-installed this way, so download it again for a newer version.
+Without git:
+
+1. Download the source code of the
+   [latest release](https://github.com/yusufaf/catppuccin-millennium/releases/latest)
+   and extract it.
+2. Rename the extracted folder to `Catppuccin`. Millennium saves your options
+   under the folder name.
+3. Move it into `millennium/themes` inside your Steam folder. On Windows that is
+   usually `C:\Program Files (x86)\Steam\millennium\themes`.
+
+Millennium cannot update a copy installed this way. For a newer version, repeat
+the steps and replace the old folder.
 
 Then open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
 
