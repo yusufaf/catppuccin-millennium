@@ -137,7 +137,8 @@ You need these on your `PATH`:
 - whiskers 2.9.0, the version the
   [workflow](.github/workflows/check.yml) uses. Download it from its
   [release page](https://github.com/catppuccin/whiskers/releases/tag/v2.9.0) and
-  name the file `whiskers` (`whiskers.exe` on Windows), or build it with
+  name the file `whiskers` (`whiskers.exe` on Windows). On Linux and macOS, also
+  run `chmod +x whiskers`. Or build it with
   `cargo install catppuccin-whiskers --version 2.9.0 --locked`.
 
 ```bash

@@ -39,6 +39,7 @@ jobs:
 
       - name: Check that the generated CSS is current
         run: |
+          rm -f src/flavors/*.css src/accents/*.css
           just build
           git add --intent-to-add src
           git diff --exit-code -- src || {
