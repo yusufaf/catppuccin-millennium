@@ -472,10 +472,15 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 	background-color: var(--ctp-ready);
 }
 
-/* Card beside a hovered game — was #363c45 */
+/* Card beside a hovered game — was #363c45. A blurred copy of the game's artwork
+ * covers it; at Steam's 50% that turned the card grey in every flavor. */
 .AppPortraitHover.AppPortraitHover {
-	background-color: var(--ctp-elevated);
+	background-color: var(--ctp-bg);
 	box-shadow: 4px 4px 18px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
+.AppPortraitHover.AppPortraitHover .CapsuleBackground {
+	filter: blur(18px) opacity(15%) saturate(0.7);
 }
 
 ._1Kdi2PBxcdQwDpa-48hrf2._1Kdi2PBxcdQwDpa-48hrf2 {
@@ -485,7 +490,7 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 
 .My_SveQxVY_oRxfkK5mqN.My_SveQxVY_oRxfkK5mqN,
 ._1VGPO4xU5sgRK6DFt4t74O._1VGPO4xU5sgRK6DFt4t74O {
-	color: var(--ctp-fg-muted);
+	color: var(--ctp-fg);
 }
 
 .My_SveQxVY_oRxfkK5mqN.My_SveQxVY_oRxfkK5mqN .Owners {
