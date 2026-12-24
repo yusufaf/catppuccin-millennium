@@ -1049,3 +1049,90 @@ button.TextButton.TextButton:hover {
 ._1-sUXu7fTvU-._1-sUXu7fTvU- ._1JOM9TMmvIE- ._5k6bkVvOlEg-:hover svg {
 	fill: var(--ctp-fg);
 }
+
+/* Box on the page of a game you own, only there when signed in. The heading was
+ * #a3cf06 on a gradient of the same green, the box #616465 into #e2f4ff */
+body.v6 .game_area_already_owned.game_area_already_owned.page_content {
+	background: color-mix(in srgb, var(--ctp-ready) 20%, var(--ctp-bg));
+	color: var(--ctp-ready-text);
+}
+
+/* The label keeps its near-black text and icon, so it needs a fill that is
+ * light enough on Latte too — was #a3cf06 */
+.game_area_already_owned.game_area_already_owned .ds_owned_flag {
+	background-color: var(--ctp-success);
+}
+
+/* Subscriptions such as EA Play — was white on #387096 */
+body.v6 .game_area_already_owned.game_area_already_owned.master_sub {
+	background: color-mix(in srgb, var(--ctp-info) 20%, var(--ctp-bg));
+	color: var(--ctp-fg);
+}
+
+.game_area_play_stats.game_area_play_stats.game_area_play_stats,
+body.recommendgame.recommendgame #review_create {
+	background: var(--ctp-card);
+	box-shadow: none;
+}
+
+/* was #acb2b8 on black at 20% */
+.game_purchase_area_owned_by_family.game_purchase_area_owned_by_family {
+	background-color: var(--ctp-elevated);
+	color: var(--ctp-fg-dim);
+}
+
+/* was #17202f */
+.game_area_already_owned_btn.game_area_already_owned_btn .btnv6_border_2px {
+	border-color: var(--ctp-border-strong);
+}
+
+.game_area_already_owned_time_remaining.game_area_already_owned_time_remaining {
+	color: var(--ctp-fg);
+}
+
+/* were #8f98a0, #626366 and #acb2b8 */
+.game_area_play_stats.game_area_play_stats .hours_played,
+.myactivity_block.myactivity_block .block_content,
+.review_create_vote_controls.review_create_vote_controls,
+html:root #review_create p,
+html:root #review_create .content .controls .dselect_container {
+	color: var(--ctp-fg-dim);
+}
+
+/* were #66c0f4 with a #212c3d line, and #dd8763 */
+html:root #review_create h2 {
+	border-top-color: var(--ctp-border);
+	color: var(--ctp-fg);
+}
+
+html:root #review_create .steam_china_disclaimer {
+	color: var(--ctp-warning-text);
+}
+
+html:root #review_create .error_message {
+	color: var(--ctp-danger-text);
+}
+
+/* was #d6d7d8 on #222b35, in a #233c51 frame */
+html:root #review_create .input_box {
+	background-color: var(--ctp-bg-deep);
+	border-color: var(--ctp-border-strong);
+	box-shadow: none;
+	color: var(--ctp-fg);
+}
+
+/* Yes and No in the review form. Steam removes the button's own background with
+ * !important, so the fill goes on the label — was #67c1f5 at 20%, 60% if picked */
+html:root .review_create_vote_controls .btn_darkblue_white_innerfade:not(#ctp) > span {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+html:root .review_create_vote_controls .btn_darkblue_white_innerfade:not(#ctp) > span:hover {
+	background: var(--ctp-elevated-hover);
+}
+
+html:root .review_create_vote_controls .btn_darkblue_white_innerfade.btn_active:not(#ctp) > span {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
