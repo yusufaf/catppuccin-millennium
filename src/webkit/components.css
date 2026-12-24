@@ -37,7 +37,7 @@ html:root div:has(> .SaleBackgroundCtn):not(#ctp) {
 	background: var(--ctp-bg) !important;
 }
 
-html:root :is(.SaleSectionForCustomCSS > ._1KwVY7BX6rU-, .SaleSectionTabListContainer > .i8Nz35tfmTA-, .SaleSectionCtn > ._5uN-ZG0AdmQ-, ._5uN-ZG0AdmQ-.SaleSectionForCustomCSS, .hts1AEUagvA- > .-hv44tztogk-):not(#ctp) {
+html:root :is(.SaleSectionForCustomCSS > ._1KwVY7BX6rU-, .SaleSectionTabListContainer > .i8Nz35tfmTA-, .SaleSectionCtn > ._5uN-ZG0AdmQ-, ._5uN-ZG0AdmQ-:is(.SaleSectionForCustomCSS, .ReservationCustomCSS), .hts1AEUagvA- > .-hv44tztogk-):not(#ctp) {
 	background: var(--ctp-bg-alt) !important;
 }
 
@@ -396,7 +396,6 @@ body:has(.USJRJRk8bXM-.USJRJRk8bXM-) {
 	background: linear-gradient(30deg, var(--ctp-elevated), transparent);
 }
 
-/* was #58306c, #386483 */
 /* was #1c1e24 */
 .Bo5an3G1SQw-.Bo5an3G1SQw- {
 	background: linear-gradient(to bottom, transparent, var(--ctp-bg-alt));
@@ -1476,8 +1475,8 @@ html:root .LrqeL6o22aQ-:not(#ctp):disabled {
 	color: inherit;
 }
 
-/* Discovery queue banner. Sales bring their own gradient for it, for example
- * #3041a7 into #4785ff. The text takes up the left two thirds. */
+/* Discovery queue banner — was #58306c into #386483. Sales bring their own
+ * gradient for it, for example #3041a7 into #4785ff. The text takes up the left two thirds. */
 html:root .dycaOmod9zw-:not(#ctp) {
 	background: linear-gradient(77deg, var(--ctp-elevated) 60%, transparent 85%);
 }
@@ -1499,6 +1498,11 @@ html:root .SaleSectionLabelCtn .SaleSectionHeader {
 html:root .SaleSectionLabelCtn .SaleSectionSubtitle {
 	color: var(--ctp-fg-dim) !important;
 	opacity: 1 !important;
+}
+
+/* Artwork behind the heading of a "DLC for your games" card — was at 30% */
+.BEJJ0zhyKjM-.BEJJ0zhyKjM- .hKkjz-K347w- {
+	filter: saturate(0.4) opacity(12%) blur(3px);
 }
 
 /* Browse All — was #4a2a3c with a #50484c border, and #7a5a6c when hovered */
