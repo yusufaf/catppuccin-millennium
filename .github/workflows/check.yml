@@ -1,0 +1,48 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WHISKERS_VERSION: 2.9.0
+      WHISKERS_SHA256: 05a36866bd920af3b058856cf2b92fdd220da4c4ffbdf8a438b5efd1d14e11c7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install just and ripgrep
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y just ripgrep
+
+      - name: Install whiskers
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL --retry 3 -o "$HOME/.local/bin/whiskers" \
+            "https://github.com/catppuccin/whiskers/releases/download/v$WHISKERS_VERSION/whiskers-x86_64-unknown-linux-gnu"
+          echo "$WHISKERS_SHA256  $HOME/.local/bin/whiskers" | sha256sum --check
+          chmod +x "$HOME/.local/bin/whiskers"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Check colors
+        run: just check
+
+      - name: Check that the generated CSS is current
+        run: |
+          rm -f src/flavors/*.css src/accents/*.css
+          just build
+          git add --intent-to-add src
+          git diff --exit-code HEAD -- src || {
+            echo "::error::src/flavors or src/accents differs from the templates. Run 'just build' and commit the result."
+            exit 1
+          }
