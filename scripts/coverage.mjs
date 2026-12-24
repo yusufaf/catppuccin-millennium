@@ -235,7 +235,7 @@ function deadClass(selector) {
 
 const themed = new Set();
 const dead = [];
-for (const dir of ['core', 'client']) {
+for (const dir of ['core', 'client', 'tweaks']) {
 	for (const file of readdirSync(join(ROOT, 'src', dir)).filter((f) => f.endsWith('.css'))) {
 		const path = join(ROOT, 'src', dir, file);
 		const { rules, lineAt } = parseRules(readFileSync(path, 'utf8'));
@@ -246,6 +246,8 @@ for (const dir of ['core', 'client']) {
 					dead.push(`${relative(ROOT, path).replaceAll('\\', '/')}:${lineAt(rule.at)}  .${miss}`);
 					continue;
 				}
+				/* Optional extras must match something, but don't count as coverage. */
+				if (dir === 'tweaks') continue;
 				const target = splitTop(selector, /[\s>+~]/).at(-1).replace(/:not\([^()]*\)/g, '');
 				/* The first class names the element, the rest are usually states. */
 				const own = target.startsWith(':is(') ? classesIn(target) : classesIn(target).slice(0, 1);

@@ -67,12 +67,12 @@ html.ContextMenuPopup.ContextMenuPopup .contextMenuContents {
 /* Play or install, at the top of a game's menu, in the same two colors as the
  * button on its page — were #59bf40 and #1a9fff gradients */
 .DesktopUI .ContextMenuAction.ContextMenuAction.ContextMenuAction.ContextMenuAction:is(.Stream, .Connect, .Launch, .PlayMusic, .Play):not(.disabled) {
-	background: var(--ctp-ready);
+	background: var(--ctp-play);
 	color: var(--ctp-brand-fg);
 }
 
 .DesktopUI .ContextMenuAction.ContextMenuAction.ContextMenuAction.ContextMenuAction:is(.Stream, .Connect, .Launch, .PlayMusic, .Play):not(.disabled):is(:hover, :focus) {
-	background: color-mix(in srgb, var(--ctp-ready) 85%, var(--ctp-fg));
+	background: color-mix(in srgb, var(--ctp-play) 85%, var(--ctp-fg));
 }
 
 .DesktopUI .ContextMenuAction.ContextMenuAction.ContextMenuAction.ContextMenuAction:is(.Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .Install, .PurchaseApp):not(.disabled) {
