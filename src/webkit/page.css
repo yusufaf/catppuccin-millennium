@@ -236,6 +236,12 @@ html:root :is(.platform_img, .ico16, .settings_tab, .game_area_details_specs_ctn
 	mix-blend-mode: difference;
 }
 
+/* Icon after an outside link. It is #c4c2c1, so it is made white first. */
+html:root .linkbar > img[src*="ico_external_link"] {
+	filter: brightness(1.31);
+	mix-blend-mode: difference;
+}
+
 html:root span.platform_img svg {
 	fill: white;
 }
