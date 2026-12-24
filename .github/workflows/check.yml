@@ -42,7 +42,7 @@ jobs:
           rm -f src/flavors/*.css src/accents/*.css
           just build
           git add --intent-to-add src
-          git diff --exit-code -- src || {
+          git diff --exit-code HEAD -- src || {
             echo "::error::src/flavors or src/accents differs from the templates. Run 'just build' and commit the result."
             exit 1
           }
