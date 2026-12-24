@@ -71,7 +71,8 @@ git clone https://github.com/yusufaf/catppuccin-millennium ~/.steam/steam/millen
 
 Without git, download the source code of the
 [latest release](https://github.com/yusufaf/catppuccin-millennium/releases/latest)
-and extract it into the same `themes` folder.
+and extract it into the same `themes` folder. Millennium cannot update a copy
+installed this way, so download it again for a newer version.
 
 Then open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
 
