@@ -87,10 +87,6 @@
 }
 
 /* Scrollbar-ish and divider greys */
-._2d1hSvdpY5L2-GN1EnUb9Z._2d1hSvdpY5L2-GN1EnUb9Z {
-	background-color: var(--ctp-elevated-active);
-}
-
 ._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo {
 	background-color: color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
 }

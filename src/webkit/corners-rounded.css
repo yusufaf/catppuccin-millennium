@@ -13,3 +13,19 @@ html:root :is(.game_purchase_action_bg, .btnv6_border_2px, .pagebtn, .page_curre
 html:root :is(.game_area_purchase_game, .game_area_comingsoon, .game_purchase_area_owned_by_family, .franchise_notice, .promo_rightcol, .main_content_ctn, .newmodal, .miniprofile_content) {
 	border-radius: var(--ctp-radius);
 }
+
+/* The lower half of the "coming soon" box has a background of its own */
+html:root .game_area_comingsoon .wishlist_add_reminder {
+	border-radius: 0 0 var(--ctp-radius) var(--ctp-radius);
+}
+
+/* Ignore, which shares its right edge with an arrow */
+html:root .queue_btn_ignore.queue_btn_menu > .btnv6_blue_hoverfade {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+html:root .queue_btn_menu > .queue_menu_arrow {
+	border-start-end-radius: 6px;
+	border-end-end-radius: 6px;
+}

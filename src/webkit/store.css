@@ -1198,3 +1198,64 @@ html:root #review_create .controls .dselect_container button:is(.trigger:hover, 
 	background: var(--ctp-danger-text);
 	clip-path: polygon(89% 21%, 79% 11%, 50% 40%, 21% 11%, 11% 21%, 40% 50%, 11% 79%, 21% 89%, 50% 60%, 79% 89%, 89% 79%, 60% 50%);
 }
+
+/* Release date of a game that isn't out yet — was a #407898 to #66c0f4 gradient
+ * with #d5d6d8, #90aabb and #90a0ad text */
+.game_area_comingsoon.game_area_comingsoon {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+.game_area_comingsoon.game_area_comingsoon h1 {
+	color: var(--ctp-fg);
+}
+
+.game_area_comingsoon.game_area_comingsoon .not_yet {
+	color: var(--ctp-fg-muted);
+}
+
+.game_area_comingsoon.game_area_comingsoon .wishlist_add_reminder {
+	background: var(--ctp-card);
+	color: var(--ctp-fg-muted);
+}
+
+/* Arrow beside Ignore — was #67c1f5 at 20%, then #2e323a. Its picture is
+ * #66c0f4, redrawn. */
+html:root .queue_btn_menu > .queue_menu_arrow:not(#ctp) {
+	background: var(--ctp-elevated);
+}
+
+html:root .queue_btn_menu:hover > .queue_menu_arrow:not(#ctp),
+html:root .queue_btn_menu > .queue_menu_arrow:not(#ctp):is(:hover, .queue_btn_active) {
+	background: var(--ctp-elevated-hover);
+}
+
+html:root .queue_btn_menu > .queue_menu_arrow:not(#ctp) img {
+	background: var(--ctp-fg);
+	clip-path: polygon(5px 4px, 14px 4px, 9.5px 8px);
+	object-position: -99px;
+}
+
+/* The menu it opens — was #25282e, #3b404a under the pointer, with #fff,
+ * #687882 and #85949d text */
+html:root .queue_menu_flyout:not(#ctp) {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg-muted);
+	box-shadow: 0 0 10px color-mix(in srgb, var(--ctp-bg-deep) 75%, transparent);
+}
+
+html:root .queue_menu_option:not(#ctp):hover {
+	background: var(--ctp-elevated-hover);
+}
+
+html:root .queue_menu_option_label > .option_title:not(#ctp) {
+	color: var(--ctp-fg);
+}
+
+html:root .queue_menu_option_label > .option_subtitle:not(#ctp) {
+	color: var(--ctp-fg-muted);
+}
+
+html:root .queue_menu_option:not(#ctp):hover .queue_menu_option_label > .option_subtitle {
+	color: var(--ctp-fg);
+}

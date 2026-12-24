@@ -20,7 +20,6 @@
 .CollectionDropDown.CollectionDropDown :is(.tfg3_RdonFKIGYRd12bKl, .CountDisplay),
 ._1tBzypb5E2AwNuBuVns9Hl._1tBzypb5E2AwNuBuVns9Hl .SortingDropDownLabel,
 ._3_xMyCJAh_Dv99KgZ54P3j._3_xMyCJAh_Dv99KgZ54P3j .l-LiNZMxAiU-,
-._3bkuozxKIatrWG3aeisthc._3bkuozxKIatrWG3aeisthc:is(.PlayedTotal, .PlayedRecent),
 .FriendsBar.FriendsBar .SummaryCount {
 	color: var(--ctp-fg-dim);
 }
@@ -521,6 +520,18 @@ div.CoverSizeSlider.CoverSizeSlider .DialogSlider_Grabber:is(:hover, :active) {
 ._3_0Qbu8IAsqsv_6W5AxRhe._3_0Qbu8IAsqsv_6W5AxRhe .dfy8sRBn82Ozvw4RiqewN .FriendsCircle {
 	background: var(--ctp-ready);
 	box-shadow: 0 0 8px 2px color-mix(in srgb, var(--ctp-ready) 60%, transparent);
+}
+
+/* Playtime or message on a wide game card. A blurred copy of the game's artwork
+ * is behind it on every flavor, over Steam's own #686868, so it stays white. The
+ * second line was #fff at 50%. */
+.RecentGameFooter.RecentGameFooter :is(._3bkuozxKIatrWG3aeisthc, ._3gwMkKp82bb5aZj4EeQnpi) {
+	color: white;
+	text-shadow: 0 1px 3px color-mix(in srgb, black 70%, transparent);
+}
+
+.RecentGameFooter.RecentGameFooter :is(._3bkuozxKIatrWG3aeisthc:is(.PlayedTotal, .PlayedRecent), ._3DR9f2B3JQKviESgdrHp1u) {
+	color: color-mix(in srgb, white 90%, transparent);
 }
 
 /* Art behind recent games, before it loads */

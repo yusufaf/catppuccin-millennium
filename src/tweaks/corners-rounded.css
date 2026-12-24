@@ -50,8 +50,9 @@ html:root .StreamingSelector:not(.BasicUI *) {
 	border-radius: 0 var(--ctp-radius-sm) var(--ctp-radius-sm) 0;
 }
 
-/* Game covers. The box is not clipped, so the picture is rounded as well. */
+/* Game covers. The box is not clipped, so the picture is rounded as well,
+ * except on a wide card, which is clipped and has a footer under the picture. */
 html:root .LibraryItemBox:not(.InFriendsActivity, .BasicUI *),
-html:root .LibraryItemBox:not(.InFriendsActivity, .BasicUI *) img {
+html:root .LibraryItemBox:not(.InFriendsActivity, ._3VOR2AeYATx3qSE0I-Pm-5, .BasicUI *) img {
 	border-radius: var(--ctp-radius-sm);
 }
