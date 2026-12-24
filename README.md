@@ -16,37 +16,45 @@ Soothing pastel theme for the **Steam desktop client**, built for the
 all fourteen accents, switchable from Steam's own settings.
 
 > [!WARNING]
-> **Early work in progress.** The main window, library, settings, friends,
-> chat, and the store and community pages are themed. The less-used windows are
-> still stock Steam. Screenshots are pending. See [Status](#status).
+> **Not released yet.** The main window, library, settings, friends, chat, and
+> the store and community pages are themed. Some less-used windows are still
+> stock Steam. Screenshots are pending. See [Status](#status).
 
 ## Requirements
 
 - [Millennium](https://steambrew.app/) 3.7 or newer. Steam renamed its generated
   class names in late 2026, and 3.7 is the first version that translates the
-  names this theme uses.
+  names this theme uses. 3.9 or newer is better: see [Known issues](#known-issues).
 - Steam on Windows or Linux
 
 ## Installation
 
-There is no published release yet. To try the current state:
+There is no published release yet. To try the current state, clone this
+repository into Millennium's themes folder.
+
+Windows, in PowerShell:
+
+```powershell
+git clone https://github.com/yusufaf/catppuccin-millennium "$(gp 'HKLM:\SOFTWARE\Wow6432Node\Valve\Steam' | % InstallPath)\millennium\themes\Catppuccin"
+```
+
+Linux:
 
 ```bash
-# Windows
-git clone https://github.com/yusufaf/catppuccin-millennium "$(gp 'HKLM:\SOFTWARE\Wow6432Node\Valve\Steam' | % InstallPath)\millennium\themes\Catppuccin"
-
-# Linux
 git clone https://github.com/yusufaf/catppuccin-millennium ~/.steam/steam/millennium/themes/Catppuccin
 ```
 
-Then pick **Catppuccin** in Steam → Settings → Themes.
+Then open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
 
 ## Usage
 
-Under **Settings → Themes → Catppuccin**, the *Appearance* tab exposes:
+In **Steam → Millennium → Themes**, open the menu next to Catppuccin and choose
+**Configure**. The *Appearance* tab has:
 
 - **Flavor** — Latte, Frappé, Macchiato, Mocha (default: Mocha)
 - **Accent** — all fourteen accent colors (default: Mauve)
+
+Millennium then asks to reload the Steam interface, which applies the change.
 
 Steam's green stays green where it carries meaning: installed and ready to
 play, positive review sentiment, discounts. The accent is used for selection,
@@ -58,12 +66,13 @@ links, focus and primary actions.
 | --- | --- |
 | Window shell, titlebar, window controls | themed |
 | Library: game list, home, collections, game page, achievements | themed |
-| Dialogs, buttons, inputs, checkboxes, switches | basics themed |
-| Friends list, group chats, chat windows and voice | themed, needs verification |
-| Library news viewer | themed, needs verification |
 | Settings, downloads, storage manager, game properties | themed |
-| Main and context menus, notification toasts and tray, small dialogs | themed, needs verification |
-| Store & Community, older pages | themed, needs verification |
+| Main and context menus, notification tray, dialogs, inputs, switches | themed |
+| Friends list | themed |
+| Chat windows, group chats and voice | themed, mostly untested in Steam |
+| Notification toasts | themed, untested in Steam |
+| Library news viewer | main parts themed |
+| Store & Community, older pages | themed |
 | Store & Community, newer pages (cart, charts, news, sales, market, workshop) | themed, may break when Steam rebuilds them |
 | Points shop and About page | stock, they are mostly artwork |
 | Recordings, soundtrack player, overlay, controller layouts, sign-in | not started, planned after 1.0 |
@@ -74,18 +83,17 @@ the details for each area.
 
 ## Known issues
 
-- **Changing flavor does not update the Store and Community pages until Steam
-  is fully restarted.** Millennium registers its web-view hooks once and
-  `Core_ChangeCondition` writes config without propagating the change, so those
-  views keep the flavor that was active at startup. The client itself updates
-  immediately.
+- **Before Millennium 3.9, changing the flavor or accent does not update the
+  Store and Community pages until Steam is fully restarted.** Older versions
+  keep the colors that were active when Steam started for those pages. The rest
+  of the client updates when the interface reloads.
 - On Latte, labels on accent buttons are below 4.5:1 with every accent except
   Mauve and Red, because the fill keeps the exact palette color. Text in the
   accent color is darkened instead, so it is not affected.
 - Rules that target Steam's generated class names will break when Steam
   regenerates them. Each such rule records the color it replaces, so re-mapping
   after a Steam update is mechanical. Selectors were last checked against
-  client build 1797451042 (December 2026).
+  client build 1797911173 (December 2026).
 
 ## Development
 
@@ -124,14 +132,15 @@ Two rules keep flavor switching working:
    lose on specificity. Repeat the class name instead of reaching for
    `!important`.
 
-To iterate: reopen the window after each CSS edit, or restart Steam if it is the
-main window. A plain `location.reload()` brings the window back **unthemed**,
+To iterate: reopen the window after each CSS edit, or restart Steam for the main
+window and the store and community pages. A plain `location.reload()` brings the window back **unthemed**,
 because Millennium only injects on window creation.
 Current clients no longer serve DevTools on a local port;
 [`docs/HANDOFF.md`](docs/HANDOFF.md) covers how to work without it.
 
 ## 💝 Thanks to
 
+- [yusufaf](https://github.com/yusufaf)
 - [tkashkin](https://github.com/tkashkin) for
   [Adwaita-for-Steam](https://github.com/tkashkin/Adwaita-for-Steam), the
   clearest reference for how a Millennium theme is structured
