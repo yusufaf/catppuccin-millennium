@@ -397,10 +397,6 @@ body:has(.USJRJRk8bXM-.USJRJRk8bXM-) {
 }
 
 /* was #58306c, #386483 */
-.dycaOmod9zw-.dycaOmod9zw- {
-	background: linear-gradient(77deg, var(--ctp-elevated), transparent);
-}
-
 /* was #1c1e24 */
 .Bo5an3G1SQw-.Bo5an3G1SQw- {
 	background: linear-gradient(to bottom, transparent, var(--ctp-bg-alt));
@@ -1478,4 +1474,41 @@ html:root .LrqeL6o22aQ-:not(#ctp):disabled {
 
 .TM-gf0Qc-hM-.TM-gf0Qc-hM-:hover .kMCVIwCpXwE-.aYsYtJOhj9Q- {
 	color: inherit;
+}
+
+/* Discovery queue banner. Sales bring their own gradient for it, for example
+ * #3041a7 into #4785ff. The text takes up the left two thirds. */
+html:root .dycaOmod9zw-:not(#ctp) {
+	background: linear-gradient(77deg, var(--ctp-elevated) 60%, transparent 85%);
+}
+
+html:root .dycaOmod9zw-:not(#ctp):dir(rtl) {
+	background: linear-gradient(-77deg, var(--ctp-elevated) 60%, transparent 85%);
+}
+
+.T7waTVmQ-5w-.T7waTVmQ-5w- a {
+	color: var(--ctp-link-fg);
+}
+
+/* Shelf headings on sale and category pages. Sales write their color, and 50%
+ * opacity for the second line, onto the elements. */
+html:root .SaleSectionLabelCtn .SaleSectionHeader {
+	color: var(--ctp-fg) !important;
+}
+
+html:root .SaleSectionLabelCtn .SaleSectionSubtitle {
+	color: var(--ctp-fg-dim) !important;
+	opacity: 1 !important;
+}
+
+/* Browse All — was #4a2a3c with a #50484c border, and #7a5a6c when hovered */
+html:root .SaleSectionLabelCtn .SaleSectionLabelLinkButton {
+	background: var(--ctp-elevated);
+	border-color: var(--ctp-border-strong);
+	color: var(--ctp-fg);
+}
+
+html:root .SaleSectionLabelCtn .SaleSectionLabelLinkButton:hover {
+	background: var(--ctp-elevated-hover);
+	border-color: var(--ctp-border-strong);
 }

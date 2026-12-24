@@ -71,7 +71,8 @@
 	background-color: var(--ctp-brand);
 }
 
-._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer ._2rILnoW6swWh4_9TDWWc31 svg path {
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer ._2rILnoW6swWh4_9TDWWc31 svg path,
+._20QAC4WMXm8qFE8waUT5oo._20QAC4WMXm8qFE8waUT5oo .AdvancedSearchContainer:is(.Extended, :hover):not(._1Gjk27xaRIzt2zOSwOSP0N) .AdvancedSearchButton._2rILnoW6swWh4_9TDWWc31 svg path {
 	fill: var(--ctp-brand-fg);
 }
 
@@ -131,6 +132,16 @@
 	fill: var(--ctp-brand-fg);
 }
 
+/* Save as Dynamic Collection */
+._170Npw5h84elypMSQ8zNDI._170Npw5h84elypMSQ8zNDI ._1bqGAcZx1C71VYj14hz0po svg {
+	fill: currentColor;
+}
+
+/* An open dropdown has the color of the panel under it, so it needs an edge */
+._1g2o21WAWugv5qRumV1XWB._1g2o21WAWugv5qRumV1XWB {
+	box-shadow: 0 0 0 1px var(--ctp-border-strong), 0 4px 12px color-mix(in srgb, var(--ctp-bg-deep) 60%, transparent);
+}
+
 /* Filters typed into the search bar — were #1e90ff, and #8f3636 for one that
  * is excluded */
 .SearchFilterInput.SearchFilterInput {
@@ -144,6 +155,19 @@
 
 .SearchFilterInput.SearchFilterInput .FilterTag .Asterisk {
 	color: var(--ctp-brand-fg);
+}
+
+/* Removes the filter — was white at 30% */
+.SearchFilterInput.SearchFilterInput .FilterTag svg {
+	opacity: 0.75;
+}
+
+.SearchFilterInput.SearchFilterInput .FilterTag svg:hover {
+	opacity: 1;
+}
+
+.SearchFilterInput.SearchFilterInput .FilterTag svg line {
+	stroke: currentColor;
 }
 
 .SearchFilterInput.SearchFilterInput .FilterTag:is(.RemovedAppTag, ._2cpSBApqycTLpwhqkkTLNf) {

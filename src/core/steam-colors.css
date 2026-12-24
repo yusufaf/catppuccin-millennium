@@ -52,3 +52,9 @@
 ._3SFRZYIb9Y2q7YsVtB3YKb._3SFRZYIb9Y2q7YsVtB3YKb {
 	stroke: color-mix(in srgb, var(--ctp-brand) 60%, transparent);
 }
+
+/* Steam Deck compatibility icons: unsupported and unknown — were #dcdedf */
+.SteamDeckCompatUnsupported.SteamDeckCompatUnsupported,
+.SteamDeckCompatUnknown.SteamDeckCompatUnknown {
+	color: var(--ctp-fg-dim);
+}
