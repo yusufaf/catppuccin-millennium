@@ -1059,7 +1059,8 @@ body.v6 .game_area_already_owned.game_area_already_owned.page_content {
 
 /* The label keeps its near-black text and icon, so it needs a fill that is
  * light enough on Latte too — was #a3cf06 */
-.game_area_already_owned.game_area_already_owned .ds_owned_flag {
+.game_area_already_owned.game_area_already_owned .ds_owned_flag,
+.package_in_library_flag.package_in_library_flag.in_own_library {
 	background-color: var(--ctp-success);
 }
 
@@ -1082,7 +1083,7 @@ body.recommendgame.recommendgame #review_create {
 }
 
 /* was #17202f */
-.game_area_already_owned_btn.game_area_already_owned_btn .btnv6_border_2px {
+.btnv6_border_2px.btnv6_border_2px {
 	border-color: var(--ctp-border-strong);
 }
 
@@ -1135,4 +1136,64 @@ html:root .review_create_vote_controls .btn_darkblue_white_innerfade:not(#ctp) >
 html:root .review_create_vote_controls .btn_darkblue_white_innerfade.btn_active:not(#ctp) > span {
 	background: var(--ctp-brand);
 	color: var(--ctp-brand-fg);
+}
+
+/* Options beside the review box — was black at 20% */
+.review_controls.review_controls {
+	background-color: var(--ctp-bg-alt);
+}
+
+.review_controls.review_controls .controlblock .dselect_container {
+	background: none;
+}
+
+/* was #ebebeb, and #ffffff on #67c1f5 when pointed at or open */
+html:root #review_create .controls .dselect_container button.trigger {
+	background: var(--ctp-elevated);
+	color: var(--ctp-fg);
+}
+
+html:root #review_create .controls .dselect_container button:is(.trigger:hover, .activetrigger) {
+	background: var(--ctp-brand);
+	color: var(--ctp-brand-fg);
+}
+
+/* "Is this game relevant to you?", only there when signed in — were #969696,
+ * #626a6e, #67c1f5 and #273747 */
+.block.block.recommendation_reasons,
+.block.block.recommendation_reasons p {
+	color: var(--ctp-fg-dim);
+}
+
+.block.block.recommendation_reasons a {
+	color: var(--ctp-link-fg);
+}
+
+.block.block.recommendation_reasons .similar_recent_apps_container > a {
+	color: var(--ctp-fg-dim);
+}
+
+.block.block.recommendation_reasons hr {
+	background-color: var(--ctp-border);
+}
+
+/* Mark in front of each reason: pictures in #ccd5db, #a3d006 and #e74038, redrawn */
+.reason.reason.info::before {
+	background: var(--ctp-fg-dim);
+	border-radius: 50%;
+	color: var(--ctp-bg-deep);
+	content: "i";
+	font-size: 12px;
+	font-weight: bold;
+	text-align: center;
+}
+
+.reason.reason.for::before {
+	background: var(--ctp-success-text);
+	clip-path: polygon(86% 12%, 36% 62%, 15% 41%, 5% 51%, 36% 82%, 96% 22%);
+}
+
+.reason.reason.against::before {
+	background: var(--ctp-danger-text);
+	clip-path: polygon(89% 21%, 79% 11%, 50% 40%, 21% 11%, 11% 21%, 40% 50%, 11% 79%, 21% 89%, 50% 60%, 79% 89%, 89% 79%, 60% 50%);
 }
