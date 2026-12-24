@@ -11,6 +11,10 @@
 	<a href="https://github.com/yusufaf/catppuccin-millennium/contributors"><img src="https://img.shields.io/github/contributors/yusufaf/catppuccin-millennium?colorA=363a4f&colorB=a6da95&style=for-the-badge"></a>
 </p>
 
+<p align="center">
+	<img src="assets/preview.webp" alt="Steam library in all four Catppuccin flavors"/>
+</p>
+
 Soothing pastel theme for the **Steam desktop client**, built for the
 [Millennium](https://steambrew.app/) modding framework. All four flavors and
 all fourteen accents, switchable from Millennium's settings.
@@ -18,7 +22,26 @@ all fourteen accents, switchable from Millennium's settings.
 > [!WARNING]
 > **Not released yet.** The main window, library, settings, friends, chat, and
 > the store and community pages are themed. Some less-used windows are still
-> stock Steam. Screenshots are pending. See [Status](#status).
+> stock Steam. See [Status](#status).
+
+## Previews
+
+<details>
+<summary>🌻 Latte</summary>
+<img src="assets/latte.webp" alt="Steam library in Catppuccin Latte"/>
+</details>
+<details>
+<summary>🪴 Frappé</summary>
+<img src="assets/frappe.webp" alt="Steam library in Catppuccin Frappé"/>
+</details>
+<details>
+<summary>🌺 Macchiato</summary>
+<img src="assets/macchiato.webp" alt="Steam library in Catppuccin Macchiato"/>
+</details>
+<details>
+<summary>🌿 Mocha</summary>
+<img src="assets/mocha.webp" alt="Steam library in Catppuccin Mocha"/>
+</details>
 
 ## Requirements
 
