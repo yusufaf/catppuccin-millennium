@@ -29,7 +29,9 @@ New-Item -ItemType Junction -Path "$steam\millennium\themes\Catppuccin" -Target 
    *creation*, so a reload returns the window completely unthemed and looks like
    your CSS broke. Without CDP, close and reopen the window: Settings, game
    properties and other secondary windows read the CSS again each time they
-   open. The main window needs a Steam restart, and so does changing flavor.
+   open. The main window needs a Steam restart. A new flavor or accent applies
+   when Millennium reloads the interface, except on the store and community
+   pages before Millennium 3.9, which need the restart.
 2. `skin.json` changes need a full Steam restart.
 
 ### CDP is gone as of the August 2026 client — read this first
