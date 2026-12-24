@@ -13,7 +13,7 @@
 
 Soothing pastel theme for the **Steam desktop client**, built for the
 [Millennium](https://steambrew.app/) modding framework. All four flavors and
-all fourteen accents, switchable from Steam's own settings.
+all fourteen accents, switchable from Millennium's settings.
 
 > [!WARNING]
 > **Not released yet.** The main window, library, settings, friends, chat, and
@@ -54,7 +54,8 @@ In **Steam → Millennium → Themes**, open the menu next to Catppuccin and cho
 - **Flavor** — Latte, Frappé, Macchiato, Mocha (default: Mocha)
 - **Accent** — all fourteen accent colors (default: Mauve)
 
-Millennium then asks to reload the Steam interface, which applies the change.
+When you go back, Millennium asks to reload the Steam interface, which applies
+the change.
 
 Steam's green stays green where it carries meaning: installed and ready to
 play, positive review sentiment, discounts. The accent is used for selection,
@@ -133,8 +134,8 @@ Two rules keep flavor switching working:
    `!important`.
 
 To iterate: reopen the window after each CSS edit, or restart Steam for the main
-window and the store and community pages. A plain `location.reload()` brings the window back **unthemed**,
-because Millennium only injects on window creation.
+window and the store and community pages. A plain `location.reload()` brings the
+window back **unthemed**, because Millennium only injects on window creation.
 Current clients no longer serve DevTools on a local port;
 [`docs/HANDOFF.md`](docs/HANDOFF.md) covers how to work without it.
 
