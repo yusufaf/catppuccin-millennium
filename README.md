@@ -66,8 +66,9 @@ New versions appear in **Steam → Millennium → Updates**.
 
 If you installed the theme by hand before, Millennium offers to reinstall it,
 which deletes that folder. Save any changes you made to it first, and don't do
-this if the folder is a link to your own checkout. Your options go back to their defaults, because Millennium saves them under
-the folder name and the store uses a different one.
+this if the folder is a link to your own checkout. Your options go back to their
+defaults, because Millennium saves them under the folder name and the store uses
+a different one.
 
 ### Manual installation
 
@@ -128,8 +129,9 @@ links, focus and primary actions.
 | Settings, downloads, storage manager, game properties | themed |
 | Main and context menus, notification tray, dialogs, inputs, switches | themed |
 | Friends list | themed |
-| Chat windows, group chats and voice | themed, mostly untested in Steam |
-| Notification toasts | themed, untested in Steam |
+| Chat windows | themed |
+| Group chats and voice | themed, untested in Steam |
+| Notification toasts | themed, only chat messages tested in Steam |
 | Library news viewer | main parts themed |
 | Store & Community, older pages | themed |
 | Store & Community, newer pages (cart, charts, news, sales, market, workshop) | themed, may break when Steam rebuilds them |
