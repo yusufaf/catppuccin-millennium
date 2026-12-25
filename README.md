@@ -55,7 +55,22 @@ all fourteen accents, switchable from Millennium's settings.
 
 ## Installation
 
-Clone this repository into Millennium's themes folder.
+1. Open [Catppuccin in the Millennium theme store](https://steambrew.app/theme/jz9LksvElCaYVSaDwcYS)
+   and choose **Copy Theme ID**.
+2. In Steam, open **Steam → Millennium → Themes** and choose **Install a theme**.
+3. Paste the ID and choose **Download & Install**.
+4. When it finishes, choose **Use Theme**. Steam's interface reloads with the
+   theme on.
+
+New versions appear in **Steam → Millennium → Updates**.
+
+If you installed the theme by hand before, Millennium offers to replace that
+copy. Your options go back to their defaults, because Millennium saves them under
+the folder name and the store uses a different one.
+
+### Manual installation
+
+With git, clone this repository into Millennium's themes folder.
 
 Windows, in PowerShell:
 
@@ -79,10 +94,10 @@ Without git:
 3. Move it into `millennium/themes` inside your Steam folder. On Windows that is
    usually `C:\Program Files (x86)\Steam\millennium\themes`.
 
-Millennium cannot update a copy installed this way. For a newer version, repeat
+Millennium cannot update a copy installed without git. For a newer version, repeat
 the steps and replace the old folder.
 
-Then open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
+After either way, open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
 
 ## Usage
 
