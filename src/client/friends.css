@@ -366,7 +366,7 @@
 
 /* The asterisk after a nickname — Steam fades it to 0.5 */
 .playerNicknameBracket.playerNicknameBracket {
-	opacity: var(--ctp-away-opacity, 0.5);
+	opacity: var(--ctp-away-opacity, 0.75);
 }
 
 /* The name of an away friend already fades, asterisk included */
@@ -394,11 +394,11 @@
 	color: var(--ctp-ready-text);
 }
 
-/* Away friends fade less on Latte — was 0.5. Steam doesn't fade them at all in
- * the places left out here. */
+/* Away friends fade less than in Steam, to stay readable — was 0.5. Steam
+ * doesn't fade them at all in the places left out here. */
 .friend.awayOrSnooze:not(.ingame, :is(.GamepadMode, .friendInviteContainer, .chatTab, ._DialogLayout, .FriendPicker_Suggestions) *) .labelHolder,
 .friend.friend.awayOrSnooze .playerNameQuickAccessContainer {
-	opacity: var(--ctp-away-opacity, 0.5);
+	opacity: var(--ctp-away-opacity, 0.75);
 }
 
 /* What a friend is doing — was #c34a48 for blocked people, and the presence

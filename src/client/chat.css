@@ -1866,3 +1866,12 @@ button.DialogButton.DialogButton.createNewRoleButton svg {
 .FriendChatBroadcastDetails.FriendChatBroadcastDetails {
 	color: var(--ctp-fg);
 }
+
+/* Headings in the emoticon tray: emoticons, stickers and room effects — were
+ * gray */
+.ZmsElITvVzU-7a2HXKBZI.ZmsElITvVzU-7a2HXKBZI,
+._3WuFl419BivPeLqeVIC939._3WuFl419BivPeLqeVIC939,
+._1G4cTIWNmmp8hn-0UODGqo._1G4cTIWNmmp8hn-0UODGqo,
+._2o2L-YGgH5cNuwJW9nU9dm._2o2L-YGgH5cNuwJW9nU9dm {
+	color: var(--ctp-fg-dim);
+}
