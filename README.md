@@ -55,7 +55,24 @@ all fourteen accents, switchable from Millennium's settings.
 
 ## Installation
 
-Clone this repository into Millennium's themes folder.
+1. Open [Catppuccin in the Millennium theme store](https://steambrew.app/theme/jz9LksvElCaYVSaDwcYS)
+   and choose **Copy Theme ID**.
+2. In Steam, open **Steam → Millennium → Themes** and choose **Install a theme**.
+3. Paste the ID and choose **Download & Install**.
+4. When it finishes, choose **Use Theme**. Steam's interface reloads with the
+   theme on.
+
+New versions appear in **Steam → Millennium → Updates**.
+
+If you installed the theme by hand before, Millennium offers to reinstall it,
+which deletes that folder. Save any changes you made to it first, and don't do
+this if the folder is a link to your own checkout. Your options go back to their
+defaults, because Millennium saves them under the folder name and the store uses
+a different one.
+
+### Manual installation
+
+With git, clone this repository into Millennium's themes folder.
 
 Windows, in PowerShell:
 
@@ -79,10 +96,10 @@ Without git:
 3. Move it into `millennium/themes` inside your Steam folder. On Windows that is
    usually `C:\Program Files (x86)\Steam\millennium\themes`.
 
-Millennium cannot update a copy installed this way. For a newer version, repeat
-the steps and replace the old folder.
+Millennium cannot update a copy you downloaded and extracted yourself. For a newer
+version, repeat the steps and replace the old folder.
 
-Then open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
+After a manual installation, open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
 
 ## Usage
 
@@ -112,8 +129,9 @@ links, focus and primary actions.
 | Settings, downloads, storage manager, game properties | themed |
 | Main and context menus, notification tray, dialogs, inputs, switches | themed |
 | Friends list | themed |
-| Chat windows, group chats and voice | themed, mostly untested in Steam |
-| Notification toasts | themed, untested in Steam |
+| Chat windows | themed |
+| Group chats and voice | themed, untested in Steam |
+| Notification toasts | themed, only chat messages tested in Steam |
 | Library news viewer | main parts themed |
 | Store & Community, older pages | themed |
 | Store & Community, newer pages (cart, charts, news, sales, market, workshop) | themed, may break when Steam rebuilds them |
