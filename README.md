@@ -64,8 +64,9 @@ all fourteen accents, switchable from Millennium's settings.
 
 New versions appear in **Steam → Millennium → Updates**.
 
-If you installed the theme by hand before, Millennium offers to replace that
-copy. Your options go back to their defaults, because Millennium saves them under
+If you installed the theme by hand before, Millennium offers to reinstall it,
+which deletes that folder. Save any changes you made to it first, and don't do
+this if the folder is a link to your own checkout. Your options go back to their defaults, because Millennium saves them under
 the folder name and the store uses a different one.
 
 ### Manual installation
@@ -94,10 +95,10 @@ Without git:
 3. Move it into `millennium/themes` inside your Steam folder. On Windows that is
    usually `C:\Program Files (x86)\Steam\millennium\themes`.
 
-Millennium cannot update a copy installed without git. For a newer version, repeat
-the steps and replace the old folder.
+Millennium cannot update a copy you downloaded and extracted yourself. For a newer
+version, repeat the steps and replace the old folder.
 
-After either way, open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
+After a manual installation, open **Steam → Millennium → Themes** and choose **Use** next to Catppuccin.
 
 ## Usage
 
